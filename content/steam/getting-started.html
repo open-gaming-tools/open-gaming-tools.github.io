@@ -1,0 +1,113 @@
+<!-- title: Getting started -->
+<!-- description: Install @open-gaming-tools/steam, make a first read, read a place and hear the apps start and stop. -->
+<h1>Getting started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code>npm install @open-gaming-tools/steam</code></pre>
+<p>
+  The package has no runtime dependency. You bring the React you draw with, and it has to be the
+  client's own: with any other copy the map stays empty.
+</p>
+
+<h2 id="first-read">Your first read</h2>
+<p>
+  Make a reader with <a href="/steam/api/#createclientui"><code>createClientUi</code></a>, give it
+  your React and tell it which elements are yours. Your panel draws inside an element you mark, so
+  the reader never takes your own rows for the client's.
+</p>
+<pre><code>import { createClientUi } from "@open-gaming-tools/steam";
+import * as React from "react";
+
+const client = createClientUi({
+  react: React,
+  pluginRoot: (element) =&gt; element.hasAttribute("data-my-plugin"),
+});
+
+// The same object until the map changes; `read` looks again each time a panel mounts.
+function useClientMap() {
+  React.useEffect(() =&gt; void client.read(), []);
+  return React.useSyncExternalStore(client.subscribe, () =&gt; client.map);
+}</code></pre>
+<p>
+  Nothing is read until you call <code>read()</code>. Call it when your content mounts or shows, as
+  the effect above does.
+</p>
+
+<h2 id="draw-a-row">Draw a client row</h2>
+<p>
+  Every member of the map is optional. Check it before drawing, and draw a row of your own where
+  the client has none. Each component is typed by the props the reader confirms it takes, so you
+  draw it with no cast; it takes the client's other props too, as <code>unknown</code>.
+</p>
+<pre><code>function VolumeRow({ value, onChange }: { value: number; onChange: (value: number) =&gt; void }) {
+  const Slider = useClientMap().controls?.SliderRow;
+  // What the client calls back with is not confirmed, so the number is checked.
+  const changed = (next: unknown) =&gt; typeof next === "number" &amp;&amp; onChange(next);
+  return (
+    &lt;div data-my-plugin=""&gt;
+      {Slider &amp;&amp; &lt;Slider label="Volume" value={value} min={0} max={100} step={5} onChange={changed} /&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p>
+  <code>MemberProps&lt;"controls.SliderRow"&gt;</code> names those props.
+  <code>RELIED_PROPS</code>, exported by the <a href="/steam/api/#engine-entry">engine entry</a>,
+  lists the props the reader confirms for each component.
+</p>
+
+<h2 id="why-absent">When a member is missing</h2>
+<p>
+  The report says why each absent member is absent. Read it while you build your panel:
+</p>
+<pre><code>const report = await client.read();
+report.build;         // the client build the user agent names
+report.clientsReact;  // false when the React you gave is not the client's
+report.members;       // per member: found, or the reason, a detail, the reads left</code></pre>
+<p>
+  The reasons and what to do about each are in <a href="/steam/concepts/#reports">Concepts</a>.
+</p>
+
+<h2 id="read-a-place">Read a place</h2>
+<p>
+  <a href="/steam/api/#createclientplaces"><code>createClientPlaces</code></a> makes the second
+  reader. It renders nothing and needs no React. <code>ownElement</code> tells the entries you put
+  in a game menu's list yourself, so they are not counted.
+</p>
+<pre><code>import { createClientPlaces } from "@open-gaming-tools/steam";
+
+const places = createClientPlaces({
+  pluginRoot: (element) =&gt; element.hasAttribute("data-my-plugin"),
+  ownElement: (element) =&gt; isMyEntry(element),
+});
+await places.read();
+
+const box = places.quickAccess?.measure(); // shown, wide, the narrow width, the panel window's size
+const tabs = places.quickAccessTabs;       // the client's tabs in the strip, a mounted tab's rows
+tabs?.overlayLevel();                      // the level control's row in the performance tab, or why not
+const menu = places.gameMenu;              // the menu's component, its entry and submenu components
+menu?.topLevelOf(output);                  // the top-level list in what the menu drew, and its app</code></pre>
+<p>
+  A place is null until a read finds it. <code>quickAccess</code> and <code>quickAccessTabs</code>
+  read null again once the client remounts the panel, and <code>read()</code> finds the new one.
+  <code>gameMenu</code> is found only by a read made while a game menu shows, and stays found.
+</p>
+
+<h2 id="hear-the-apps">Hear the apps start and stop</h2>
+<p>
+  <a href="/steam/api/#createapplifecycle"><code>createAppLifecycle</code></a> makes the third
+  reader. It reads no tree and needs no React. Nothing registers with the client until the first
+  listener subscribes.
+</p>
+<pre><code>import { createAppLifecycle } from "@open-gaming-tools/steam";
+
+const lifecycle = createAppLifecycle();
+const stop = lifecycle.subscribe((event) =&gt; {
+  // { kind: "app.start", appId: 620, at: 1765000000000, exact: true }
+});
+lifecycle.running(); // the apps running now, with `since` for a start it heard
+stop();</code></pre>
+<p>
+  The kinds are <code>app.start</code>, <code>app.stop</code>, <code>suspend</code>,
+  <code>resume</code>, <code>active</code> and <code>idle</code>. What <code>exact</code> means is in
+  <a href="/steam/concepts/#lifecycle">Concepts</a>.
+</p>

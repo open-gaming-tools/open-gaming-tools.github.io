@@ -1,0 +1,159 @@
+<!-- title: Concepts -->
+<!-- description: The component map, the availability reports, members that stay on the map, when to read and the app lifecycle. -->
+<h1>Concepts</h1>
+
+<h2 id="map">The map</h2>
+<p>
+  <code>client.map</code> holds the client's components that were found, by family: <code>focus</code>,
+  <code>controls</code>, <code>choice</code>, <code>page</code> and <code>text</code>. A member that
+  is not found is left out of the map, so check it before you draw and have a piece of your own
+  ready.
+</p>
+<table>
+  <thead><tr><th>Member</th><th>What you get</th></tr></thead>
+  <tbody>
+    <tr><td><code>focus.FocusTarget</code></td><td>The component that makes an element a stop for the gamepad's focus.</td></tr>
+    <tr><td><code>focus.buttonCodes</code></td><td>The gamepad's button codes, under the client's names (<code>OK</code>, <code>CANCEL</code>, <code>DIR_UP</code> and so on).</td></tr>
+    <tr><td><code>controls.ToggleRow</code>, <code>controls.SliderRow</code>, <code>controls.ActionButton</code>, <code>controls.TextInput</code></td><td>The client's own rows and controls, once the client has drawn one, as in the Quick Access panel's tabs.</td></tr>
+    <tr><td><code>choice.PickerRow</code>, <code>text.RichText</code></td><td>Searched once a page that draws one has shown; not handed out yet.</td></tr>
+    <tr><td><code>page.ControlGroup</code></td><td>Not available on the builds supported so far.</td></tr>
+  </tbody>
+</table>
+<p>
+  The other members the package names are withheld: it holds no way to them that it can confirm.
+  <code>dialogs.open</code>, <code>choice.openMenu</code> and <code>focus.moveTo</code> act on the
+  client and stay out until a call of the client's own is confirmed for each.
+</p>
+<p>
+  The client mounts a component's place only once it shows it, so members join the map over time.
+</p>
+
+<h2 id="only-the-clients-own">Only the client's own</h2>
+<p>
+  A member is handed out only when the package can tie it to the client. Without
+  <code>pluginRoot</code> every element counts as the client's: a row of your own that takes the
+  client's props is then a candidate too, and a member may be left out because two candidates
+  passed. Give <code>pluginRoot</code> so what you draw is never taken for the client's.
+</p>
+
+<h2 id="reports">Availability reports</h2>
+<p>
+  <code>read()</code> and <code>report()</code> answer a <code>ClientUiReport</code>: the client
+  build, whether the React you gave is the client's, and a line per member saying whether it was
+  found and, if not, why. A detail carries counts and kinds only.
+</p>
+<table>
+  <thead><tr><th>Reason</th><th>Meaning</th><th>Later reads</th></tr></thead>
+  <tbody>
+    <tr><td><code>not-read</code></td><td>No read has looked for it yet.</td><td>Look</td></tr>
+    <tr><td><code>not-found</code></td><td>No candidate matched, or the member needs another one that is absent. The client may not have drawn the place that holds it yet.</td><td>Look</td></tr>
+    <tr><td><code>several-candidates</code></td><td>More than one type passed. Give <code>pluginRoot</code> so your own components are not candidates.</td><td>Look</td></tr>
+    <tr><td><code>confirmation-failed</code></td><td>A candidate was found and did not pass the confirmation.</td><td>Look</td></tr>
+    <tr><td><code>no-tree</code></td><td>The client had no interface mounted to read.</td><td>Look</td></tr>
+    <tr><td><code>not-reached</code></td><td>A read ended before it looked for this member; the next read does.</td><td>Look</td></tr>
+    <tr><td><code>unverified</code></td><td>The package holds no confirmed way to this member on any build; it is reported, never handed out.</td><td>No</td></tr>
+    <tr><td><code>unconfirmed-build</code></td><td>The client build is not one the package supports for this member.</td><td>No</td></tr>
+    <tr><td><code>not-clients-react</code></td><td>The React you gave is not the client's, and the map stays empty. Use the client's own React.</td><td>No</td></tr>
+    <tr><td><code>withheld</code></td><td>The package names the member but offers no way to it; the detail says why.</td><td>No</td></tr>
+    <tr><td><code>failed</code></td><td>You reported that it threw while you drew it.</td><td>No</td></tr>
+  </tbody>
+</table>
+<p>
+  Each member's line also gives <code>verifiedBuilds</code>, the client builds the member is
+  supported on, and <code>readsLeft</code>, how many more reads will look for it. The report's
+  <code>unnamedBuild</code> is true when no member's record names the client build the user agent
+  gives, a sign that the client moved on and members may be absent for that reason.
+</p>
+<p>
+  The places reader has the same shape: <code>ClientPlaces.report()</code> answers a line per place
+  (<code>quickAccess</code>, <code>quickAccessTabs</code>, <code>gameMenu</code>) with the reasons
+  <code>not-read</code>, <code>not-found</code>, <code>several-candidates</code>,
+  <code>confirmation-failed</code>, <code>unverified</code>, <code>no-tree</code> and
+  <code>not-reached</code>. A tab read that answers nothing says why with
+  <code>not-in-strip</code>, <code>not-mounted</code>, <code>no-rows</code>,
+  <code>no-level-control</code> or <code>gone</code>.
+</p>
+<p>
+  <code>quickAccessTabs</code> is not handed out on any build yet: until its reading is confirmed on
+  one, the report reads it <code>unverified</code>.
+</p>
+
+<h2 id="retained">Members that stay</h2>
+<p>
+  A member found by a read is kept: later reads do not look for it again, and the map stays the same
+  object, so a <code>useSyncExternalStore</code> over it does not redraw. The map becomes a new
+  object only when a member joins or leaves, and your subscribers are told then.
+</p>
+<p>
+  A member leaves for one reason: you report that it threw while you drew it. Call
+  <code>map.reportFailure(path, detail)</code> once that draw is over, from your error boundary; the
+  member leaves the map for the life of the reader, with the reason <code>failed</code>, and you draw
+  your own piece in its place.
+</p>
+<p>
+  Places are different: they follow the client. <code>quickAccess</code> and
+  <code>quickAccessTabs</code> follow the panel's root and read null once the client remounts it,
+  until a read finds the new one. <code>gameMenu</code> is found while a game menu shows and stays
+  found.
+</p>
+
+<h2 id="read-cycle">The read cycle</h2>
+<p>Nothing runs by itself. You decide when to look:</p>
+<ul>
+  <li>
+    Call <code>read()</code> when your content mounts or shows. It looks only for the members still
+    absent, in what the client has mounted by then.
+  </li>
+  <li>
+    Calls made while a read runs share it: they all get the same answer.
+  </li>
+  <li>
+    <code>read()</code> never throws. What it could not finish stays as it was, and the report says
+    where it stands.
+  </li>
+  <li>
+    <code>readsLeft</code>, in a member's line, says how many more reads will look for it. Once no
+    member is left to find, <code>read()</code> answers the current report at once.
+  </li>
+  <li>
+    <code>subscribe(listener)</code> tells you after the map changed and answers a function that
+    removes the listener.
+  </li>
+</ul>
+<p>
+  Because the client mounts a place only once it shows it, a good rhythm is to read when your panel
+  opens, and again when a page that draws a member you still miss has shown. The places reader works
+  the same way: read when your content shows, and while a game menu shows if you want its parts.
+</p>
+
+<h2 id="lifecycle">The app lifecycle</h2>
+<p>
+  <code>createAppLifecycle</code> reads no tree and needs no React. It tells your listeners when an
+  app starts or stops (<code>app.start</code>, <code>app.stop</code>), when the system sleeps or
+  wakes (<code>suspend</code>, <code>resume</code>) and when the user goes idle or comes back
+  (<code>idle</code>, <code>active</code>). An app's event carries its id and, once the client's
+  running list has named the app, its name.
+</p>
+<p>
+  The first listener registers with the client, and the last one to leave takes every registration
+  off, so a lifecycle nobody listens to costs nothing. <code>running()</code> answers the apps the
+  client lists as running, with <code>since</code> for a start the reader heard.
+</p>
+<p>
+  An event is <code>exact</code> when the client told it. After a wake the reader looks at the
+  running list again and tells what started or stopped meanwhile, not exact; a wake that came with
+  no sleep notice is told after a <code>suspend</code> dated from the clocks, also not exact. That
+  <code>suspend</code> carries the time the sleep began, so it can follow an event that carries a
+  later one. An app the client keeps listing for a moment after its stop is not taken for running
+  again.
+</p>
+<p>
+  <code>report()</code> names the notices the client offers, and whether it holds a running list: a
+  kind whose notice is missing never comes.
+</p>
+<p>
+  The client keeps a single listener for the user's activity. When anything else in the client
+  registers for it after the reader did, another reader included, <code>active</code> and
+  <code>idle</code> stop coming to the earlier one, and nothing tells it so. Starts, stops, sleeps
+  and wakes reach every reader.
+</p>

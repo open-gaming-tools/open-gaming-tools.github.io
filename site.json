@@ -1,0 +1,15 @@
+{
+  "name": "Open Gaming Tools",
+  "url": "https://open-gaming-tools.github.io",
+  "repository": "https://github.com/open-gaming-tools",
+  "nav": [{ "title": "Home", "path": "/" }, { "title": "steam", "path": "/steam/" }],
+  "sections": {
+    "steam": [
+      { "title": "Overview", "path": "/steam/" },
+      { "title": "Getting started", "path": "/steam/getting-started/" },
+      { "title": "Concepts", "path": "/steam/concepts/" },
+      { "title": "API reference", "path": "/steam/api/" },
+      { "title": "Changes", "path": "/steam/changes/" }
+    ]
+  }
+}

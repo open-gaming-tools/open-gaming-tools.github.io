@@ -1,0 +1,23 @@
+<!-- title: Changes -->
+<!-- description: What each release of @open-gaming-tools/steam brings. -->
+<h1>Changes</h1>
+<p>
+  Each release's notes are on its page in the
+  <a href="https://github.com/open-gaming-tools/steam/releases">releases of the repository</a>, and
+  the package's <code>CHANGELOG.md</code> lists them one line per change.
+</p>
+
+<h2 id="0-1-1">0.1.1</h2>
+<ul>
+  <li>The package states where its code comes from, and carries a trademark notice.</li>
+</ul>
+
+<h2 id="0-1-0">0.1.0</h2>
+<ul>
+  <li><code>createClientUi</code>: a reader that hands out the client's own components in a map by family, with a report of why each absent member is absent.</li>
+  <li><code>createClientPlaces</code>: a reader for the Quick Access panel's box, the client's own Quick Access tabs with their rows and the performance overlay's level control, and the parts of the game menu.</li>
+  <li><code>createAppLifecycle</code>: a reader that tells when apps start and stop, the system sleeps and wakes and the user goes idle or comes back.</li>
+  <li><code>pluginRoot</code>, an option for the rule that tells the elements your drawing hangs from.</li>
+  <li><code>map.reportFailure</code>, to take a member that threw off the map.</li>
+  <li>The <code>/engine</code> entry, which exports what the readers are built from. It makes no stability promise before 1.0.</li>
+</ul>

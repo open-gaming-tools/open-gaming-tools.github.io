@@ -1,0 +1,941 @@
+{
+  "entries": [
+    {
+      "id": "root",
+      "import": "@open-gaming-tools/steam",
+      "parts": [
+        {
+          "title": "Readers",
+          "description": "The functions that make a reader. Nothing is read until you call `read` on the first two, and nothing registers with the client until the lifecycle gets its first listener.",
+          "symbols": [
+            {
+              "name": "createClientUi",
+              "declaration": "function createClientUi(options: ClientUiOptions): ClientUi",
+              "description": "Makes a reader of the client's own UI components. Nothing is read until you call `read`; then draw each member found in `map`, or your own piece where it is absent."
+            },
+            {
+              "name": "ClientUiOptions",
+              "declaration": "interface ClientUiOptions",
+              "description": "The options of `createClientUi`.",
+              "fields": [
+                {
+                  "name": "react",
+                  "type": "unknown",
+                  "description": "The React you draw with. It has to be the client's own, the one the client's plugins draw with: with any other copy the map stays empty."
+                },
+                {
+                  "name": "pluginRoot?",
+                  "type": "PluginRoot",
+                  "description": "Tells the element your drawing hangs from, so your own components are never taken for the client's. Without it every element counts as the client's."
+                },
+                {
+                  "name": "document?",
+                  "type": "Document",
+                  "description": "The document of the client's shared context; the global one by default."
+                },
+                {
+                  "name": "now?",
+                  "type": "() => number",
+                  "description": "A clock in milliseconds; `performance.now` by default."
+                },
+                {
+                  "name": "later?",
+                  "type": "(task: () => void) => void",
+                  "description": "Runs a task after the current one; a zero timeout by default."
+                }
+              ]
+            },
+            {
+              "name": "createClientPlaces",
+              "declaration": "function createClientPlaces(options?: ClientPlacesOptions): ClientPlaces",
+              "description": "Makes a reader of where the client holds the Quick Access panel's window and its own tabs, and the parts of its game menu. Nothing is read until you call `read`."
+            },
+            {
+              "name": "ClientPlacesOptions",
+              "declaration": "interface ClientPlacesOptions",
+              "description": "The options of `createClientPlaces`.",
+              "fields": [
+                {
+                  "name": "document?",
+                  "type": "Document",
+                  "description": "The document of the client's shared context; the global one by default."
+                },
+                {
+                  "name": "now?",
+                  "type": "() => number",
+                  "description": "A clock in milliseconds; `performance.now` by default."
+                },
+                {
+                  "name": "later?",
+                  "type": "(task: () => void) => void",
+                  "description": "Runs a task after the current one; a zero timeout by default."
+                },
+                {
+                  "name": "pluginRoot?",
+                  "type": "PluginRoot",
+                  "description": "Tells the element your drawing hangs from, so nothing you draw is taken for the client's."
+                },
+                {
+                  "name": "ownElement?",
+                  "type": "OwnElement",
+                  "description": "Tells the elements you put in a game menu's list yourself, so they are not counted."
+                }
+              ]
+            },
+            {
+              "name": "createAppLifecycle",
+              "declaration": "function createAppLifecycle(options?: AppLifecycleOptions): AppLifecycle",
+              "description": "Makes a reader of the apps' lifecycle: their starts and stops, the system's sleeps and wakes and the user's activity. Nothing registers with the client until the first listener subscribes."
+            },
+            {
+              "name": "AppLifecycleOptions",
+              "declaration": "interface AppLifecycleOptions",
+              "description": "The options of `createAppLifecycle`; every option may be left out.",
+              "fields": [
+                {
+                  "name": "global?",
+                  "type": "object",
+                  "description": "The object the client keeps its scripting object on; the global one by default."
+                },
+                {
+                  "name": "wall?",
+                  "type": "() => number",
+                  "description": "The wall clock in milliseconds; `Date.now` by default."
+                },
+                {
+                  "name": "now?",
+                  "type": "() => number",
+                  "description": "A clock in milliseconds that stops while the device sleeps; `performance.now` by default."
+                },
+                {
+                  "name": "later?",
+                  "type": "(task: () => void) => void",
+                  "description": "Runs a task after the current one; a zero timeout by default."
+                }
+              ]
+            },
+            {
+              "name": "PluginRoot",
+              "declaration": "type PluginRoot = (element: Element) => boolean",
+              "description": "Tells the element a plugin's drawing hangs from: nothing below it is taken as the client's."
+            },
+            {
+              "name": "OwnElement",
+              "declaration": "type OwnElement = (element: unknown) => boolean",
+              "description": "Tells the elements a caller put in a game menu's list itself."
+            }
+          ]
+        },
+        {
+          "title": "The component reader",
+          "description": "What `createClientUi` answers.",
+          "symbols": [
+            {
+              "name": "ClientUi",
+              "declaration": "interface ClientUi",
+              "description": "Reads the client's mounted tree for its own UI components.",
+              "fields": [
+                {
+                  "name": "map",
+                  "type": "ClientUiMap",
+                  "description": "The members found. The same object until a member joins or leaves."
+                },
+                {
+                  "name": "read()",
+                  "type": "Promise<ClientUiReport>",
+                  "description": "Looks for the members still absent in what the client has mounted by now. Call it when your own content mounts or shows; it never throws, and does nothing once no member is left to find."
+                },
+                {
+                  "name": "report()",
+                  "type": "ClientUiReport",
+                  "description": "What the reads so far found, without reading again."
+                },
+                {
+                  "name": "subscribe(listener)",
+                  "type": "() => void",
+                  "description": "Tells `listener` after `map` changed; answers the remover."
+                }
+              ]
+            },
+            {
+              "name": "ClientUiMap",
+              "declaration": "interface ClientUiMap",
+              "description": "The members found, by family. An absent member is left out: draw your own piece in its place. Each component takes the client's own props, and is typed by the ones the reader confirms for it. A member the reader does not hand out yet stays `unknown`.",
+              "fields": [
+                {
+                  "name": "focus?",
+                  "type": "{ FocusTarget?: ClientComponent<MemberProps<\"focus.FocusTarget\">>; buttonCodes?: ButtonCodes }",
+                  "description": "The focus target and the gamepad's button codes."
+                },
+                {
+                  "name": "choice?",
+                  "type": "{ PickerRow?: unknown }",
+                  "description": "Not handed out yet."
+                },
+                {
+                  "name": "controls?",
+                  "type": "{ ActionButton?: ClientComponent<MemberProps<\"controls.ActionButton\">>; ToggleRow?: ClientComponent<MemberProps<\"controls.ToggleRow\">>; SliderRow?: ClientComponent<MemberProps<\"controls.SliderRow\">>; TextInput?: ClientComponent<MemberProps<\"controls.TextInput\">> }",
+                  "description": "The client's own rows and controls."
+                },
+                {
+                  "name": "page?",
+                  "type": "{ ControlGroup?: unknown }",
+                  "description": "Not available on the builds supported so far."
+                },
+                {
+                  "name": "text?",
+                  "type": "{ RichText?: unknown }",
+                  "description": "Not handed out yet."
+                },
+                {
+                  "name": "reportFailure(path, detail)",
+                  "type": "(path: string, detail: string) => void",
+                  "description": "Takes a component that threw while it was drawn off the map; call it once that draw is over."
+                }
+              ]
+            },
+            {
+              "name": "ClientComponent",
+              "declaration": "type ClientComponent<Props> = (props: Props) => null",
+              "description": "A component of the client's, typed by the props it takes. Draw it as an element with the React you gave the reader and never call it: it may be a class or a forwarded ref."
+            },
+            {
+              "name": "MemberProps",
+              "declaration": "type MemberProps<Path extends string> = {\n  readonly [Name in keyof ReliedOf<Path>]?: KindValues[...];\n} & { readonly [prop: string]: unknown }",
+              "description": "The props of the member at `Path`, such as `\"controls.SliderRow\"`: the ones the reader confirms it takes, each by its kind, and any other prop of the client's as `unknown`. None is required."
+            },
+            {
+              "name": "ClientUiReport",
+              "declaration": "interface ClientUiReport",
+              "description": "What the reader found, and why each absent member is absent.",
+              "fields": [
+                {
+                  "name": "build",
+                  "type": "string | null",
+                  "description": "The client build the user agent names, or null."
+                },
+                {
+                  "name": "unnamedBuild",
+                  "type": "boolean",
+                  "description": "True when no record names that build."
+                },
+                {
+                  "name": "reactVersion",
+                  "type": "string | null",
+                  "description": "The version of the React you gave."
+                },
+                {
+                  "name": "clientsReact",
+                  "type": "boolean",
+                  "description": "Whether the React given is the one the client's own components were drawn with."
+                },
+                {
+                  "name": "reads",
+                  "type": "number",
+                  "description": "How many reads have run."
+                },
+                {
+                  "name": "records",
+                  "type": "number",
+                  "description": "The mounted records the last read indexed."
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "description": "What the last read took, in milliseconds."
+                },
+                {
+                  "name": "members",
+                  "type": "readonly MemberReport[]",
+                  "description": "One line per member."
+                }
+              ]
+            },
+            {
+              "name": "MemberReport",
+              "declaration": "interface MemberReport",
+              "description": "One member of the component map, as the last read left it.",
+              "fields": [
+                {
+                  "name": "path",
+                  "type": "string",
+                  "description": "The member's path in the map, such as `controls.ToggleRow`."
+                },
+                {
+                  "name": "found",
+                  "type": "boolean",
+                  "description": "Whether the member is on the map."
+                },
+                {
+                  "name": "reason?",
+                  "type": "AbsentReason",
+                  "description": "Why the member is absent."
+                },
+                {
+                  "name": "detail?",
+                  "type": "string",
+                  "description": "Counts and kinds that say more about the reason; never a name or a text of the client's."
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "description": "What the last search of this member took, in milliseconds."
+                },
+                {
+                  "name": "verifiedBuilds",
+                  "type": "readonly string[]",
+                  "description": "The client builds the member's record was verified on."
+                },
+                {
+                  "name": "readsLeft",
+                  "type": "number",
+                  "description": "How many more reads will look for this member."
+                }
+              ]
+            },
+            {
+              "name": "AbsentReason",
+              "declaration": "type AbsentReason =\n  | \"not-read\"\n  | \"not-found\"\n  | \"several-candidates\"\n  | \"confirmation-failed\"\n  | \"unverified\"\n  | \"unconfirmed-build\"\n  | \"not-clients-react\"\n  | \"no-tree\"\n  | \"withheld\"\n  | \"failed\"\n  | \"not-reached\"",
+              "description": "Why a member is not on the map. A later read may still find one left `not-read`, `not-found`, `several-candidates`, `confirmation-failed`, `no-tree` or `not-reached`, which is a member the read ended before it looked for; the other reasons stand."
+            }
+          ]
+        },
+        {
+          "title": "The places reader",
+          "description": "What `createClientPlaces` answers.",
+          "symbols": [
+            {
+              "name": "ClientPlaces",
+              "declaration": "interface ClientPlaces",
+              "description": "Reads where the client draws the Quick Access panel and its game menu.",
+              "fields": [
+                {
+                  "name": "quickAccess",
+                  "type": "QuickAccessBox | null",
+                  "description": "Null until a read finds it, and again once the panel's root left the tree."
+                },
+                {
+                  "name": "gameMenu",
+                  "type": "GameMenu | null",
+                  "description": "Null until a read made while a game menu shows finds it."
+                },
+                {
+                  "name": "quickAccessTabs",
+                  "type": "QuickAccessTabs | null",
+                  "description": "The client's own Quick Access tabs: null until a read finds the panel's root, and again once it left the tree."
+                },
+                {
+                  "name": "read()",
+                  "type": "Promise<ClientPlacesReport>",
+                  "description": "Looks for the places still absent in what the client has mounted by now. Call it when your own content mounts or shows, and while a game menu shows; it never throws."
+                },
+                {
+                  "name": "report()",
+                  "type": "ClientPlacesReport",
+                  "description": "What the reads so far found, without reading again."
+                },
+                {
+                  "name": "subscribe(listener)",
+                  "type": "() => void",
+                  "description": "Tells `listener` after a place joined, changed or left; answers the remover."
+                }
+              ]
+            },
+            {
+              "name": "QuickAccessBox",
+              "declaration": "interface QuickAccessBox",
+              "description": "The Quick Access panel's box: the element of the main window that holds the panel's window. Each read follows the panel's root as it is when called, and answers null once the root left the tree; `read` the places again then.",
+              "fields": [
+                {
+                  "name": "element()",
+                  "type": "Element | null",
+                  "description": "The box's element."
+                },
+                {
+                  "name": "panelDocument()",
+                  "type": "Document | null",
+                  "description": "The document the panel's tabs draw in."
+                },
+                {
+                  "name": "measure()",
+                  "type": "QuickAccessMeasure | null",
+                  "description": "Where the box lies now."
+                }
+              ]
+            },
+            {
+              "name": "QuickAccessMeasure",
+              "declaration": "interface QuickAccessMeasure",
+              "description": "Where the Quick Access panel's box lies now.",
+              "fields": [
+                {
+                  "name": "shown",
+                  "type": "boolean",
+                  "description": "The panel's root receives that the panel shows."
+                },
+                {
+                  "name": "wide",
+                  "type": "boolean",
+                  "description": "The box lies wholly inside the main window, so the panel shows its whole window. False while the panel is closed."
+                },
+                {
+                  "name": "narrow",
+                  "type": "number | null",
+                  "description": "The width the narrow panel shows; null while wide, and while the panel is closed."
+                },
+                {
+                  "name": "window",
+                  "type": "{ width: number; height: number }",
+                  "description": "The panel window's size."
+                }
+              ]
+            },
+            {
+              "name": "QuickAccessTabs",
+              "declaration": "interface QuickAccessTabs",
+              "description": "The client's own tabs in the Quick Access panel, read from its root at each call.",
+              "fields": [
+                {
+                  "name": "inStrip()",
+                  "type": "readonly QuickAccessTabName[]",
+                  "description": "The client tabs the strip holds now, in its order; none once the panel's root left the tree."
+                },
+                {
+                  "name": "rows(tab)",
+                  "type": "QuickAccessTabRows | QuickAccessTabMiss",
+                  "description": "The rows of a tab whose content is mounted, or why not."
+                },
+                {
+                  "name": "overlayLevel()",
+                  "type": "Element | QuickAccessTabMiss",
+                  "description": "The row that holds the control setting the performance overlay's level, or why not."
+                }
+              ]
+            },
+            {
+              "name": "QuickAccessTabRows",
+              "declaration": "interface QuickAccessTabRows",
+              "description": "The rows of one tab, as the client has them mounted.",
+              "fields": [
+                {
+                  "name": "holder",
+                  "type": "Element",
+                  "description": "The element whose children are the tab's rows."
+                },
+                {
+                  "name": "rows",
+                  "type": "readonly Element[]",
+                  "description": "The rows."
+                }
+              ]
+            },
+            {
+              "name": "QuickAccessTabName",
+              "declaration": "type QuickAccessTabName =\n  | \"notifications\"\n  | \"friends\"\n  | \"quick-settings\"\n  | \"performance\"\n  | \"soundtrack\"\n  | \"help\"",
+              "description": "The client's own tabs in the Quick Access panel, by what each is for."
+            },
+            {
+              "name": "QuickAccessTabMiss",
+              "declaration": "type QuickAccessTabMiss =\n  | \"gone\"\n  | \"not-in-strip\"\n  | \"not-mounted\"\n  | \"no-rows\"\n  | \"no-level-control\"",
+              "description": "Why a tab read answers nothing: the panel's root left the tree, the strip does not hold the tab, its content is not mounted, no element holding its rows was found under it, or no row of the performance tab holds the level control."
+            },
+            {
+              "name": "GameMenu",
+              "declaration": "interface GameMenu",
+              "description": "The client's game menu, read while one showed.",
+              "fields": [
+                {
+                  "name": "menu",
+                  "type": "unknown",
+                  "description": "The client's component that draws the context menu of one app."
+                },
+                {
+                  "name": "entry",
+                  "type": "unknown",
+                  "description": "The client's menu entry component."
+                },
+                {
+                  "name": "submenu",
+                  "type": "unknown",
+                  "description": "The client's submenu component."
+                },
+                {
+                  "name": "topLevelOf(output)",
+                  "type": "MenuList | null",
+                  "description": "The menu's top-level list among the arrays of `output`, and its app; null when none is."
+                }
+              ]
+            },
+            {
+              "name": "MenuList",
+              "declaration": "interface MenuList",
+              "description": "A game menu's top-level list and the app it is about.",
+              "fields": [
+                {
+                  "name": "list",
+                  "type": "readonly unknown[]",
+                  "description": "The list."
+                },
+                {
+                  "name": "appId",
+                  "type": "number",
+                  "description": "The app's id."
+                }
+              ]
+            },
+            {
+              "name": "ClientPlacesReport",
+              "declaration": "interface ClientPlacesReport",
+              "description": "What the reader found, and why each absent place is absent.",
+              "fields": [
+                {
+                  "name": "build",
+                  "type": "string | null",
+                  "description": "The client build the user agent names, or null."
+                },
+                {
+                  "name": "unnamedBuild",
+                  "type": "boolean",
+                  "description": "True when no place's record names that build."
+                },
+                {
+                  "name": "reads",
+                  "type": "number",
+                  "description": "How many reads have run."
+                },
+                {
+                  "name": "records",
+                  "type": "number",
+                  "description": "The mounted records the last read indexed."
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "description": "What the last read took, in milliseconds."
+                },
+                {
+                  "name": "places",
+                  "type": "readonly PlaceReport[]",
+                  "description": "One line per place."
+                }
+              ]
+            },
+            {
+              "name": "PlaceReport",
+              "declaration": "interface PlaceReport",
+              "description": "One place, as the last read left it.",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "PlaceName",
+                  "description": "`quickAccess`, `gameMenu` or `quickAccessTabs`."
+                },
+                {
+                  "name": "found",
+                  "type": "boolean",
+                  "description": "Whether the place is handed out."
+                },
+                {
+                  "name": "reason?",
+                  "type": "PlaceReason",
+                  "description": "Why the place is absent."
+                },
+                {
+                  "name": "detail?",
+                  "type": "string",
+                  "description": "Counts and kinds that say more about the reason; never a name or a text of the client's."
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "description": "What the last search of this place took, in milliseconds."
+                },
+                {
+                  "name": "verifiedBuilds",
+                  "type": "readonly string[]",
+                  "description": "The client builds this place's reading is verified on."
+                },
+                {
+                  "name": "readsLeft",
+                  "type": "number",
+                  "description": "How many more reads will look for this place."
+                }
+              ]
+            },
+            {
+              "name": "PlaceName",
+              "declaration": "type PlaceName = \"quickAccess\" | \"gameMenu\" | \"quickAccessTabs\"",
+              "description": "The places the reader looks for, as `ClientPlaces` names them."
+            },
+            {
+              "name": "PlaceReason",
+              "declaration": "type PlaceReason =\n  | \"not-read\"\n  | \"not-found\"\n  | \"several-candidates\"\n  | \"confirmation-failed\"\n  | \"unverified\"\n  | \"no-tree\"\n  | \"not-reached\"",
+              "description": "Why a place is not handed out. A later read may still find one left `not-read`, `not-found`, `several-candidates`, `confirmation-failed`, `no-tree` or `not-reached`, which is a place the read ended before it looked for; `unverified` stands."
+            }
+          ]
+        },
+        {
+          "title": "The app lifecycle",
+          "description": "What `createAppLifecycle` answers.",
+          "symbols": [
+            {
+              "name": "AppLifecycle",
+              "declaration": "interface AppLifecycle",
+              "description": "Tells when apps start and stop, the system sleeps and wakes, and the user goes idle.",
+              "fields": [
+                {
+                  "name": "subscribe(listener)",
+                  "type": "(listener: (event: AppLifecycleEvent) => void) => () => void",
+                  "description": "Tells `listener` each event; answers the remover. The first listener registers with the client, and the last one to leave takes every registration off. The client keeps one listener for the user's activity: once anything else registers for it, `active` and `idle` stop coming."
+                },
+                {
+                  "name": "running()",
+                  "type": "readonly RunningApp[]",
+                  "description": "The apps the client lists as running, less the ones whose stop was heard."
+                },
+                {
+                  "name": "report()",
+                  "type": "AppLifecycleReport",
+                  "description": "What the client offers the lifecycle now."
+                }
+              ]
+            },
+            {
+              "name": "AppLifecycleEvent",
+              "declaration": "interface AppLifecycleEvent",
+              "description": "One thing the lifecycle tells its listeners.",
+              "fields": [
+                {
+                  "name": "kind",
+                  "type": "AppLifecycleKind",
+                  "description": "What the event tells."
+                },
+                {
+                  "name": "appId?",
+                  "type": "number",
+                  "description": "On an app's start and stop."
+                },
+                {
+                  "name": "name?",
+                  "type": "string",
+                  "description": "On an app's start and stop, once the running list has named the app."
+                },
+                {
+                  "name": "at",
+                  "type": "number",
+                  "description": "Wall time, in milliseconds."
+                },
+                {
+                  "name": "exact",
+                  "type": "boolean",
+                  "description": "False when the reader inferred it: from the running list, or from the clocks for a sleep."
+                }
+              ]
+            },
+            {
+              "name": "AppLifecycleKind",
+              "declaration": "type AppLifecycleKind =\n  | \"app.start\"\n  | \"app.stop\"\n  | \"suspend\"\n  | \"resume\"\n  | \"active\"\n  | \"idle\"",
+              "description": "What an event tells."
+            },
+            {
+              "name": "RunningApp",
+              "declaration": "interface RunningApp",
+              "description": "An app the client lists as running.",
+              "fields": [
+                {
+                  "name": "appId",
+                  "type": "number",
+                  "description": "The app's id."
+                },
+                {
+                  "name": "name?",
+                  "type": "string",
+                  "description": "The app's name, once the running list has named it."
+                },
+                {
+                  "name": "since?",
+                  "type": "number",
+                  "description": "When its start was heard; absent for an app whose start no listener was there for."
+                }
+              ]
+            },
+            {
+              "name": "AppLifecycleReport",
+              "declaration": "interface AppLifecycleReport",
+              "description": "What the client offers the lifecycle now.",
+              "fields": [
+                {
+                  "name": "notices",
+                  "type": "readonly LifecycleNotice[]",
+                  "description": "The notices the client offers a registration for; a kind whose notice it lacks never comes."
+                },
+                {
+                  "name": "runningList",
+                  "type": "boolean",
+                  "description": "Whether the client holds a running list."
+                }
+              ]
+            },
+            {
+              "name": "LifecycleNotice",
+              "declaration": "type LifecycleNotice = \"lifetime\" | \"suspend\" | \"resume\" | \"activity\"",
+              "description": "What the client tells of: an app's start or stop, a sleep, a wake, the user's activity."
+            }
+          ]
+        },
+        {
+          "title": "Gamepad buttons",
+          "description": "The names of `focus.buttonCodes`.",
+          "symbols": [
+            {
+              "name": "ButtonName",
+              "declaration": "type ButtonName =\n  | \"OK\" | \"CANCEL\" | \"SECONDARY\" | \"OPTIONS\"\n  | \"DIR_UP\" | \"DIR_DOWN\" | \"DIR_LEFT\" | \"DIR_RIGHT\"\n  | \"BUMPER_LEFT\" | \"BUMPER_RIGHT\"\n  | \"TRIGGER_LEFT\" | \"TRIGGER_RIGHT\"\n  | \"SELECT\" | \"START\"",
+              "description": "The client's own names for the physical controls, kept as they are; `OK`, `CANCEL`, `SECONDARY` and `OPTIONS` are A, B, X and Y."
+            },
+            {
+              "name": "ButtonCodes",
+              "declaration": "type ButtonCodes = Readonly<Partial<Record<ButtonName, number>>>",
+              "description": "The code the client gives each control, by the control's name."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "import": "@open-gaming-tools/steam/engine",
+      "parts": [
+        {
+          "title": "Engine entry",
+          "description": [
+            "The engine entry exports what the readers are built from: the reads of a value's shape, the index of the mounted tree, the criteria records with their validation and evaluation, the simulated render, the member table, the places' records and reads, and the reads of an app id and of a lifetime notice. A host that reaches more of the client than the tree composes a wider port from them.",
+            "A plugin has no use for it, and it makes no stability promise before 1.0."
+          ],
+          "groups": [
+            {
+              "title": "App lifecycle",
+              "names": ["appIdOf", "lifetimeOf"]
+            },
+            {
+              "title": "Client build and button codes",
+              "description": "",
+              "names": [
+                "clientBuildOf",
+                "RECORDED_CODES",
+                "buttonCodesFrom",
+                "type ButtonCodes",
+                "type ButtonName"
+              ]
+            },
+            {
+              "title": "Confirmation",
+              "description": "",
+              "names": [
+                "clientsReact",
+                "confirm",
+                "documentHasRecord",
+                "type ConfirmationContext",
+                "type ConfirmationResult",
+                "type ReliedKind",
+                "type ReliedMember"
+              ]
+            },
+            {
+              "title": "Criteria records",
+              "description": "",
+              "names": [
+                "type Candidate",
+                "classAritiesOf",
+                "classMembersOf",
+                "classStaticsOf",
+                "type Confirmation",
+                "type CriteriaGroup",
+                "type CriteriaRecord",
+                "type Criterion",
+                "criterionPasses",
+                "type CustomConfirmation",
+                "type CustomCriterion",
+                "type CustomCriterionKeys",
+                "elementsIn",
+                "enumKeys",
+                "evaluateCheap",
+                "evaluateDeferred",
+                "type EvaluationContext",
+                "fingerprintOf",
+                "type GroupResult",
+                "isInstance",
+                "type Outcome",
+                "outputCarries",
+                "outputShape",
+                "ownValuesOf",
+                "type PropKind",
+                "prototypesOf",
+                "type RecordKind",
+                "renderPasses",
+                "resolveRecord",
+                "type SearchReason",
+                "validateCriteriaRecord",
+                "type VerifiedBuild"
+              ]
+            },
+            {
+              "title": "Game menu",
+              "description": "",
+              "names": [
+                "GAME_MENU_PROPS",
+                "GAME_MENU_RECORD",
+                "appOfOverview",
+                "isAppId",
+                "menuListOf",
+                "menuPartsOf",
+                "topLevelListOf",
+                "type GameMenuProps",
+                "type MenuList",
+                "type MenuParts",
+                "type OwnElement"
+              ]
+            },
+            {
+              "title": "Index of the mounted tree",
+              "description": "",
+              "names": [
+                "ancestorsOf",
+                "arraysIn",
+                "dataProvidedAbove",
+                "indexMounted",
+                "isKeyedList",
+                "isOfType",
+                "keyedListOf",
+                "memoizedListOf",
+                "mountedCount",
+                "placeAbove",
+                "propsOf",
+                "receivedProps",
+                "wrappersAmong",
+                "type MountedIndex"
+              ]
+            },
+            {
+              "title": "Member table",
+              "description": "",
+              "names": [
+                "CODES_BUILDS",
+                "LATER_READS",
+                "MEMBER_RECORDS",
+                "READ_ALONE",
+                "RELIED_PROPS"
+              ]
+            },
+            {
+              "title": "Quick Access panel",
+              "description": "",
+              "names": [
+                "PANEL_LIST_INPUTS",
+                "PANEL_ROOT",
+                "PANEL_ROOT_RECORD",
+                "asRecord",
+                "committedRoot",
+                "panelChain",
+                "panelDocumentOf",
+                "readPanel",
+                "rootCommitted",
+                "type PanelChain",
+                "type PanelRead",
+                "type RecordLike"
+              ]
+            },
+            {
+              "title": "Quick Access tabs",
+              "description": "",
+              "names": [
+                "QUICK_ACCESS_TABS_RECORD",
+                "QUICK_ACCESS_TAB_KEYS",
+                "overlayLevelOf",
+                "tabContentOf",
+                "tabRowsOf",
+                "tabsInList",
+                "tabsOver"
+              ]
+            },
+            {
+              "title": "Readers",
+              "description": "The readers and what they take.",
+              "names": [
+                "placesOver",
+                "readerOver",
+                "outsideRoots",
+                "PLACES_READ_ALONE",
+                "type PluginRoot",
+                "type ReaderDeps",
+                "type PlacesDeps"
+              ]
+            },
+            {
+              "title": "Reads of a value's shape",
+              "description": "",
+              "names": [
+                "arrayInElements",
+                "descriptorCode",
+                "descriptorShape",
+                "functionMarkers",
+                "innerOf",
+                "innerSlot",
+                "isDocumentLike",
+                "isElement",
+                "isNodeLike",
+                "isPlainObject",
+                "isWindowLike",
+                "kindOf",
+                "ownNames",
+                "parameterCountOf",
+                "reactMarker",
+                "readProperty",
+                "renderSlot",
+                "type DescriptorShape",
+                "type ValueKind"
+              ]
+            },
+            {
+              "title": "Resolution",
+              "description": "",
+              "names": [
+                "mountedRecords",
+                "mountedTypes",
+                "settleRecord",
+                "shapeOf",
+                "type Resolution",
+                "type ResolveOptions"
+              ]
+            },
+            {
+              "title": "Scope",
+              "description": "",
+              "names": ["contextScope", "type ClientScope"]
+            },
+            {
+              "title": "Simulated render",
+              "description": "",
+              "names": ["dispatcherSlotOf", "simulateRender", "type DispatcherSlot"]
+            },
+            {
+              "title": "Tree",
+              "description": "",
+              "names": [
+                "containerRecordOf",
+                "firstHostNode",
+                "hasAlternate",
+                "hookStates",
+                "isInstanceOf",
+                "recordOf",
+                "rootContainersOf",
+                "typesOf",
+                "walk",
+                "type RootContainer"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
