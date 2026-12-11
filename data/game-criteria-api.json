@@ -1,0 +1,390 @@
+{
+  "entries": [
+    {
+      "id": "root",
+      "import": "@open-gaming-tools/game-criteria",
+      "parts": [
+        {
+          "title": "Catalog",
+          "description": "The fields, filter types, sort keys and options, in the order a product lists them.",
+          "symbols": [
+            {
+              "name": "FIELDS",
+              "declaration": "const FIELDS: readonly GameField[]",
+              "description": "The 58 fields of a game, under `game.`, in the order a product lists them."
+            },
+            {
+              "name": "SCHEMA",
+              "declaration": "const SCHEMA: Schema",
+              "description": "The fields' types as the resolver's schema, for building snapshots, validating requests and finding what one reads."
+            },
+            {
+              "name": "FILTERS",
+              "declaration": "const FILTERS: Readonly<Record<string, FilterDefinition>>",
+              "description": "The 51 filter types by id, as the resolver's request takes them in `definitions.filters`."
+            },
+            {
+              "name": "SORTS",
+              "declaration": "const SORTS: Readonly<Record<string, SortDefinition>>",
+              "description": "The 21 sort keys by id, as the resolver's request takes them in `definitions.sorts`."
+            },
+            {
+              "name": "OPTIONS",
+              "declaration": "const OPTIONS: Readonly<Record<string, readonly StoredOption[]>>",
+              "description": "The stored options each filter type reads, by id, in the same order as `FILTERS`; an empty list for a type that reads none."
+            },
+            {
+              "name": "VERSION",
+              "declaration": "const VERSION: string",
+              "description": "The version of the package, so a product can report which catalog it runs."
+            }
+          ]
+        },
+        {
+          "title": "Types",
+          "symbols": [
+            {
+              "name": "GameField",
+              "declaration": "interface GameField",
+              "description": "A value a game may have.",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "description": "`game.<name>`."
+                },
+                {
+                  "name": "type",
+                  "type": "FieldType",
+                  "description": "The field's type, as the resolver names it."
+                },
+                {
+                  "name": "unit?",
+                  "type": "\"minutes\" | \"MiB\"",
+                  "description": "The unit of a number the field holds."
+                },
+                {
+                  "name": "uses",
+                  "type": "readonly Use[]",
+                  "description": "Whether the field is read by filters, by sorts or both."
+                },
+                {
+                  "name": "dependsOnAccount",
+                  "type": "boolean",
+                  "description": "True for the friends' and the price fields, which differ between accounts."
+                },
+                {
+                  "name": "family",
+                  "type": "Family",
+                  "description": "The group the field belongs to."
+                }
+              ]
+            },
+            {
+              "name": "Family",
+              "declaration": "type Family = \"library\" | \"activity\" | \"compatibility\" | \"storage\" | \"store\" | \"social\" | \"achievements\"",
+              "description": "The groups the fields, filter types and sort keys fall into."
+            },
+            {
+              "name": "Use",
+              "declaration": "type Use = \"filter\" | \"sort\"",
+              "description": "What a field is read for."
+            },
+            {
+              "name": "StoredOption",
+              "declaration": "interface StoredOption",
+              "description": "A stored option a filter type's definition reads. Texts and controls belong to each product's editor.",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "description": "The option's name in a stored condition."
+                },
+                {
+                  "name": "kind",
+                  "type": "\"number\" | \"numbers\" | \"text\" | \"texts\" | \"choice\"",
+                  "description": "What the option holds."
+                },
+                {
+                  "name": "values?",
+                  "type": "readonly string[]",
+                  "description": "A choice's values in order, as stored text, or the values each of a list's texts may take."
+                },
+                {
+                  "name": "unit?",
+                  "type": "OptionUnit",
+                  "description": "The unit of a number."
+                },
+                {
+                  "name": "min?",
+                  "type": "number",
+                  "description": "The lowest value."
+                },
+                {
+                  "name": "max?",
+                  "type": "number",
+                  "description": "The highest value."
+                },
+                {
+                  "name": "default?",
+                  "type": "OptionValue[\"default\"]",
+                  "description": "What the definition reads when the option is missing."
+                }
+              ]
+            },
+            {
+              "name": "OptionUnit",
+              "declaration": "type OptionUnit = \"days\" | \"hours\" | \"minutes\" | \"MiB\" | \"percent\" | \"currency\" | \"seconds\"",
+              "description": "`currency` is whole units of the store's currency; `seconds` counts from the epoch."
+            }
+          ]
+        },
+        {
+          "title": "Normalizations",
+          "description": "Each reads a platform's raw values and answers a field's value, or `undefined` for not known: never zero or false in its place. They take their arguments alone and read nothing else.",
+          "symbols": [
+            {
+              "name": "knownTime",
+              "declaration": "function knownTime(time: number | undefined): number | undefined",
+              "description": "A time, or `undefined` for 0, which is how a platform says it has none."
+            },
+            {
+              "name": "addedTime",
+              "declaration": "function addedTime(purchased: number | undefined, added: number | undefined): number | undefined",
+              "description": "The purchase time, else when the game was added."
+            },
+            {
+              "name": "sizeInMiB",
+              "declaration": "function sizeInMiB(bytes: number | undefined, installed: boolean | undefined): number | undefined",
+              "description": "A size in MiB; a size of 0 on a game not installed is no size."
+            },
+            {
+              "name": "kindOf",
+              "declaration": "function kindOf(kind: string | undefined): string | undefined",
+              "description": "The kind under the name the catalog uses, such as `soundtrack` for `music` and `software` for `application`."
+            },
+            {
+              "name": "isShortcut",
+              "declaration": "function isShortcut(kind: string | undefined): boolean",
+              "description": "Whether the kind is a shortcut."
+            },
+            {
+              "name": "installedOf",
+              "declaration": "function installedOf(kind: string | undefined, installed: boolean | undefined, bytes: number | undefined): boolean",
+              "description": "Whether a game is installed. A shortcut the platform gives no flag for is installed when it takes space on the disk."
+            },
+            {
+              "name": "ratingOf",
+              "declaration": "function ratingOf(rating: string | undefined): string",
+              "description": "A compatibility rating; `unknown` when the platform gives none."
+            },
+            {
+              "name": "deviceRating",
+              "declaration": "function deviceRating(byFamily: boolean, family: string | undefined, deck: string | undefined): string",
+              "description": "This device's rating: its family's from a platform that rates by family, else the one rated for the handheld."
+            },
+            {
+              "name": "statusGroupsOf",
+              "declaration": "function statusGroupsOf(status: number | undefined, kind: string | undefined, installed: boolean): string[] | undefined",
+              "description": "The display status groups of a game. A shortcut the platform gives no status for is idle once installed."
+            },
+            {
+              "name": "groupsOf",
+              "declaration": "function groupsOf(status: number): string[]",
+              "description": "The status groups a display status falls in."
+            },
+            {
+              "name": "playModesOf",
+              "declaration": "function playModesOf(entry: StoreCategories): string[]",
+              "description": "The play modes of a game from its store categories: the local ones by id, the rest by name."
+            },
+            {
+              "name": "friendsPlayingNow",
+              "declaration": "function friendsPlayingNow(friends: FriendsActivity | undefined, appId: number): number | undefined",
+              "description": "How many friends play the game now."
+            },
+            {
+              "name": "friendsPlayedRecently",
+              "declaration": "function friendsPlayedRecently(friends: FriendsActivity | undefined, appId: number): boolean | undefined",
+              "description": "Whether friends played the game recently."
+            },
+            {
+              "name": "friendsOwning",
+              "declaration": "function friendsOwning(friends: FriendsActivity | undefined, appId: number): number | undefined",
+              "description": "How many friends own the game."
+            },
+            {
+              "name": "friendOwners",
+              "declaration": "function friendOwners(friends: FriendsActivity | undefined, appId: number): string[] | undefined",
+              "description": "The friends who own the game, as opaque account ids, each once."
+            },
+            {
+              "name": "friendsTrend",
+              "declaration": "function friendsTrend(friends: FriendsActivity | undefined, appId: number): number | undefined",
+              "description": "A number that ranks games by the friends playing them, then by the friends owning them."
+            },
+            {
+              "name": "discountOf",
+              "declaration": "function discountOf(price: { readonly discount?: number } | undefined): number | undefined",
+              "description": "A known price's discount, 0 without one."
+            },
+            {
+              "name": "FriendsActivity",
+              "declaration": "interface FriendsActivity",
+              "description": "What a platform knows of the account's friends.",
+              "fields": [
+                {
+                  "name": "playingNow",
+                  "type": "Readonly<Record<string, number>>",
+                  "description": "Friends in each game now, by app id."
+                },
+                {
+                  "name": "playedRecently",
+                  "type": "readonly number[]",
+                  "description": "The app ids friends played recently."
+                },
+                {
+                  "name": "owners?",
+                  "type": "Readonly<Record<string, readonly string[]>>",
+                  "description": "The friends who own each game, by app id, as opaque account ids."
+                }
+              ]
+            },
+            {
+              "name": "StoreCategories",
+              "declaration": "interface StoreCategories",
+              "description": "The store's categories of a game.",
+              "fields": [
+                {
+                  "name": "categories",
+                  "type": "readonly string[]",
+                  "description": "The categories by name."
+                },
+                {
+                  "name": "categoryIds?",
+                  "type": "readonly number[]",
+                  "description": "The categories by the store's id."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tables",
+          "groups": [
+            {
+              "title": "Constants",
+              "description": "The tables the normalizations read, exported so a product can show or extend them.",
+              "names": ["STATUS_GROUPS", "PLAY_MODE_CATEGORIES"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "import": "@open-gaming-tools/game-criteria/contract",
+      "parts": [
+        {
+          "title": "Fixture",
+          "description": "An invented library with each game's field values, the clock, and filter and sort cases with the ids and order the resolver gives with this catalog. Run the cases through your own path to prove it reads the catalog as this package does.",
+          "symbols": [
+            {
+              "name": "CONTRACT",
+              "declaration": "const CONTRACT: ContractFixture",
+              "description": "The fixture."
+            },
+            {
+              "name": "ContractFixture",
+              "declaration": "interface ContractFixture",
+              "description": "The fixture's shape.",
+              "fields": [
+                {
+                  "name": "clock",
+                  "type": "Clock",
+                  "description": "The clock the cases are run with."
+                },
+                {
+                  "name": "games",
+                  "type": "readonly ContractGame[]",
+                  "description": "The games, in library order."
+                },
+                {
+                  "name": "filters",
+                  "type": "readonly ContractFilterCase[]",
+                  "description": "The filter cases."
+                },
+                {
+                  "name": "sorts",
+                  "type": "readonly ContractSortCase[]",
+                  "description": "The sort cases."
+                }
+              ]
+            },
+            {
+              "name": "ContractGame",
+              "declaration": "interface ContractGame",
+              "description": "A game with the values its platform gives, by field id; a field it lacks is unknown.",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "ItemId",
+                  "description": "The game's id."
+                },
+                {
+                  "name": "values",
+                  "type": "Readonly<Partial<Record<string, FieldValue>>>",
+                  "description": "The values by field id."
+                }
+              ]
+            },
+            {
+              "name": "ContractFilterCase",
+              "declaration": "interface ContractFilterCase",
+              "description": "A stored filter condition and the games it passes, in library order.",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "description": "The case's name."
+                },
+                {
+                  "name": "condition",
+                  "type": "FilterCondition",
+                  "description": "The stored condition."
+                },
+                {
+                  "name": "ids",
+                  "type": "readonly ItemId[]",
+                  "description": "The ids it passes."
+                }
+              ]
+            },
+            {
+              "name": "ContractSortCase",
+              "declaration": "interface ContractSortCase",
+              "description": "A sort over the whole library and the order it gives.",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "description": "The case's name."
+                },
+                {
+                  "name": "sort",
+                  "type": "Sort",
+                  "description": "The sort."
+                },
+                {
+                  "name": "ids",
+                  "type": "readonly ItemId[]",
+                  "description": "The ids in order."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

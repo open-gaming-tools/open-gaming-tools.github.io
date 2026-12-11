@@ -1,0 +1,64 @@
+<!-- title: game-criteria -->
+<!-- description: The fields of a game, filter types, sort keys and options over them, and the readings of a platform's raw values, as data for @santojon/resolver. -->
+<h1>@open-gaming-tools/game-criteria</h1>
+<p class="lead">
+  The fields a game has in a player's library, the filter types and sort keys over them, and the
+  functions that read a platform's raw values as those fields. Two products that show the same
+  library through stored conditions and sorts read their meaning from this one catalog, so the same
+  condition over the same games, data and clock gives the same games in the same order in both.
+</p>
+
+<p>
+  Everything is data and pure functions in the shapes of
+  <a href="https://github.com/santojon/resolver">@santojon/resolver</a>, the engine that evaluates
+  and sorts. The package reads no storage, network or clock, keeps no state and registers nothing.
+</p>
+<p>
+  <a href="https://www.npmjs.com/package/@open-gaming-tools/game-criteria">npm</a> ·
+  <a href="https://github.com/open-gaming-tools/game-criteria">GitHub</a> · MIT licensed
+</p>
+<p>
+  The engine is a peer dependency. The package has no runtime dependency and ships ESM and CJS
+  builds, each with its type declarations.
+</p>
+
+<h2 id="what-it-holds">What it holds</h2>
+<ul>
+  <li>
+    <strong>Fields:</strong> 58 fields under <code>game.</code>, each with its type, unit, uses
+    (<code>filter</code>, <code>sort</code>), family and whether it depends on the account.
+    <code>SCHEMA</code> gives their types as the engine's schema.
+  </li>
+  <li>
+    <strong>Filter types and sort keys:</strong> 51 filter types and 21 sort keys, as definitions a
+    request takes as they are.
+  </li>
+  <li>
+    <strong>Options:</strong> for each filter type, the stored options its definition reads, with
+    their kind, values, unit, bounds and default.
+  </li>
+  <li>
+    <strong>Normalizations:</strong> times, sizes, kinds, ratings, display statuses, store
+    categories, friends' activity and prices, from a platform's raw values to a field's value or
+    unknown.
+  </li>
+  <li>
+    <strong>Contract fixture:</strong> the <code>/contract</code> entry, an invented library with
+    filter and sort cases and the ids the engine gives for each.
+  </li>
+</ul>
+
+<h2 id="versions">Versions</h2>
+<p>
+  Products store the catalog's ids: field ids, filter types, sort keys, option names and the option
+  values a definition names. Renaming or removing one, or changing what a definition passes or how a
+  key orders for any input, is a breaking change, which raises the minor version before 1.0 and the
+  major after it. Adding a field, an id or metadata is not.
+</p>
+
+<h2 id="where-next">Where next</h2>
+<ul>
+  <li><a href="/game-criteria/getting-started/">Getting started</a>: install and resolve a first request.</li>
+  <li><a href="/game-criteria/api/">API reference</a>: the package's root and its <code>/contract</code> entry.</li>
+  <li><a href="/game-criteria/changes/">Changes</a>: what each release brings.</li>
+</ul>

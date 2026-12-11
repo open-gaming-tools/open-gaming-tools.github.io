@@ -22,7 +22,7 @@ Node script with no dependency besides Biome.
 | Path | Holds |
 |---|---|
 | `content/` | One HTML file per page: comment lines for the title and description, then the body. `content/steam/api.html` is served at `/steam/api/`. |
-| `data/steam-api.json` | The API reference of `@open-gaming-tools/steam`; `{{api:steam/root}}` and `{{api:steam/engine}}` in `content/steam/api.html` render it. |
+| `data/*-api.json` | The API reference of each package, as `steam-api.json` and `game-criteria-api.json`; `{{api:steam/root}}` and `{{api:steam/engine}}` in `content/steam/api.html` render the first. |
 | `site.json` | The site name, the top navigation and each section's side navigation. |
 | `assets/` | The stylesheet, the icon and the logo, copied as they are. |
 | `scripts/` | The generator (`build.js`), the link check and a local server. |
@@ -36,7 +36,7 @@ pnpm run build   # writes dist/
 pnpm run serve   # serves dist/ at http://localhost:8080
 ```
 
-To change the API reference, edit `data/steam-api.json`: each symbol has a name, a declaration, a
+To change the API reference, edit the package's `data/<package>-api.json`: each symbol has a name, a declaration, a
 description and, optionally, its fields. To add a page, add a file under `content/` and, for a
 section, a line in `site.json`.
 

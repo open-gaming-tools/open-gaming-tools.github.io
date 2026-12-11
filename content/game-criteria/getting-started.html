@@ -1,0 +1,84 @@
+<!-- title: Getting started -->
+<!-- description: Install @open-gaming-tools/game-criteria and resolve a first request over a few games. -->
+<h1>Getting started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code>npm install @open-gaming-tools/game-criteria @santojon/resolver</code></pre>
+<p>
+  The engine is a peer dependency: the definitions are written in its types. The package has no
+  runtime dependency.
+</p>
+
+<h2 id="first-request">Your first request</h2>
+<p>
+  Turn the games your platform lists into a snapshot with <code>SCHEMA</code>, then pass
+  <code>FILTERS</code> and <code>SORTS</code> as the request's definitions. A field without a value
+  gets no cell, so it reads as not known.
+</p>
+<pre><code>import { resolve, snapshotFrom } from "@santojon/resolver";
+import { FILTERS, knownTime, SCHEMA, SORTS } from "@open-gaming-tools/game-criteria";
+
+// A last-played time of 0 means never.
+const games = [
+  { id: 10, installed: true, lastPlayed: Date.parse("2026-03-02T20:00:00Z"), playtime: 600 },
+  { id: 20, installed: true, lastPlayed: Date.parse("2026-11-28T21:00:00Z"), playtime: 90 },
+  { id: 30, installed: true, lastPlayed: 0, playtime: 0 },
+  { id: 40, installed: false, lastPlayed: Date.parse("2025-07-14T18:00:00Z"), playtime: 1200 },
+];
+
+const { snapshot, diagnostics } = snapshotFrom(
+  games.map((game) =&gt; ({
+    id: game.id,
+    "game.installed": game.installed,
+    "game.lastPlayed": knownTime(game.lastPlayed),
+    "game.playtime": game.playtime,
+  })),
+  SCHEMA,
+);
+if (!snapshot) throw new Error(JSON.stringify(diagnostics));
+
+// Installed games not played for a month, the most played first.
+const result = resolve(
+  {
+    source: {
+      kind: "filter",
+      condition: {
+        match: "all",
+        conditions: [{ filter: "installed" }, { filter: "neglected", options: { days: 30 } }],
+      },
+    },
+    sort: { keys: "playtime" },
+    limit: 20,
+    viewId: "backlog",
+    seed: 1,
+    clock: { now: Date.parse("2026-12-01T12:00:00Z"), offsetMinutes: 0 },
+    definitions: { filters: FILTERS, sorts: SORTS },
+  },
+  snapshot,
+);
+
+result.ids; // [10]</code></pre>
+<p>
+  Game 20 was played this week, game 40 is not installed and game 30 was never played: it has no
+  last-played time, so <code>neglected</code> does not pass it. A definition says what a value not
+  known reads as.
+</p>
+
+<h2 id="options">Options for an editor</h2>
+<p>
+  <code>OPTIONS</code> says, for each filter type, the stored options its definition reads, with
+  their kind, values, unit, bounds and default. <code>OPTIONS.neglected</code> gives the
+  <code>days</code> above and their default. Texts and controls belong to your editor.
+</p>
+
+<h2 id="contract">Check your reading</h2>
+<p>
+  <code>CONTRACT</code>, from <code>@open-gaming-tools/game-criteria/contract</code>, is an invented
+  library with filter and sort cases and the ids the engine gives for each. Run the cases through
+  your own path to check it reads the catalog as this package does.
+</p>
+<pre><code>import { CONTRACT } from "@open-gaming-tools/game-criteria/contract";
+
+for (const filter of CONTRACT.filters) {
+  // Resolve filter.condition over CONTRACT.games and CONTRACT.clock; expect filter.ids.
+}</code></pre>

@@ -85,7 +85,7 @@
             {
               "name": "createAppLifecycle",
               "declaration": "function createAppLifecycle(options?: AppLifecycleOptions): AppLifecycle",
-              "description": "Makes a reader of the apps' lifecycle: their starts and stops, the system's sleeps and wakes and the user's activity. Nothing registers with the client until the first listener subscribes."
+              "description": "Makes a reader of the apps' lifecycle: their starts and stops, the system's sleeps and wakes and the user's activity. Nothing registers with the client until the first listener subscribes. Pass `notices` to register for only some of them."
             },
             {
               "name": "AppLifecycleOptions",
@@ -111,6 +111,11 @@
                   "name": "later?",
                   "type": "(task: () => void) => void",
                   "description": "Runs a task after the current one; a zero timeout by default."
+                },
+                {
+                  "name": "notices?",
+                  "type": "readonly LifecycleNotice[]",
+                  "description": "The notices the lifecycle registers for; all four by default. Leave `activity` out when you have no use for `active` and `idle`: the client keeps one listener for the user's activity, and a lifecycle without it never takes that listener from whoever holds it. A kind whose notice is left out comes only as another notice infers it. Since 0.2.0."
                 }
               ]
             },
@@ -596,7 +601,7 @@
                 {
                   "name": "report()",
                   "type": "AppLifecycleReport",
-                  "description": "What the client offers the lifecycle now."
+                  "description": "What the client offers the lifecycle now, and what is registered."
                 }
               ]
             },
@@ -662,12 +667,17 @@
             {
               "name": "AppLifecycleReport",
               "declaration": "interface AppLifecycleReport",
-              "description": "What the client offers the lifecycle now.",
+              "description": "What the client offers the lifecycle now, and what is registered.",
               "fields": [
                 {
                   "name": "notices",
                   "type": "readonly LifecycleNotice[]",
                   "description": "The notices the client offers a registration for; a kind whose notice it lacks never comes."
+                },
+                {
+                  "name": "registered?",
+                  "type": "readonly LifecycleNotice[]",
+                  "description": "The notices whose registration stands now: from the first listener until the last one leaves. Since 0.2.0."
                 },
                 {
                   "name": "runningList",
@@ -708,13 +718,13 @@
         {
           "title": "Engine entry",
           "description": [
-            "The engine entry exports what the readers are built from: the reads of a value's shape, the index of the mounted tree, the criteria records with their validation and evaluation, the simulated render, the member table, the places' records and reads, and the reads of an app id and of a lifetime notice. A host that reaches more of the client than the tree composes a wider port from them.",
+            "The engine entry exports what the readers are built from: the reads of a value's shape, the index of the mounted tree, the criteria records with their validation and evaluation, the simulated render, the member table, the places' records and reads, and the reads of an app id and of a lifetime notice. A host that reaches more of the client than the tree composes a wider port from them. The records a host hands to `readerOver` or `placesOver` are validated once, as the reader is made: one refused is never searched and reads `unverified`, with what the rules found.",
             "A plugin has no use for it, and it makes no stability promise before 1.0."
           ],
           "groups": [
             {
               "title": "App lifecycle",
-              "names": ["appIdOf", "lifetimeOf"]
+              "names": ["appIdOf", "isAppId", "lifetimeOf"]
             },
             {
               "title": "Client build and button codes",
@@ -785,7 +795,6 @@
                 "GAME_MENU_PROPS",
                 "GAME_MENU_RECORD",
                 "appOfOverview",
-                "isAppId",
                 "menuListOf",
                 "menuPartsOf",
                 "topLevelListOf",
@@ -818,13 +827,7 @@
             {
               "title": "Member table",
               "description": "",
-              "names": [
-                "CODES_BUILDS",
-                "LATER_READS",
-                "MEMBER_RECORDS",
-                "READ_ALONE",
-                "RELIED_PROPS"
-              ]
+              "names": ["CODES_BUILDS", "MEMBER_RECORDS", "READ_ALONE", "RELIED_PROPS", "RETRIES"]
             },
             {
               "title": "Quick Access panel",
