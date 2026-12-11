@@ -107,6 +107,13 @@ const stop = lifecycle.subscribe((event) =&gt; {
 lifecycle.running(); // the apps running now, with `since` for a start it heard
 stop();</code></pre>
 <p>
+  A lifecycle registers for all four notices by default. Pass <code>notices</code> to leave some
+  out. The client keeps one listener for the user's activity, so a lifecycle that has no use for
+  <code>active</code> and <code>idle</code> leaves <code>activity</code> out and never takes that
+  listener from whoever holds it.
+</p>
+<pre><code>const lifecycle = createAppLifecycle({ notices: ["lifetime", "suspend", "resume"] });</code></pre>
+<p>
   The kinds are <code>app.start</code>, <code>app.stop</code>, <code>suspend</code>,
   <code>resume</code>, <code>active</code> and <code>idle</code>. What <code>exact</code> means is in
   <a href="/steam/concepts/#lifecycle">Concepts</a>.

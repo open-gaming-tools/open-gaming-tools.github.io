@@ -148,12 +148,20 @@
   again.
 </p>
 <p>
-  <code>report()</code> names the notices the client offers, and whether it holds a running list: a
-  kind whose notice is missing never comes.
+  <code>report()</code> names the notices the client offers, those registered now and whether the
+  client holds a running list: a kind whose notice is missing never comes.
+</p>
+<p>
+  The <code>notices</code> option lists what the reader registers for: <code>lifetime</code>
+  (starts and stops), <code>suspend</code>, <code>resume</code> and <code>activity</code>
+  (<code>active</code> and <code>idle</code>), all four by default. A notice left out is never
+  registered. Its events then come only as another notice infers them: a wake still dates a sleep
+  the clocks showed and still reads the running list again.
 </p>
 <p>
   The client keeps a single listener for the user's activity. When anything else in the client
   registers for it after the reader did, another reader included, <code>active</code> and
-  <code>idle</code> stop coming to the earlier one, and nothing tells it so. Starts, stops, sleeps
+  <code>idle</code> stop coming to the earlier one, and nothing tells it so. A reader that leaves
+  <code>activity</code> out never takes it from anyone. Starts, stops, sleeps
   and wakes reach every reader.
 </p>

@@ -7,6 +7,19 @@
   the package's <code>CHANGELOG.md</code> lists them one line per change.
 </p>
 
+<h2 id="0-2-0">0.2.0</h2>
+<ul>
+  <li>
+    <code>createAppLifecycle</code> takes <code>notices</code>, to register for only some of the
+    client's notices. Leave <code>activity</code> out and the lifecycle never takes the client's
+    single activity listener from whoever holds it.
+  </li>
+  <li>The lifecycle's <code>report()</code> names the notices registered now, in <code>registered</code>.</li>
+  <li><strong>Breaking</strong>, <code>/engine</code> entry: the records a host hands to <code>readerOver</code> or <code>placesOver</code> are validated once, as the reader is made. A refused record is never searched and reads <code>unverified</code>, with what the rules found.</li>
+  <li><strong>Breaking</strong>, <code>/engine</code> entry: a record's fingerprint also covers the version of the package's evaluation, so a record verified while a criterion meant something else is verified again.</li>
+  <li><strong>Breaking</strong>, <code>/engine</code> entry: <code>LATER_READS</code> is now <code>RETRIES</code>.</li>
+</ul>
+
 <h2 id="0-1-1">0.1.1</h2>
 <ul>
   <li>The package states where its code comes from, and carries a trademark notice.</li>

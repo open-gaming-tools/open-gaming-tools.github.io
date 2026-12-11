@@ -2,14 +2,60 @@
   "name": "Open Gaming Tools",
   "url": "https://open-gaming-tools.github.io",
   "repository": "https://github.com/open-gaming-tools",
-  "nav": [{ "title": "Home", "path": "/" }, { "title": "steam", "path": "/steam/" }],
+  "nav": [
+    {
+      "title": "Home",
+      "path": "/"
+    },
+    {
+      "title": "steam",
+      "path": "/steam/"
+    },
+    {
+      "title": "game-criteria",
+      "path": "/game-criteria/"
+    }
+  ],
   "sections": {
     "steam": [
-      { "title": "Overview", "path": "/steam/" },
-      { "title": "Getting started", "path": "/steam/getting-started/" },
-      { "title": "Concepts", "path": "/steam/concepts/" },
-      { "title": "API reference", "path": "/steam/api/" },
-      { "title": "Changes", "path": "/steam/changes/" }
+      {
+        "title": "Overview",
+        "path": "/steam/"
+      },
+      {
+        "title": "Getting started",
+        "path": "/steam/getting-started/"
+      },
+      {
+        "title": "Concepts",
+        "path": "/steam/concepts/"
+      },
+      {
+        "title": "API reference",
+        "path": "/steam/api/"
+      },
+      {
+        "title": "Changes",
+        "path": "/steam/changes/"
+      }
+    ],
+    "game-criteria": [
+      {
+        "title": "Overview",
+        "path": "/game-criteria/"
+      },
+      {
+        "title": "Getting started",
+        "path": "/game-criteria/getting-started/"
+      },
+      {
+        "title": "API reference",
+        "path": "/game-criteria/api/"
+      },
+      {
+        "title": "Changes",
+        "path": "/game-criteria/changes/"
+      }
     ]
   }
 }
