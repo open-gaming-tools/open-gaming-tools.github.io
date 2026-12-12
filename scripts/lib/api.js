@@ -23,7 +23,8 @@ const paragraphs = (text) =>
 
 const code = (text) => `<pre><code>${escapeHtml(text)}</code></pre>`;
 
-// One documented symbol: a heading with an anchor, its declaration, what it does and its fields.
+// One documented symbol: a heading with an anchor, its declaration, what it does, its fields and
+// its examples.
 export function renderSymbol(symbol) {
   const id = slug(symbol.name);
   return [
@@ -31,6 +32,7 @@ export function renderSymbol(symbol) {
     code(symbol.declaration),
     paragraphs(symbol.description),
     fieldsTable(symbol.fields),
+    ...(symbol.examples ?? []).map(code),
   ]
     .filter(Boolean)
     .join("\n");
@@ -39,25 +41,14 @@ export function renderSymbol(symbol) {
 const nameList = (names) =>
   `<p class="names">${names.map((name) => `<code>${escapeHtml(name)}</code>`).join(" ")}</p>`;
 
-export function renderGroup(group) {
-  return [
-    `<h3 id="${slug(group.title)}">${escapeHtml(group.title)}</h3>`,
-    paragraphs(group.description),
-    nameList(group.names),
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
 const renderPart = (part) =>
   [
-    `<h2 id="${slug(part.title)}">${escapeHtml(part.title)}</h2>`,
-    paragraphs(part.description),
+    `<h2 id="${part.id ?? slug(part.title)}">${escapeHtml(part.title)}</h2>`,
     ...(part.symbols ?? []).map(renderSymbol),
-    ...(part.groups ?? []).map(renderGroup),
+    part.names ? nameList(part.names) : "",
   ]
     .filter(Boolean)
     .join("\n");
 
-// The reference of one entry point, from data/<package>-api.json.
+// The reference of one entry point: its parts, each with documented symbols or a list of names.
 export const renderApi = (entry) => entry.parts.map(renderPart).join("\n");

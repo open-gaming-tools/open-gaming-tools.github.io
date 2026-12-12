@@ -14,31 +14,48 @@
 </div>
 
 The website of [Open Gaming Tools](https://github.com/open-gaming-tools): the home page and the guides
-and API reference of each package. It is plain HTML written by hand, built into `dist/` by a small
-Node script with no dependency besides Biome.
+and API reference of each package. The guides are plain HTML written by hand; the version, the
+changes and the API reference come from each package as published, installed as a dev dependency.
+A small Node script builds it all into `dist/`, with Biome and the TypeScript compiler as its only
+other dependencies.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
 | `content/` | One HTML file per page: comment lines for the title and description, then the body. `content/steam/api.html` is served at `/steam/api/`. |
-| `data/*-api.json` | The API reference of each package, as `steam-api.json` and `game-criteria-api.json`; `{{api:steam/root}}` and `{{api:steam/engine}}` in `content/steam/api.html` render the first. |
 | `site.json` | The site name, the top navigation and each section's side navigation. |
 | `assets/` | The stylesheet, the icon and the logo, copied as they are. |
-| `scripts/` | The generator (`build.js`), the link check and a local server. |
+| `scripts/` | The generator (`build.js`), the checks of the examples and the links, and a local server. |
+
+A page takes what a package publishes through tags, each naming the package or one of its entries
+as you would import it. An entry whose every export has a `@category` tag is split by category, and
+any other by kind.
+
+| Tag | Becomes |
+|---|---|
+| `{{api:@open-gaming-tools/steam}}` | The reference of the entry, from its declarations and their doc comments. |
+| `{{names:@open-gaming-tools/steam/engine}}` | The names the entry exports. |
+| `{{changes:@open-gaming-tools/steam}}` | The releases in the package's `CHANGELOG.md`. |
+| `{{version:@open-gaming-tools/steam}}` | The version installed. |
 
 ## Working on it
 
 ```sh
 pnpm install
-pnpm run check   # format, lint, tests, build and link check
+pnpm run check   # format, lint, tests, examples, build and link check
 pnpm run build   # writes dist/
 pnpm run serve   # serves dist/ at http://localhost:8080
 ```
 
-To change the API reference, edit the package's `data/<package>-api.json`: each symbol has a name, a declaration, a
-description and, optionally, its fields. To add a page, add a file under `content/` and, for a
-section, a line in `site.json`.
+The code examples of the guides are compiled against the installed packages, so one that no longer
+matches the types fails the check; a shell example is marked `class="language-sh"` and left out.
+To change the reference, change the doc comments in the package and release it. To add a page, add
+a file under `content/` and, for a section, a line in `site.json`.
+
+Renovate brings in each release of the documented packages and of `@santojon/resolver`, which the
+examples use, a day after it is published, the same wait pnpm keeps, and merges it once CI passes;
+nothing else is updated that way.
 
 ## Publishing
 

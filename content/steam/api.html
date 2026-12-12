@@ -2,10 +2,27 @@
 <!-- description: The public API of @open-gaming-tools/steam: the root entry and the /engine entry. -->
 <h1>API reference</h1>
 <p>
-  The package has two entry points: the root, which a plugin uses, and <code>/engine</code>, which
-  a host that composes its own port uses.
+  The reference of <code>@open-gaming-tools/steam</code> {{version:@open-gaming-tools/steam}}, read
+  from the types it publishes. The package has two entry points: the root, which a plugin uses, and
+  <code>/engine</code>, which a host that composes its own port uses.
 </p>
 <p>The root entry: <code>import { createClientUi, createClientPlaces } from "@open-gaming-tools/steam"</code>.</p>
-{{api:steam/root}}
+<p>
+  Nothing is read until you call <code>read</code> on the first two readers, and nothing registers
+  with the client until the lifecycle gets its first listener.
+</p>
+{{api:@open-gaming-tools/steam}}
+
+<h2 id="engine-entry">Engine entry</h2>
 <p>The engine entry: <code>import { RELIED_PROPS } from "@open-gaming-tools/steam/engine"</code>.</p>
-{{api:steam/engine}}
+<p>
+  It exports what the readers are built from: the reads of a value's shape, the index of the
+  mounted tree, the criteria records with their validation and evaluation, the simulated render,
+  the member table, the places' records and reads, and the reads of an app id and of a lifetime
+  notice. A host that reaches more of the client than the tree composes a wider port from them.
+  The records a host hands to <code>readerOver</code> or <code>placesOver</code> are validated
+  once, as the reader is made: one refused is never searched and reads <code>unverified</code>,
+  with what the rules found.
+</p>
+<p>A plugin has no use for it, and it makes no stability promise before 1.0.</p>
+{{names:@open-gaming-tools/steam/engine}}

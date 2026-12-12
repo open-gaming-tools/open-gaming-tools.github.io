@@ -2,10 +2,25 @@
 <!-- description: The public API of @open-gaming-tools/game-criteria: the root entry and the /contract entry. -->
 <h1>API reference</h1>
 <p>
-  The package has two entry points: the root, with the catalog and the normalizations, and
-  <code>/contract</code>, with the fixture a product checks itself against.
+  The reference of <code>@open-gaming-tools/game-criteria</code>
+  {{version:@open-gaming-tools/game-criteria}}, read from the types it publishes. The package has
+  two entry points: the root, with the catalog and the normalizations, and <code>/contract</code>,
+  with the fixture a product checks itself against.
 </p>
 <p>The root entry: <code>import { FILTERS, SORTS, SCHEMA } from "@open-gaming-tools/game-criteria"</code>.</p>
-{{api:game-criteria/root}}
+<p>
+  The constants are the catalog: the fields, filter types, sort keys and options, in the order a
+  product lists them. The functions are the normalizations: each reads a platform's raw values and
+  answers a field's value, or <code>undefined</code> for not known, never zero or false in its
+  place. They take their arguments alone and read nothing else.
+</p>
+{{api:@open-gaming-tools/game-criteria}}
+
+<h2 id="contract-entry">Contract entry</h2>
 <p>The contract entry: <code>import { CONTRACT } from "@open-gaming-tools/game-criteria/contract"</code>.</p>
-{{api:game-criteria/contract}}
+<p>
+  An invented library with each game's field values, the clock, and filter and sort cases with the
+  ids and order the resolver gives with this catalog. Run the cases through your own path to prove
+  it reads the catalog as this package does.
+</p>
+{{api:@open-gaming-tools/game-criteria/contract}}

@@ -1,12 +1,15 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { renderApi } from "./api.js";
+import { renderChanges } from "./changes.js";
 import { layout } from "./layout.js";
+import { packageAt, specifierOf } from "./package.js";
 import { outputOf, pathOf, parsePage, sectionOf } from "./page.js";
+import { exportsOf, namesOf, partsOf } from "./types.js";
 
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
 
-async function htmlFilesIn(dir, base = "") {
+export async function htmlFilesIn(dir, base = "") {
   const found = [];
   for (const entry of await readdir(join(dir, base), { withFileTypes: true })) {
     const name = join(base, entry.name);
@@ -16,24 +19,30 @@ async function htmlFilesIn(dir, base = "") {
   return found.sort();
 }
 
-// `{{api:<data file>/<entry>}}` becomes that entry's reference, from data/<data file>-api.json.
-export async function fillApi(body, dataDir) {
-  const tags = [...body.matchAll(/\{\{api:([\w-]+)\/([\w-]+)\}\}/g)];
-  let filled = body;
-  for (const [tag, file, id] of tags) {
-    const data = await readJson(join(dataDir, `${file}-api.json`));
-    const entry = data.entries.find((candidate) => candidate.id === id);
-    if (!entry) throw new Error(`${tag}: no entry "${id}" in ${file}-api.json`);
-    filled = filled.replace(tag, renderApi(entry));
-  }
-  return filled;
+const symbolsOf = (pkg, { subpath }) => exportsOf(pkg.typesOf(subpath));
+
+// What each tag of a page becomes, from the package it names as installed.
+const TAGS = {
+  api: (pkg, spec) => renderApi({ parts: partsOf(symbolsOf(pkg, spec), spec.entry) }),
+  names: (pkg, spec) => renderApi({ parts: namesOf(symbolsOf(pkg, spec), spec.entry) }),
+  changes: (pkg) => renderChanges(pkg.changelog()),
+  version: (pkg) => pkg.version,
+};
+
+// `{{api:@scope/name/entry}}` becomes that entry's reference and `{{names:...}}` its names;
+// `{{changes:@scope/name}}` and `{{version:@scope/name}}` the package's changes and version.
+export function fillTags(body, root) {
+  return body.replace(/\{\{(api|names|changes|version):([@\w./-]+)\}\}/g, (_, tag, specifier) => {
+    const spec = specifierOf(specifier);
+    return TAGS[tag](packageAt(join(root, "node_modules", spec.name)), spec);
+  });
 }
 
 async function pageOf(file, root, site) {
   const text = await readFile(join(root, "content", file), "utf8");
   const page = parsePage(text, file);
   const path = pathOf(file);
-  const body = await fillApi(page.body, join(root, "data"));
+  const body = fillTags(page.body, root);
   return { ...page, body, path, section: sectionOf(path), site };
 }
 

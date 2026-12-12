@@ -178,6 +178,21 @@ importers:
       '@biomejs/biome':
         specifier: ~2.6.7
         version: 2.6.10
+      '@open-gaming-tools/game-criteria':
+        specifier: 0.1.0
+        version: 0.1.0(@santojon/resolver@0.2.0)
+      '@open-gaming-tools/steam':
+        specifier: 0.2.0
+        version: 0.2.0
+      '@santojon/resolver':
+        specifier: 0.2.0
+        version: 0.2.0
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      typescript:
+        specifier: npm:@typescript/typescript6@^6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
 packages:
 
@@ -250,6 +265,32 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@open-gaming-tools/game-criteria@0.1.0':
+    resolution: {integrity: sha512-hk+QzWdJqQ2s/9bxwdJdlP3DDAvK+qrFrcWuZi5dpzFpsdkyOhxdmxPpfIvM/qKlt04p6iKDHXUMD6yzdm7KCA==}
+    peerDependencies:
+      '@santojon/resolver': ^0.2.0
+
+  '@open-gaming-tools/steam@0.2.0':
+    resolution: {integrity: sha512-mE9exIaU4tmxpw4KH1b00yoq4O2+BV8U6WTi7TIxIR9RevtlZBvp+vSCf2mmnsrZrsDxEX78qa8eRhdwEyI75Q==}
+
+  '@santojon/resolver@0.2.0':
+    resolution: {integrity: sha512-+x+B7chU2AVAS8FLH4gHT48Y19hMcY4YY8KErqXL4CUMv8f8953cKrhHcljRBmDuA3Y7q8ITZhi4ftS5dCP/Xw==}
+
+  '@types/react@19.3.3':
+    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+
+  '@typescript/typescript6@6.0.2':
+    resolution: {integrity: sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==}
+    hasBin: true
+
+  csstype@3.2.4:
+    resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
+
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
 snapshots:
 
   '@biomejs/biome@2.6.10':
@@ -294,3 +335,23 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
+
+  '@open-gaming-tools/game-criteria@0.1.0(@santojon/resolver@0.2.0)':
+    dependencies:
+      '@santojon/resolver': 0.2.0
+
+  '@open-gaming-tools/steam@0.2.0': {}
+
+  '@santojon/resolver@0.2.0': {}
+
+  '@types/react@19.3.3':
+    dependencies:
+      csstype: 3.2.4
+
+  '@typescript/typescript6@6.0.2':
+    dependencies:
+      '@typescript/old': typescript@6.0.3
+
+  csstype@3.2.4: {}
+
+  typescript@6.0.3: {}
