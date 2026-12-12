@@ -14,8 +14,9 @@
     "format": "biome format --write",
     "format:check": "biome format",
     "test": "node --test test/",
+    "check:examples": "node scripts/check-examples.js",
     "check:links": "node scripts/check-links.js",
-    "check": "pnpm run format:check && pnpm run lint && pnpm run test && pnpm run build && pnpm run check:links"
+    "check": "pnpm run format:check && pnpm run lint && pnpm run test && pnpm run check:examples && pnpm run build && pnpm run check:links"
   },
   "author": "Jonathan Santos",
   "license": "MIT",
@@ -24,7 +25,12 @@
     "url": "git+https://github.com/open-gaming-tools/open-gaming-tools.github.io.git"
   },
   "devDependencies": {
-    "@biomejs/biome": "~2.6.7"
+    "@biomejs/biome": "~2.6.7",
+    "@open-gaming-tools/game-criteria": "0.1.0",
+    "@open-gaming-tools/steam": "0.2.0",
+    "@santojon/resolver": "0.2.0",
+    "@types/react": "19.3.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "packageManager": "pnpm@12.21.0"
 }

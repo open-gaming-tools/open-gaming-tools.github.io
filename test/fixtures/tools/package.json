@@ -1,0 +1,19 @@
+{
+  "name": "@example/tools",
+  "version": "1.2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./types/index.js"
+      }
+    },
+    "./extra": {
+      "types": "./types/extra.d.ts"
+    },
+    "./kit": {
+      "types": "./types/kit.d.ts"
+    }
+  }
+}

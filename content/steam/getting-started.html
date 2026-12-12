@@ -3,7 +3,7 @@
 <h1>Getting started</h1>
 
 <h2 id="install">Install</h2>
-<pre><code>npm install @open-gaming-tools/steam</code></pre>
+<pre><code class="language-sh">npm install @open-gaming-tools/steam</code></pre>
 <p>
   The package has no runtime dependency. You bring the React you draw with, and it has to be the
   client's own: with any other copy the map stays empty.
@@ -75,9 +75,11 @@ report.members;       // per member: found, or the reason, a detail, the reads l
 </p>
 <pre><code>import { createClientPlaces } from "@open-gaming-tools/steam";
 
+const myEntries = new WeakSet&lt;object&gt;(); // the elements you put in a game menu's list
+
 const places = createClientPlaces({
   pluginRoot: (element) =&gt; element.hasAttribute("data-my-plugin"),
-  ownElement: (element) =&gt; isMyEntry(element),
+  ownElement: (element) =&gt; myEntries.has(element as object),
 });
 await places.read();
 
@@ -85,7 +87,9 @@ const box = places.quickAccess?.measure(); // shown, wide, the narrow width, the
 const tabs = places.quickAccessTabs;       // the client's tabs in the strip, a mounted tab's rows
 tabs?.overlayLevel();                      // the level control's row in the performance tab, or why not
 const menu = places.gameMenu;              // the menu's component, its entry and submenu components
-menu?.topLevelOf(output);                  // the top-level list in what the menu drew, and its app</code></pre>
+
+// The top-level list in what the menu drew, and its app.
+const listOf = (output: unknown) =&gt; menu?.topLevelOf(output);</code></pre>
 <p>
   A place is null until a read finds it. <code>quickAccess</code> and <code>quickAccessTabs</code>
   read null again once the client remounts the panel, and <code>read()</code> finds the new one.
@@ -112,7 +116,7 @@ stop();</code></pre>
   <code>active</code> and <code>idle</code> leaves <code>activity</code> out and never takes that
   listener from whoever holds it.
 </p>
-<pre><code>const lifecycle = createAppLifecycle({ notices: ["lifetime", "suspend", "resume"] });</code></pre>
+<pre><code>const withoutActivity = createAppLifecycle({ notices: ["lifetime", "suspend", "resume"] });</code></pre>
 <p>
   The kinds are <code>app.start</code>, <code>app.stop</code>, <code>suspend</code>,
   <code>resume</code>, <code>active</code> and <code>idle</code>. What <code>exact</code> means is in

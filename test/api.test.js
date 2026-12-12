@@ -21,19 +21,25 @@ test("a symbol without fields has no table", () => {
   assert.doesNotMatch(html, /<table>/);
 });
 
-test("an entry renders its parts and groups", () => {
-  const html = renderApi({
-    parts: [
-      { title: "Readers", symbols: [{ name: "a", declaration: "d", description: "x" }] },
-      { title: "More", groups: [{ title: "Group one", names: ["x", "y"] }] },
-    ],
-  });
-  assert.match(html, /<h2 id="readers">Readers<\/h2>/);
-  assert.match(html, /<h3 id="group-one">Group one<\/h3>/);
-  assert.match(html, /<code>x<\/code> <code>y<\/code>/);
-});
-
 test("text helpers escape and build anchors", () => {
   assert.equal(inline("a <b> `c`"), "a &lt;b&gt; <code>c</code>");
   assert.equal(slug("Engine entry"), "engine-entry");
+});
+
+test("an entry renders its parts, with symbols or names alone", () => {
+  const html = renderApi({
+    parts: [
+      {
+        title: "Functions",
+        symbols: [{ name: "a", declaration: "d", description: "x", examples: ["a(1 < 2);"] }],
+      },
+      { title: "Engine types", names: ["T", "U"] },
+    ],
+  });
+  assert.match(html, /<h2 id="functions">Functions<\/h2>/);
+  assert.match(html, /<pre><code>a\(1 &lt; 2\);<\/code><\/pre>/);
+  assert.match(
+    html,
+    /<h2 id="engine-types">Engine types<\/h2>\n<p class="names"><code>T<\/code> <code>U<\/code><\/p>/,
+  );
 });

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { build, fillApi } from "../scripts/lib/build.js";
+import { build, fillTags } from "../scripts/lib/build.js";
 import { checkLinks } from "../scripts/lib/links.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -29,18 +29,26 @@ test("the site builds every page and the links hold", async () => {
   assert.deepEqual(await checkLinks(out), []);
 });
 
-test("the API page carries the reference from the data file", async () => {
+test("the API pages carry the reference of the installed packages", async () => {
   const out = await temporary();
   await build(root, out);
   const html = await readFile(join(out, "steam", "api", "index.html"), "utf8");
   assert.match(html, /id="createclientui"/);
   assert.match(html, /id="engine-entry"/);
+  assert.match(html, /<code>RELIED_PROPS<\/code>/);
 });
 
-test("an api tag with an unknown entry is refused", async () => {
-  const data = await temporary();
-  await writeFile(join(data, "x-api.json"), JSON.stringify({ entries: [] }));
-  await assert.rejects(fillApi("{{api:x/none}}", data), /no entry "none"/);
+test("the tags read the package they name", async () => {
+  const at = await temporary();
+  await mkdir(join(at, "node_modules", "@example"), { recursive: true });
+  await symlink(
+    join(root, "test", "fixtures", "tools"),
+    join(at, "node_modules", "@example", "tools"),
+  );
+  assert.equal(fillTags("v{{version:@example/tools}}", at), "v1.2.0");
+  assert.match(fillTags("{{api:@example/tools}}", at), /<h3 id="maketool">/);
+  assert.match(fillTags("{{names:@example/tools/extra}}", at), /Extra constants/);
+  assert.match(fillTags("{{changes:@example/tools}}", at), /<h2 id="1-2-0">/);
 });
 
 test("the link check reports a missing page and a missing anchor", async () => {
