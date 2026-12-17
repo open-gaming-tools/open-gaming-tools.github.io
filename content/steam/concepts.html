@@ -1,5 +1,5 @@
 <!-- title: Concepts -->
-<!-- description: The component map, the availability reports, members that stay on the map, when to read and the app lifecycle. -->
+<!-- description: The component map, the availability reports, members that stay on the map, when to read, the store readers, the space beside the panel, native toasts, the on-screen keyboard and the app lifecycle. -->
 <h1>Concepts</h1>
 
 <h2 id="map">The map</h2>
@@ -124,6 +124,129 @@
   Because the client mounts a place only once it shows it, a good rhythm is to read when your panel
   opens, and again when a page that draws a member you still miss has shown. The places reader works
   the same way: read when your content shows, and while a game menu shows if you want its parts.
+</p>
+
+<h2 id="stores">The store readers</h2>
+<p>
+  The readers of the client's stores and scripting object share one way of working. Each is made
+  with <code>{ global }</code>, the object the client keeps them on, and each ask reads the client
+  anew, so a reader holds nothing between asks. An answer is a frozen copy. A field the client does
+  not hold, or holds as another kind, is left out of it. Nothing throws, and a promise never
+  rejects: what the client does not give comes back as <code>undefined</code> or an empty list.
+</p>
+<pre><code>import { createAppStore, createCollectionStore } from "@open-gaming-tools/steam";
+
+const apps = createAppStore();
+apps.overview(620)?.name; // a field the client lacks is undefined, not an error
+apps.report().listed;     // how many apps the client lists now
+
+const collections = createCollectionStore();
+collections.collections(); // empty until collections.ready() is true
+collections.report().notices; // false when the client offers no notice of a change</code></pre>
+<p>
+  A reader with a <code>subscribe</code> registers with the client for its first listener and takes
+  the registration off with its last, so one nobody listens to costs nothing. Where the client
+  offers no notice of a change, the listener is never called, and <code>report()</code> says so:
+  read again when you need the answer. Details and descriptions of an app are given only once the
+  client has loaded them, so ask <code>createAppDetailsStore</code> to load them before you read.
+</p>
+<p>
+  Presence is read the same way. <code>createFriendStore</code> gives each friend's state
+  (<code>offline</code>, <code>online</code>, <code>busy</code>, <code>away</code>,
+  <code>snooze</code>, <code>looking-to-trade</code>, <code>looking-to-play</code> or
+  <code>invisible</code>), whether they play now, their name and avatar address as the client gives
+  them, the user's own presence in <code>self()</code> and the groups the user made. A friend who
+  shows as invisible reads <code>offline</code>, as the client gives it. Nothing here changes a
+  presence. <code>createSideMenus</code> answers which of the main menu and the Quick Access shows,
+  <code>null</code> when neither does and <code>undefined</code> when the client holds no menu
+  store.
+</p>
+
+<h2 id="space">The space beside the panel</h2>
+<p>
+  The Quick Access panel's window holds a room beside the narrow panel, which the client shows while
+  the panel is wide. <code>createQuickAccessSpace</code> asks the client for that wide state, tells
+  where the room lies and gives the wide state back. Everything it needs comes from the places
+  reader you hand it, and it follows nothing while it is closed.
+</p>
+<p>
+  <code>open()</code> answers <code>{ ok: true, undo }</code> or <code>{ ok: false, reason }</code>,
+  and never throws. It refuses, and leaves the panel narrow, with one of these reasons:
+</p>
+<table>
+  <tr><th>Reason</th><th>Meaning</th></tr>
+  <tr><td><code>not-found</code></td><td>The places reader has not found the panel's box.</td></tr>
+  <tr><td><code>closed</code></td><td>The panel is not open.</td></tr>
+  <tr><td><code>taken</code></td><td>The panel is wide already, and the room shows the client's own content.</td></tr>
+  <tr><td><code>too-narrow</code></td><td>The room is under the <code>minWidth</code> you gave, or there is none.</td></tr>
+  <tr><td><code>no-writer</code></td><td>The container that keeps the wide state is not where the package reads it.</td></tr>
+  <tr><td><code>refused</code></td><td>The client threw as it was asked, or as the space began to follow it.</td></tr>
+</table>
+<p>
+  <code>state()</code> is <code>opening</code> until the client has drawn the panel wide, then
+  <code>open</code>, and <code>closed</code> again once the space ends. <code>area()</code> is the
+  room's <code>left</code>, <code>width</code> and <code>height</code> in the panel window's
+  <code>document</code>, or null while the space is not open. It is measured from the client, so draw
+  your column from it and keep no size of your own. A space ends by <code>undo()</code>, or by the
+  client when the panel closes, turns narrow, its window turns too small or another tab of the strip
+  is selected; <code>subscribe</code> tells each of those. At its end the space turns the panel
+  narrow again if it is still wide, and a second <code>undo()</code>, or one after the client ended
+  the space, does nothing, so a panel the client turned wide later stays wide.
+</p>
+
+<h2 id="toasts">Native toasts</h2>
+<p>
+  <code>createNativeToasts</code> hands the client a notification of a kind that opens its toast
+  window with nothing drawn in it. The client's own queue decides when the window shows, as for its
+  own toasts, and then your <code>draw</code> gets a frame laid over it. The frame goes when the
+  window hides, the client names another notification or draws in its toast, or
+  <code>durationMs</code> is over, and the cleanup you answer is called then.
+</p>
+<p>
+  <code>show</code> answers <code>{ ok: true, outcome, end }</code> once the client took the
+  notification, or <code>{ ok: false, reason }</code>:
+</p>
+<table>
+  <tr><th>Reason</th><th>Meaning</th></tr>
+  <tr><td><code>unsupported</code></td><td>No toast window that opens this way on this client. Only the Deck shows it, on the builds the package knows.</td></tr>
+  <tr><td><code>busy</code></td><td>A toast of yours is pending or shows, or the client's toast window shows a notification or another party's element.</td></tr>
+  <tr><td><code>duplicate</code></td><td>The <code>key</code> was taken.</td></tr>
+  <tr><td><code>empty</code></td><td>The toast has no title.</td></tr>
+  <tr><td><code>failed</code></td><td>The client threw as the notification was handed over, or the reader turned off after toasts failed.</td></tr>
+</table>
+<p>
+  The <code>outcome</code> promise says what became of an accepted toast, and never claims more than
+  was seen. <code>shown</code> means the client named the toast's notification and your frame was
+  drawn. <code>unknown</code> means that did not happen within a second: the client may show it
+  later or never, so do not read it as a failure or as a success. <code>failed</code> means the
+  window could not be read or your <code>draw</code> threw.
+</p>
+<p>
+  Nothing is sent again by itself, and there is one toast at a time: <code>ready()</code> and
+  <code>subscribe</code> tell when the client's window is idle. After a failure, or three toasts in a
+  row the client did not name, the reader turns off, and <code>report()</code> says so. The
+  notification has no sound of its own. The client files it in its notification list, where it draws
+  no row and counts as unseen, and it stays there until the list is opened or the client restarts.
+  At rest the reader holds nothing in the client.
+</p>
+
+<h2 id="keyboard">The on-screen keyboard</h2>
+<p>
+  <code>createOnScreenKeyboard</code> opens the client's keyboard, the one its text fields open, for
+  a field of yours. Each key comes to <code>onKey</code> as the client gives it: the character typed,
+  or the key's name, such as <code>Backspace</code>. Enter comes to <code>onEnter</code>, or to
+  <code>onKey</code> as <code>Enter</code> when you give none. Nothing reaches the field by itself,
+  so you put the keys in your own state.
+</p>
+<p>
+  <code>open</code> answers <code>{ ok: true, close }</code> or <code>{ ok: false, reason }</code>
+  with <code>not-connected</code> (the field is not attached to a document),
+  <code>no-keyboard</code> (the client holds no keyboard manager) or <code>refused</code> (the client gave
+  no target for the field). The keyboard stays open until you call <code>close()</code>, the user closes it, a field of
+  the client's takes it, or the focus moves from your field to another element, and
+  <code>onClose</code> tells each, once. Opening it for another field of yours closes the first.
+  <code>shown()</code> says whether the client's keyboard shows for any field. While it is closed
+  the package listens to nothing.
 </p>
 
 <h2 id="lifecycle">The app lifecycle</h2>
