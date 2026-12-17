@@ -27,7 +27,7 @@
   "devDependencies": {
     "@biomejs/biome": "~2.6.7",
     "@open-gaming-tools/game-criteria": "0.1.0",
-    "@open-gaming-tools/steam": "0.2.0",
+    "@open-gaming-tools/steam": "0.4.0",
     "@santojon/resolver": "0.2.0",
     "@types/react": "19.3.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

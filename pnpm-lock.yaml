@@ -182,8 +182,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@santojon/resolver@0.2.0)
       '@open-gaming-tools/steam':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.4.0
+        version: 0.4.0
       '@santojon/resolver':
         specifier: 0.2.0
         version: 0.2.0
@@ -270,8 +270,8 @@ packages:
     peerDependencies:
       '@santojon/resolver': ^0.2.0
 
-  '@open-gaming-tools/steam@0.2.0':
-    resolution: {integrity: sha512-mE9exIaU4tmxpw4KH1b00yoq4O2+BV8U6WTi7TIxIR9RevtlZBvp+vSCf2mmnsrZrsDxEX78qa8eRhdwEyI75Q==}
+  '@open-gaming-tools/steam@0.4.0':
+    resolution: {integrity: sha512-JAbKVpPdvARHPX2fxNnO5xeES7bbmuK5rNmdMvsSEWohx8l9INLJB1C+2rU6ynQPEZTV59yDfAxEPaOAS2httw==}
 
   '@santojon/resolver@0.2.0':
     resolution: {integrity: sha512-+x+B7chU2AVAS8FLH4gHT48Y19hMcY4YY8KErqXL4CUMv8f8953cKrhHcljRBmDuA3Y7q8ITZhi4ftS5dCP/Xw==}
@@ -340,7 +340,7 @@ snapshots:
     dependencies:
       '@santojon/resolver': 0.2.0
 
-  '@open-gaming-tools/steam@0.2.0': {}
+  '@open-gaming-tools/steam@0.4.0': {}
 
   '@santojon/resolver@0.2.0': {}
 
