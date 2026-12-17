@@ -1,0 +1,147 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/steam/getting-started.tsx?raw";
+---
+
+<Page
+  title="Getting started"
+  description="Install @open-gaming-tools/steam, make a first read, read a place, open a column beside the Quick Access panel, read the client's stores, show a toast, open the keyboard and hear the apps start and stop."
+>
+<h1>Getting started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code class="language-sh">npm install @open-gaming-tools/steam</code></pre>
+<p>
+  The package has no runtime dependency. You bring the React you draw with, and it has to be the
+  client's own: with any other copy the map stays empty.
+</p>
+
+<h2 id="first-read">Your first read</h2>
+<p>
+  Make a reader with <a href="/steam/api/#createclientui"><code>createClientUi</code></a>, give it
+  your React and tell it which elements are yours. Your panel draws inside an element you mark, so
+  the reader never takes your own rows for the client's.
+</p>
+<Example code={examples} region="first-read" />
+<p>
+  Nothing is read until you call <code>read()</code>. Call it when your content mounts or shows, as
+  the effect above does.
+</p>
+
+<h2 id="draw-a-row">Draw a client row</h2>
+<p>
+  Every member of the map is optional. Check it before drawing, and draw a row of your own where
+  the client has none. Each component is typed by the props the reader confirms it takes, so you
+  draw it with no cast; it takes the client's other props too, as <code>unknown</code>.
+</p>
+<Example code={examples} region="draw-a-row" />
+<p>
+  <code>MemberProps&lt;"controls.SliderRow"&gt;</code> names those props.
+  <code>RELIED_PROPS</code>, exported by the <a href="/steam/api/#engine-entry">engine entry</a>,
+  lists the props the reader confirms for each component.
+</p>
+
+<h2 id="why-absent">When a member is missing</h2>
+<p>
+  The report says why each absent member is absent. Read it while you build your panel:
+</p>
+<Example code={examples} region="why-absent" />
+<p>
+  The reasons and what to do about each are in <a href="/steam/concepts/#reports">Concepts</a>.
+</p>
+
+<h2 id="read-a-place">Read a place</h2>
+<p>
+  <a href="/steam/api/#createclientplaces"><code>createClientPlaces</code></a> makes the second
+  reader. It renders nothing and needs no React. <code>ownElement</code> tells the entries you put
+  in a game menu's list yourself, so they are not counted.
+</p>
+<Example code={examples} region="read-a-place" />
+<p>
+  A place is null until a read finds it. <code>quickAccess</code> and <code>quickAccessTabs</code>
+  read null again once the client remounts the panel, and <code>read()</code> finds the new one.
+  <code>gameMenu</code> is found only by a read made while a game menu shows, and stays found.
+</p>
+<p>
+  A tab has four anchors: <code>top</code>, before its first row that holds anything;
+  <code>end</code>, after its last; <code>before-overlay-level</code> and
+  <code>after-overlay-level</code>, around the level control's row in the performance tab.
+  <a href="/steam/api/#createquickaccesssections"><code>createQuickAccessSections</code></a> draws
+  a node of yours at one of them while the panel shows that tab, inside the tab's gamepad navigation.
+</p>
+
+<h2 id="open-a-column">Open a column beside the panel</h2>
+<p>
+  <a href="/steam/api/#createquickaccessspace"><code>createQuickAccessSpace</code></a> takes the
+  places reader from above. It does nothing until you call <code>open()</code>, after the user's
+  press, with the panel open and the places read. Your panel draws in the panel window's document,
+  where the room lies, and places the column from <code>area()</code>: the package keeps no size of
+  its own, so the column follows the screen it runs on.
+</p>
+<Example code={examples} region="open-a-column" />
+<p>
+  A refusal leaves the panel narrow, so show your content in the panel as before. The space ends
+  when you call <code>undo()</code>, or when the client closes the panel, turns it narrow or selects
+  another tab; <code>subscribe</code> tells you, and the panel is turned narrow again if it was
+  still wide. The reasons are in <a href="/steam/concepts/#space">Concepts</a>.
+</p>
+
+<h2 id="read-a-store">Read the client's stores</h2>
+<p>
+  The store readers need no React. Each takes <code>{`{ global }`}</code>, the object the client keeps
+  its stores on, which is the global one by default. Every ask reads the client anew and answers a
+  frozen copy; a field the client does not hold is left out, and nothing throws.
+</p>
+<Example code={examples} region="read-a-store" />
+<p>
+  A reader with a <code>subscribe</code> registers with the client for its first listener and takes
+  the registration off with its last. <code>report()</code> says what the client offers now, apart
+  from what it answers. Details and the other stores are in the
+  <a href="/steam/api/">API reference</a>.
+</p>
+<p>
+  Friends' presence and the open side menu are read the same way, and only read:
+</p>
+<Example code={examples} region="presence" />
+
+<h2 id="show-a-toast">Show a toast</h2>
+<p>
+  <a href="/steam/api/#createnativetoasts"><code>createNativeToasts</code></a> shows a toast of yours
+  in the client's own toast window, in its queue, with your element drawn over it. It answers at
+  once whether the client took it, and its <code>outcome</code> later says what came of it.
+</p>
+<Example code={examples} region="show-a-toast" />
+<p>
+  An <code>unknown</code> outcome is not a failure: the client may show the toast later or never.
+  The toast leaves an entry in the client's notification list that stays until the list is opened
+  or the client restarts. See <a href="/steam/concepts/#toasts">Concepts</a>.
+</p>
+
+<h2 id="open-the-keyboard">Open the keyboard</h2>
+<p>
+  <a href="/steam/api/#createonscreenkeyboard"><code>createOnScreenKeyboard</code></a> opens the
+  client's keyboard for a field of yours, after the user's press, and hands you the keys.
+</p>
+<Example code={examples} region="open-the-keyboard" />
+
+<h2 id="hear-the-apps">Hear the apps start and stop</h2>
+<p>
+  <a href="/steam/api/#createapplifecycle"><code>createAppLifecycle</code></a> makes the third
+  reader. It reads no tree and needs no React. Nothing registers with the client until the first
+  listener subscribes.
+</p>
+<Example code={examples} region="hear-the-apps" />
+<p>
+  A lifecycle registers for all four notices by default. Pass <code>notices</code> to leave some
+  out. The client keeps one listener for the user's activity, so a lifecycle that has no use for
+  <code>active</code> and <code>idle</code> leaves <code>activity</code> out and never takes that
+  listener from whoever holds it.
+</p>
+<Example code={examples} region="without-activity" />
+<p>
+  The kinds are <code>app.start</code>, <code>app.stop</code>, <code>suspend</code>,
+  <code>resume</code>, <code>active</code> and <code>idle</code>. What <code>exact</code> means is in
+  <a href="/steam/concepts/#lifecycle">Concepts</a>.
+</p>
+</Page>

@@ -1,0 +1,58 @@
+---
+import { isActive, NAV, REPOSITORY, SECTIONS, SITE_NAME, sectionOf, titleOf } from "../site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const section = sectionOf(path);
+const side = SECTIONS[section];
+const here = (current: boolean) => (current ? "page" : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{titleOf(title, path)}</title>
+    {description && <meta name="description" content={description}>}
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/style.css">
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/">{SITE_NAME}</a>
+      <nav aria-label="Main">
+        {NAV.map((link) => (
+          <a href={link.path} aria-current={here(isActive(link, section))}>{link.title}</a>
+        ))}
+        <a href={REPOSITORY}>GitHub</a>
+      </nav>
+    </header>
+    <div class:list={["page", { "with-side": side }]}>
+      {side && (
+        <nav class="side" aria-label="Section">
+          <ul>
+            {side.map((link) => (
+              <li><a href={link.path} aria-current={here(link.path === path)}>{link.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <main>
+        <slot />
+      </main>
+    </div>
+    <footer>
+      <p>MIT licensed. <a href={REPOSITORY}>{SITE_NAME} on GitHub</a>.</p>
+      <p>
+        Not affiliated with or endorsed by Valve Corporation. Steam and Steam Deck are trademarks of
+        Valve Corporation in the U.S. and/or other countries.
+      </p>
+    </footer>
+  </body>
+</html>

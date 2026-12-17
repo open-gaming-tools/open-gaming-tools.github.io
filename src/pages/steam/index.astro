@@ -1,0 +1,83 @@
+---
+import Page from "../../layouts/Page.astro";
+---
+
+<Page
+  title="steam"
+  description="Use the Steam client's own UI components, find where it draws its Quick Access panel and game menu, open a column beside the panel, show a native toast, and read its stores and presence, from a plugin."
+>
+<h1>@open-gaming-tools/steam</h1>
+<p class="lead">
+  Finds the Steam client's own UI components, so a plugin that draws in the client can use the
+  client's rows and the gamepad's focus. It also finds where the client holds the Quick Access
+  panel, the rows of its own Quick Access tabs and the parts of its game menu, tells when apps start
+  and stop, when the system sleeps and wakes and when the user goes idle, and reads what the
+  client's stores and state hold: its apps, the user's collections, the account, friends and their
+  presence, downloads, screenshots, the battery and more. It can also ask the client for a room
+  beside the Quick Access panel for a column of yours, show a toast in the client's own toast
+  window and open the client's on-screen keyboard for a field of yours.
+</p>
+
+<p>
+  It replaces no function and adds no global. Apart from confirming a component before it hands it
+  out and registering with the client for its notices while you listen, it acts on the client only
+  when you ask: it writes the idle timeouts when you send them, asks the client to draw the Quick
+  Access panel wide when you open the space beside it, hands the client a notification when you show
+  a toast, shows the on-screen keyboard when you open it for a field and asks the client to load an
+  app's details when you ask. Apart from that it only reads. A component it cannot tie to the client
+  is left out, with the reason, and you draw your own piece in its place.
+</p>
+<p>
+  <a href="https://www.npmjs.com/package/@open-gaming-tools/steam">npm</a> ·
+  <a href="https://github.com/open-gaming-tools/steam">GitHub</a> · MIT licensed
+</p>
+<p>It needs a client build whose interface runs as ES modules. It has no runtime dependency.</p>
+
+<h2 id="readers">Readers</h2>
+<ul>
+  <li>
+    <code>createClientUi</code> hands out the client's components, such as its toggle, slider and
+    action rows, in a map by family.
+  </li>
+  <li>
+    <code>createClientPlaces</code> finds where the client draws things a plugin often works beside:
+    the Quick Access panel, the panel's own tabs and the game menu.
+  </li>
+  <li>
+    <code>createAppLifecycle</code> tells when apps start and stop, the system sleeps and wakes and
+    the user goes idle or comes back.
+  </li>
+  <li>
+    The store readers, one family each, give what the client's stores and scripting object hold:
+    <code>createAppStore</code> and <code>createAppDetailsStore</code> for the apps,
+    <code>createCollectionStore</code> for the collections, <code>createAccountStore</code>,
+    <code>createFriendStore</code> and <code>createDownloadQueue</code> for the account, friends and
+    downloads, and others for screenshots, the battery, the system and the controllers.
+    <code>createFriendStore</code> gives each friend's presence, and <code>createSideMenus</code>
+    tells whether the main menu or the Quick Access shows. None of them writes.
+  </li>
+  <li>
+    <code>createQuickAccessSpace</code> asks the client for the room it keeps beside the narrow
+    Quick Access panel, tells where it lies in the panel's window and gives it back, so a plugin can
+    draw a column of its own there.
+  </li>
+  <li>
+    <code>createNativeToasts</code> shows a toast of yours in the client's own toast window, in its
+    queue, and says what came of it. <code>createOnScreenKeyboard</code> opens the client's keyboard
+    for a field of yours and hands you its keys.
+  </li>
+  <li>
+    <code>createClientSettings</code> reads and writes how long the client waits before its
+    screensaver and before it suspends, and tells whether the screensaver shows.
+    <code>createCompatibilityMark</code> finds the mark the client draws on game art.
+  </li>
+</ul>
+
+<h2 id="where-next">Where next</h2>
+<ul>
+  <li><a href="/steam/getting-started/">Getting started</a>: install, the first read, reading a place, a column beside the panel, the stores, a toast, the keyboard, hearing the apps.</li>
+  <li><a href="/steam/concepts/">Concepts</a>: the map, the reports, what stays on the map, when to read, the store readers, the space beside the panel, toasts, the keyboard and the lifecycle.</li>
+  <li><a href="/steam/api/">API reference</a>: the package's root and its <code>/engine</code> entry.</li>
+  <li><a href="/steam/changes/">Changes</a>: what each release brings.</li>
+</ul>
+</Page>

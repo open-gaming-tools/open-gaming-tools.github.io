@@ -1,0 +1,13 @@
+---
+import { regionOf } from "../region";
+
+interface Props {
+  /** The page's examples file, as text. */
+  code: string;
+  region: string;
+}
+
+const { code, region } = Astro.props;
+---
+
+<pre><code>{regionOf(code, region)}</code></pre>

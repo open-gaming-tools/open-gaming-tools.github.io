@@ -1,0 +1,20 @@
+---
+import { changeLine } from "../reference/changes";
+import { releasesIn } from "../reference/reference";
+import { slug } from "../reference/text";
+
+interface Props {
+  /** The package, such as `@scope/name`. */
+  of: string;
+}
+---
+
+{releasesIn(Astro.props.of).map(({ version, date, changes }) => (
+  <>
+    <h2 id={slug(version)}>{version}</h2>
+    {date && <p><time datetime={date}>{date}</time></p>}
+    <ul>
+      {changes.map((change) => <li set:html={changeLine(change)} />)}
+    </ul>
+  </>
+))}
