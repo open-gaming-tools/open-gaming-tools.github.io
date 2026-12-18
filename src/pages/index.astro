@@ -1,0 +1,77 @@
+---
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Open Gaming Tools"
+  description="Small, independent, open tools and libraries for gaming software."
+>
+<h1>Open Gaming Tools</h1>
+<p class="lead">
+  Open tools and libraries for gaming software. Each project is small, does one job and works on its
+  own, so you can use one without taking the others.
+</p>
+
+<h2 id="packages">Packages</h2>
+<div class="cards">
+  <div class="card">
+    <h3><a href="/steam/">@open-gaming-tools/steam</a></h3>
+    <p>
+      Finds the Steam client's own UI components, the box of its Quick Access panel and the parts of
+      its game menu, tells when apps start and stop and reads what the client's stores hold, such as
+      its apps, collections, account and friends' presence. It opens a column beside the panel,
+      shows a toast in the client's own window and opens its on-screen keyboard, for a plugin that
+      draws in the client.
+    </p>
+    <p>
+      <a href="/steam/getting-started/">Get started</a> · <a href="/steam/api/">API reference</a> ·
+      <a href="https://www.npmjs.com/package/@open-gaming-tools/steam">npm</a> ·
+      <a href="https://github.com/open-gaming-tools/steam">GitHub</a>
+    </p>
+  </div>
+  <div class="card">
+    <h3><a href="/game-criteria/">@open-gaming-tools/game-criteria</a></h3>
+    <p>
+      The fields of a game in a player's library, the filter types and sort keys over them and the
+      readings of a platform's raw values, as data for one engine, so two products give the same
+      games in the same order.
+    </p>
+    <p>
+      <a href="/game-criteria/getting-started/">Get started</a> · <a href="/game-criteria/api/">API reference</a> ·
+      <a href="https://www.npmjs.com/package/@open-gaming-tools/game-criteria">npm</a> ·
+      <a href="https://github.com/open-gaming-tools/game-criteria">GitHub</a>
+    </p>
+  </div>
+</div>
+
+<h2 id="tools">Tools</h2>
+<div class="cards">
+  <div class="card">
+    <h3><a href="https://github.com/open-gaming-tools/DeckProbe">DeckProbe</a></h3>
+    <p>
+      A toolkit for developing Steam Deck plugins against a live device: it talks to the running
+      client, takes screenshots, runs performance benches and UI tests. It is a support repository,
+      with no releases.
+    </p>
+    <p><a href="https://github.com/open-gaming-tools/DeckProbe">GitHub</a></p>
+  </div>
+</div>
+
+<h2 id="about">About the organization</h2>
+<p>
+  Nothing here presupposes another project: what a package needs from your code is an option you
+  pass. Everything is MIT licensed, code and text.
+</p>
+<ul>
+  <li>Bugs and ideas go to the issue tracker of the project they concern.</li>
+  <li>
+    Security problems are reported privately, as
+    <a href="https://github.com/open-gaming-tools/.github/blob/main/SECURITY.md">SECURITY.md</a>
+    says.
+  </li>
+  <li>
+    <a href="https://github.com/open-gaming-tools/.github/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+    says how to send a change.
+  </li>
+</ul>
+</Page>

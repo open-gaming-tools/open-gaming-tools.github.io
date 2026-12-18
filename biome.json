@@ -9,11 +9,11 @@
     "includes": [
       "**",
       "!**/dist",
-      "!**/test/fixtures",
       "!**/pnpm-lock.yaml",
       "!**/*.md",
-      "!content",
-      "!assets"
+      "!src/examples",
+      "!src/reference/fixtures",
+      "!public"
     ]
   },
   "formatter": {
@@ -26,6 +26,7 @@
   "linter": {
     "enabled": true,
     "rules": {
+      "preset": "recommended",
       "complexity": {
         "noExcessiveCognitiveComplexity": {
           "level": "error",
@@ -46,14 +47,24 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
       "trailingCommas": "all",
       "semicolons": "always",
-      "arrowParentheses": "always"
+      "arrowParentheses": "always",
+      "bracketSpacing": true
     }
   },
   "json": {
     "formatter": {
       "trailingCommas": "none"
     }
+  },
+  "css": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
   }
 }

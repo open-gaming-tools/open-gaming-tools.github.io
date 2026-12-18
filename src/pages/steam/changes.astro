@@ -1,0 +1,15 @@
+---
+import Page from "../../layouts/Page.astro";
+import Changes from "../../components/Changes.astro";
+---
+
+<Page title="Changes" description="What each release of @open-gaming-tools/steam brings.">
+<h1>Changes</h1>
+<p>
+  Each release's notes are on its page in the
+  <a href="https://github.com/open-gaming-tools/steam/releases">releases of the repository</a>, and
+  the package's <code>CHANGELOG.md</code> lists them one line per change.
+</p>
+
+<Changes of="@open-gaming-tools/steam" />
+</Page>

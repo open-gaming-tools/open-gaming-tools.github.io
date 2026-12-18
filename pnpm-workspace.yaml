@@ -7,3 +7,7 @@ minimumReleaseAgeExclude:
   - "@santojon/*"
   - "@deck-shelves/*"
   - "@shelveshub/*"
+
+allowBuilds:
+  esbuild: true
+  sharp: true

@@ -1,0 +1,24 @@
+---
+import { referenceOf } from "../reference/reference";
+import { slug } from "../reference/text";
+import ApiSymbol from "./ApiSymbol.astro";
+
+interface Props {
+  /** The entry as you would import it, such as `@scope/name/engine`. */
+  of: string;
+  /** List the names alone. */
+  names?: boolean;
+}
+
+const { of, names = false } = Astro.props;
+---
+
+{referenceOf(of, names).map((part) => (
+  <>
+    <h2 id={part.id ?? slug(part.title)}>{part.title}</h2>
+    {part.symbols?.map((symbol) => <ApiSymbol symbol={symbol} />)}
+    {part.names && (
+      <p class="names">{part.names.map((name, at) => <>{at > 0 && " "}<code>{name}</code></>)}</p>
+    )}
+  </>
+))}

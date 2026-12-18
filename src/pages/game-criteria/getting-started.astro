@@ -1,0 +1,47 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/game-criteria/getting-started.tsx?raw";
+---
+
+<Page
+  title="Getting started"
+  description="Install @open-gaming-tools/game-criteria and resolve a first request over a few games."
+>
+<h1>Getting started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code class="language-sh">npm install @open-gaming-tools/game-criteria @santojon/resolver</code></pre>
+<p>
+  The engine is a peer dependency: the definitions are written in its types. The package has no
+  runtime dependency.
+</p>
+
+<h2 id="first-request">Your first request</h2>
+<p>
+  Turn the games your platform lists into a snapshot with <code>SCHEMA</code>, then pass
+  <code>FILTERS</code> and <code>SORTS</code> as the request's definitions. A field without a value
+  gets no cell, so it reads as not known.
+</p>
+<Example code={examples} region="first-request" />
+<p>
+  Game 20 was played this week, game 40 is not installed and game 30 was never played: it has no
+  last-played time, so <code>neglected</code> does not pass it. A definition says what a value not
+  known reads as.
+</p>
+
+<h2 id="options">Options for an editor</h2>
+<p>
+  <code>OPTIONS</code> says, for each filter type, the stored options its definition reads, with
+  their kind, values, unit, bounds and default. <code>OPTIONS.neglected</code> gives the
+  <code>days</code> above and their default. Texts and controls belong to your editor.
+</p>
+
+<h2 id="contract">Check your reading</h2>
+<p>
+  <code>CONTRACT</code>, from <code>@open-gaming-tools/game-criteria/contract</code>, is an invented
+  library with filter and sort cases and the ids the engine gives for each. Run the cases through
+  your own path to check it reads the catalog as this package does.
+</p>
+<Example code={examples} region="contract" />
+</Page>

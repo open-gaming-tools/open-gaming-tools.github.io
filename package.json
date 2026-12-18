@@ -8,15 +8,17 @@
     "node": ">=26"
   },
   "scripts": {
-    "build": "node scripts/build.js",
-    "serve": "node scripts/serve.js",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
     "lint": "biome lint",
     "format": "biome format --write",
     "format:check": "biome format",
-    "test": "node --test test/",
-    "check:examples": "node scripts/check-examples.js",
-    "check:links": "node scripts/check-links.js",
-    "check": "pnpm run format:check && pnpm run lint && pnpm run test && pnpm run check:examples && pnpm run build && pnpm run check:links"
+    "test": "vitest run",
+    "check": "pnpm run format:check && pnpm run typecheck && pnpm run lint && pnpm run check:examples && pnpm run test && pnpm run build && pnpm run check:links",
+    "check:examples": "tsc6 -p tsconfig.examples.json",
+    "check:links": "node scripts/check-links.ts"
   },
   "author": "Jonathan Santos",
   "license": "MIT",
@@ -24,13 +26,19 @@
     "type": "git",
     "url": "git+https://github.com/open-gaming-tools/open-gaming-tools.github.io.git"
   },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
   "devDependencies": {
-    "@biomejs/biome": "~2.6.7",
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.10",
     "@open-gaming-tools/game-criteria": "0.1.0",
     "@open-gaming-tools/steam": "0.4.0",
     "@santojon/resolver": "0.2.0",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.3",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.21.0"
 }
