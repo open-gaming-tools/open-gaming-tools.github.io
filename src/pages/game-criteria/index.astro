@@ -1,5 +1,10 @@
 ---
+import { FIELDS, FILTERS, SORTS } from "@open-gaming-tools/game-criteria";
 import Page from "../../layouts/Page.astro";
+import { versionOf } from "../../reference/package";
+
+// The counts come from the installed package, so the page follows each release.
+const count = (catalog: object) => Object.keys(catalog).length;
 ---
 
 <Page
@@ -21,7 +26,8 @@ import Page from "../../layouts/Page.astro";
 </p>
 <p>
   <a href="https://www.npmjs.com/package/@open-gaming-tools/game-criteria">npm</a> ·
-  <a href="https://github.com/open-gaming-tools/game-criteria">GitHub</a> · MIT licensed
+  <a href="https://github.com/open-gaming-tools/game-criteria">GitHub</a> · MIT licensed ·
+  version {versionOf("@open-gaming-tools/game-criteria")}
 </p>
 <p>
   The engine is a peer dependency. The package has no runtime dependency and ships ESM and CJS
@@ -31,12 +37,12 @@ import Page from "../../layouts/Page.astro";
 <h2 id="what-it-holds">What it holds</h2>
 <ul>
   <li>
-    <strong>Fields:</strong> 58 fields under <code>game.</code>, each with its type, unit, uses
+    <strong>Fields:</strong> {count(FIELDS)} fields under <code>game.</code>, each with its type, unit, uses
     (<code>filter</code>, <code>sort</code>), family and whether it depends on the account.
     <code>SCHEMA</code> gives their types as the engine's schema.
   </li>
   <li>
-    <strong>Filter types and sort keys:</strong> 51 filter types and 21 sort keys, as definitions a
+    <strong>Filter types and sort keys:</strong> {count(FILTERS)} filter types and {count(SORTS)} sort keys, as definitions a
     request takes as they are.
   </li>
   <li>
