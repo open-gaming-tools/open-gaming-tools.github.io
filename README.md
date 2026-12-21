@@ -14,7 +14,7 @@
 </div>
 
 The website of [Open Gaming Tools](https://github.com/open-gaming-tools): the home page and the guides
-and API reference of each package, built with [Astro](https://astro.build) into `dist/`. The guides
+and API reference of each package, built into `dist/`. The guides
 are written by hand; the version, the changes and the API reference come from each package as
 published, installed as a dev dependency.
 
