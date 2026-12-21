@@ -26,6 +26,7 @@ export const SECTIONS: Readonly<Record<string, Link[]>> = {
   "game-criteria": [
     { title: "Overview", path: "/game-criteria/" },
     { title: "Getting started", path: "/game-criteria/getting-started/" },
+    { title: "Playground", path: "/game-criteria/playground/" },
     { title: "API reference", path: "/game-criteria/api/" },
     { title: "Changes", path: "/game-criteria/changes/" },
   ],
