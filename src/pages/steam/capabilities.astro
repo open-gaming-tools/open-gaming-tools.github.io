@@ -1,0 +1,67 @@
+---
+import Page from "../../layouts/Page.astro";
+import { capabilitiesOf } from "../../reference/capabilities";
+import { versionOf } from "../../reference/package";
+import { inline } from "../../reference/text";
+import { STEAM_DOMAINS } from "../../steam-domains";
+
+const PACKAGE = "@open-gaming-tools/steam";
+const version = versionOf(PACKAGE);
+const domains = capabilitiesOf(PACKAGE, STEAM_DOMAINS);
+const total = domains.reduce((sum, domain) => sum + domain.capabilities.length, 0);
+---
+
+<Page
+  title="Capabilities"
+  description="Every reader @open-gaming-tools/steam publishes, by domain: what it reads or does, since which release, and where its reference and example are."
+>
+<h1>Capabilities</h1>
+<p class="lead">
+  Each capability of <code>{PACKAGE}</code> {version} is one of its <code>create</code> functions: {total}
+  of them in {domains.length} domains. This page is built from the package as published, so it lists
+  only what that version exports.
+</p>
+
+<h2 id="how-to-read">How to read it</h2>
+<ul>
+  <li>
+    <strong>Published</strong> means the installed version exports it, with its types and doc
+    comment. <strong>Since</strong> is the release that first published it, where its doc comment
+    says so.
+  </li>
+  <li>
+    A component the package cannot tie to the client is left out, with the reason. What each reader
+    returns when what it looks for is not there is in its reference entry.
+  </li>
+  <li>
+    Every reader needs a client build whose interface runs as ES modules. Which client builds each
+    reader was checked on is not listed here yet; until it is, nothing on this page claims more than
+    what the package exports.
+  </li>
+  <li>
+    Hosts that compose their own port use the <a href="/steam/api/#engine-entry"><code>/engine</code> entry</a>,
+    which is not a list of capabilities.
+  </li>
+</ul>
+
+{domains.map((domain) => (
+  <>
+    <h2 id={domain.id}>{domain.title}</h2>
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>What it reads or does</th><th>Since</th><th>State</th></tr>
+      </thead>
+      <tbody>
+        {domain.capabilities.map((capability) => (
+          <tr>
+            <td><a href={`/steam/api/#${capability.anchor}`}><code>{capability.name}</code></a></td>
+            <td set:html={inline(capability.summary)} />
+            <td>{capability.since ?? ""}</td>
+            <td>Published{capability.example ? ", with an example" : ""}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </>
+))}
+</Page>

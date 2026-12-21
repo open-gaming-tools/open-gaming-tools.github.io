@@ -16,6 +16,8 @@ export interface ApiSymbol {
   description: string[];
   examples: string[];
   category: string | undefined;
+  /** The version its `@since` tag names. */
+  since?: string;
   fields?: Field[];
 }
 
@@ -149,6 +151,8 @@ function symbolOf(name: string, declarations: ts.Declaration[]): ApiSymbol {
     examples: examplesOf(node),
     category: tagOf(node, "category"),
   };
+  const since = tagOf(node, "since");
+  if (since) symbol.since = since;
   if (!ts.isInterfaceDeclaration(node)) return symbol;
   return { ...symbol, fields: node.members.map(fieldOf) };
 }

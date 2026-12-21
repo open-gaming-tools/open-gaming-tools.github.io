@@ -19,6 +19,7 @@ export const SECTIONS: Readonly<Record<string, Link[]>> = {
     { title: "Overview", path: "/steam/" },
     { title: "Getting started", path: "/steam/getting-started/" },
     { title: "Concepts", path: "/steam/concepts/" },
+    { title: "Capabilities", path: "/steam/capabilities/" },
     { title: "API reference", path: "/steam/api/" },
     { title: "Changes", path: "/steam/changes/" },
   ],
