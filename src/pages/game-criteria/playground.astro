@@ -1,0 +1,91 @@
+---
+import { FIELDS, FILTERS, SORTS } from "@open-gaming-tools/game-criteria";
+import Page from "../../layouts/Page.astro";
+import { DATASETS } from "../../criteria-playground/datasets";
+import { versionOf } from "../../reference/package";
+
+const criteria = versionOf("@open-gaming-tools/game-criteria");
+const resolver = versionOf("@santojon/resolver");
+const count = (catalog: object) => Object.keys(catalog).length;
+---
+
+<Page
+  title="Playground"
+  description="Filter and sort a game library with the game-criteria catalog and @santojon/resolver, both as published, and see why each game is in or out."
+>
+<h1>Playground</h1>
+<p class="lead">
+  Stored conditions and sort keys from the catalog, resolved in your browser by
+  <code>@santojon/resolver</code>, over a library whose every value says where it comes from.
+</p>
+<p class="versions">
+  Running <code>@open-gaming-tools/game-criteria</code> {criteria} ({count(FIELDS)} fields,
+  {count(FILTERS)} filter types, {count(SORTS)} sort keys) and <code>@santojon/resolver</code>
+  {resolver}, the versions on npm when this page was built. Nothing is simulated in the engine or
+  the catalog: the page imports both packages as they are published.
+</p>
+
+<div class="pg" data-datasets={DATASETS.length}>
+  <section class="pg-query" aria-labelledby="pg-query-title">
+    <h2 id="pg-query-title">Query</h2>
+    <p class="muted">Start from an example, or build your own below.</p>
+    <div id="presets" class="presets"></div>
+    <div id="editor"><p class="muted">The playground needs JavaScript.</p></div>
+  </section>
+
+  <section class="pg-results" aria-labelledby="pg-results-title">
+    <h2 id="pg-results-title">Games</h2>
+    <div id="results"></div>
+  </section>
+
+  <section class="pg-inspector" aria-labelledby="pg-inspector-title">
+    <h2 id="pg-inspector-title">Why</h2>
+    <div id="inspector"></div>
+  </section>
+</div>
+
+<h2 id="request-and-code">Request and code</h2>
+<p>
+  The request the engine got, and code that gives the same games over your own records. The same
+  request, snapshot, clock and seed give the same games in the same order in any product that
+  reads this catalog.
+</p>
+<details open>
+  <summary>Request</summary>
+  <div id="request"></div>
+</details>
+<details>
+  <summary>Code</summary>
+  <div id="code"></div>
+</details>
+
+<h2 id="data">The data</h2>
+<div id="dataset"></div>
+<p>
+  Each value is marked as <span class="origin origin-real">real</span> (from a public source as it
+  is), <span class="origin origin-derived">derived</span> (turned into a field here),
+  <span class="origin origin-simulated">simulated</span> or
+  <span class="origin origin-invented">invented</span>. A field a game has no value for gets no
+  cell and reads as not known, never as zero, false or empty.
+</p>
+
+<h2 id="contract">The contract, here</h2>
+<p>
+  The package ships filter and sort cases with the ids the engine gives for each. Run them in your
+  browser to see that this page reads the catalog as the package does.
+</p>
+<p><button type="button" id="contract-run">Run the contract cases</button></p>
+<div id="contract-result" aria-live="polite"></div>
+
+<h2 id="limits">What this page does not do</h2>
+<ul>
+  <li>It adds no criterion of its own: every condition is a filter type of the catalog, and every
+    sort a key of it.</li>
+  <li>It reads no platform, account or network: the library is the dataset above.</li>
+  <li>It stores nothing but the query in the page's address, so a link opens the same view.</li>
+</ul>
+
+<script>
+  import "../../criteria-playground/app";
+</script>
+</Page>

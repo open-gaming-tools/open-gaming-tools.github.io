@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import { versionOf } from "../../reference/package";
 ---
 
 <Page
@@ -29,7 +30,8 @@ import Page from "../../layouts/Page.astro";
 </p>
 <p>
   <a href="https://www.npmjs.com/package/@open-gaming-tools/steam">npm</a> ·
-  <a href="https://github.com/open-gaming-tools/steam">GitHub</a> · MIT licensed
+  <a href="https://github.com/open-gaming-tools/steam">GitHub</a> · MIT licensed ·
+  version {versionOf("@open-gaming-tools/steam")}
 </p>
 <p>It needs a client build whose interface runs as ES modules. It has no runtime dependency.</p>
 
@@ -71,12 +73,18 @@ import Page from "../../layouts/Page.astro";
     screensaver and before it suspends, and tells whether the screensaver shows.
     <code>createCompatibilityMark</code> finds the mark the client draws on game art.
   </li>
+  <li>
+    <code>createClientLook</code> reads the client's look, such as its highlight, text, font, row
+    background and focus, as CSS values to dress your own pieces like the client's, and tells when
+    the client's stylesheets change.
+  </li>
 </ul>
 
 <h2 id="where-next">Where next</h2>
 <ul>
   <li><a href="/steam/getting-started/">Getting started</a>: install, the first read, reading a place, a column beside the panel, the stores, a toast, the keyboard, hearing the apps.</li>
   <li><a href="/steam/concepts/">Concepts</a>: the map, the reports, what stays on the map, when to read, the store readers, the space beside the panel, toasts, the keyboard and the lifecycle.</li>
+  <li><a href="/steam/capabilities/">Capabilities</a>: every reader the package publishes, by domain, since which release.</li>
   <li><a href="/steam/api/">API reference</a>: the package's root and its <code>/engine</code> entry.</li>
   <li><a href="/steam/changes/">Changes</a>: what each release brings.</li>
 </ul>

@@ -1,0 +1,3243 @@
+{
+  "id": "wikidata",
+  "title": "Wikidata catalog with a simulated library",
+  "summary": "Names, Steam app ids, release dates, genres, developers, publishers, franchises and game modes from Wikidata, as it was on the date below; the library on top (installed, playtime, achievements, prices, Deck ratings) is simulated from each app id.",
+  "retrieved": "2026-12-21T05:47:58.790Z",
+  "clock": {
+    "now": 1797854400000,
+    "offsetMinutes": 0
+  },
+  "items": {
+    "70": "http://www.wikidata.org/entity/Q279744",
+    "220": "http://www.wikidata.org/entity/Q193581",
+    "400": "http://www.wikidata.org/entity/Q274897",
+    "440": "http://www.wikidata.org/entity/Q382108",
+    "570": "http://www.wikidata.org/entity/Q771541",
+    "620": "http://www.wikidata.org/entity/Q279446",
+    "8930": "http://www.wikidata.org/entity/Q2385",
+    "105600": "http://www.wikidata.org/entity/Q332697",
+    "239140": "http://www.wikidata.org/entity/Q13415292",
+    "250900": "http://www.wikidata.org/entity/Q16267631",
+    "252950": "http://www.wikidata.org/entity/Q20031743",
+    "257850": "http://www.wikidata.org/entity/Q16457556",
+    "268910": "http://www.wikidata.org/entity/Q18149495",
+    "271590": "http://www.wikidata.org/entity/Q17452",
+    "281990": "http://www.wikidata.org/entity/Q20829312",
+    "289070": "http://www.wikidata.org/entity/Q24050047",
+    "292030": "http://www.wikidata.org/entity/Q4267401",
+    "322330": "http://www.wikidata.org/entity/Q22344573",
+    "367520": "http://www.wikidata.org/entity/Q29300592",
+    "374320": "http://www.wikidata.org/entity/Q20112508",
+    "377160": "http://www.wikidata.org/entity/Q10493813",
+    "387290": "http://www.wikidata.org/entity/Q92203646",
+    "391540": "http://www.wikidata.org/entity/Q21039924",
+    "412020": "http://www.wikidata.org/entity/Q30238508",
+    "413150": "http://www.wikidata.org/entity/Q23013817",
+    "427520": "http://www.wikidata.org/entity/Q16972008",
+    "435150": "http://www.wikidata.org/entity/Q20899735",
+    "489830": "http://www.wikidata.org/entity/Q31602948",
+    "504230": "http://www.wikidata.org/entity/Q28451532",
+    "526870": "http://www.wikidata.org/entity/Q62049495",
+    "546560": "http://www.wikidata.org/entity/Q75653574",
+    "548430": "http://www.wikidata.org/entity/Q55381944",
+    "588650": "http://www.wikidata.org/entity/Q30639210",
+    "632360": "http://www.wikidata.org/entity/Q62569141",
+    "646570": "http://www.wikidata.org/entity/Q48078440",
+    "753640": "http://www.wikidata.org/entity/Q19631660",
+    "814380": "http://www.wikidata.org/entity/Q54906424",
+    "892970": "http://www.wikidata.org/entity/Q105100327",
+    "945360": "http://www.wikidata.org/entity/Q96417649",
+    "1057090": "http://www.wikidata.org/entity/Q30325568",
+    "1086940": "http://www.wikidata.org/entity/Q64441774",
+    "1091500": "http://www.wikidata.org/entity/Q3182559",
+    "1145360": "http://www.wikidata.org/entity/Q59756366",
+    "1174180": "http://www.wikidata.org/entity/Q27438121",
+    "1245620": "http://www.wikidata.org/entity/Q64826862",
+    "1593500": "http://www.wikidata.org/entity/Q18345138",
+    "1794680": "http://www.wikidata.org/entity/Q110726215",
+    "1868140": "http://www.wikidata.org/entity/Q114995908",
+    "1966720": "http://www.wikidata.org/entity/Q123404756",
+    "2379780": "http://www.wikidata.org/entity/Q124357469"
+  },
+  "dropped": [
+    "http://www.wikidata.org/entity/Q14594724",
+    "http://www.wikidata.org/entity/Q92203837"
+  ],
+  "query": "SELECT ?item ?appid (SAMPLE(?name) AS ?label) (MIN(?pub) AS ?released)\n  (GROUP_CONCAT(DISTINCT ?genre; separator=\"|\") AS ?genres)\n  (GROUP_CONCAT(DISTINCT ?developer; separator=\"|\") AS ?developers)\n  (GROUP_CONCAT(DISTINCT ?publisher; separator=\"|\") AS ?publishers)\n  (GROUP_CONCAT(DISTINCT ?mode; separator=\"|\") AS ?modes)\n  (SAMPLE(?series) AS ?franchise)\nWHERE {\n  VALUES ?appid { \"70\" \"220\" \"400\" \"440\" \"570\" \"620\" \"8930\" \"105600\" \"239140\" \"250900\" \"252950\" \"257850\" \"268910\" \"271590\" \"281990\" \"289070\" \"292030\" \"322330\" \"367520\" \"374320\" \"377160\" \"387290\" \"391540\" \"412020\" \"413150\" \"427520\" \"435150\" \"489830\" \"504230\" \"526870\" \"546560\" \"548430\" \"588650\" \"632360\" \"646570\" \"753640\" \"814380\" \"892970\" \"945360\" \"1057090\" \"1086940\" \"1091500\" \"1145360\" \"1174180\" \"1245620\" \"1593500\" \"1794680\" \"1868140\" \"1966720\" \"2379780\" }\n  ?item wdt:P1733 ?appid ; wdt:P31/wdt:P279* wd:Q7889 .\n  OPTIONAL { ?item rdfs:label ?nameEn . FILTER(LANG(?nameEn) = \"en\") }\n    OPTIONAL { ?item rdfs:label ?nameMul . FILTER(LANG(?nameMul) = \"mul\") }\n    BIND(COALESCE(?nameEn, ?nameMul) AS ?name)\n  OPTIONAL { ?item wdt:P577 ?pub . }\n  OPTIONAL {\n    ?item wdt:P136 ?genreItem .\n    OPTIONAL { ?genreItem rdfs:label ?genreEn . FILTER(LANG(?genreEn) = \"en\") }\n    OPTIONAL { ?genreItem rdfs:label ?genreMul . FILTER(LANG(?genreMul) = \"mul\") }\n    BIND(COALESCE(?genreEn, ?genreMul) AS ?genre)\n  }\n  OPTIONAL {\n    ?item wdt:P178 ?developerItem .\n    OPTIONAL { ?developerItem rdfs:label ?developerEn . FILTER(LANG(?developerEn) = \"en\") }\n    OPTIONAL { ?developerItem rdfs:label ?developerMul . FILTER(LANG(?developerMul) = \"mul\") }\n    BIND(COALESCE(?developerEn, ?developerMul) AS ?developer)\n  }\n  OPTIONAL {\n    ?item wdt:P123 ?publisherItem .\n    OPTIONAL { ?publisherItem rdfs:label ?publisherEn . FILTER(LANG(?publisherEn) = \"en\") }\n    OPTIONAL { ?publisherItem rdfs:label ?publisherMul . FILTER(LANG(?publisherMul) = \"mul\") }\n    BIND(COALESCE(?publisherEn, ?publisherMul) AS ?publisher)\n  }\n  OPTIONAL {\n    ?item wdt:P404 ?modeItem .\n    OPTIONAL { ?modeItem rdfs:label ?modeEn . FILTER(LANG(?modeEn) = \"en\") }\n    OPTIONAL { ?modeItem rdfs:label ?modeMul . FILTER(LANG(?modeMul) = \"mul\") }\n    BIND(COALESCE(?modeEn, ?modeMul) AS ?mode)\n  }\n  OPTIONAL {\n    ?item wdt:P8345 ?seriesItem .\n    OPTIONAL { ?seriesItem rdfs:label ?seriesEn . FILTER(LANG(?seriesEn) = \"en\") }\n    OPTIONAL { ?seriesItem rdfs:label ?seriesMul . FILTER(LANG(?seriesMul) = \"mul\") }\n    BIND(COALESCE(?seriesEn, ?seriesMul) AS ?series)\n  }\n}\nGROUP BY ?item ?appid\nORDER BY xsd:integer(?appid)",
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "Simulated library",
+      "url": "https://github.com/open-gaming-tools/open-gaming-tools.github.io/blob/main/src/criteria-playground/wikidata.ts",
+      "license": "MIT"
+    }
+  ],
+  "games": [
+    {
+      "id": 70,
+      "values": {
+        "game.appId": 70,
+        "game.name": "Half-Life",
+        "game.sortName": "Half-Life",
+        "game.kind": "game",
+        "game.releaseDate": 911433600000,
+        "game.genres": [
+          "first-person shooter",
+          "science fiction video game"
+        ],
+        "game.developers": [
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Sierra Entertainment",
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1732968000000,
+        "game.installed": true,
+        "game.sizeOnDisk": 44259,
+        "game.storage": "external",
+        "game.playtime": 0,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 59,
+        "game.discount": 0,
+        "game.price": 59
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 220,
+      "values": {
+        "game.appId": 220,
+        "game.name": "Half-Life 2",
+        "game.sortName": "Half-Life 2",
+        "game.kind": "game",
+        "game.releaseDate": 1100563200000,
+        "game.genres": [
+          "first-person shooter",
+          "post-apocalyptic video game",
+          "science fiction horror",
+          "science fiction video game"
+        ],
+        "game.developers": [
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1611835200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 72796,
+        "game.storage": "internal",
+        "game.playtime": 1498,
+        "game.lastPlayed": 1789819200000,
+        "game.achievementPercent": 91,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 41,
+        "game.discount": 40,
+        "game.price": 25
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 400,
+      "values": {
+        "game.appId": 400,
+        "game.name": "Portal",
+        "game.sortName": "Portal",
+        "game.kind": "game",
+        "game.releaseDate": 1191974400000,
+        "game.genres": [
+          "first-person shooter",
+          "puzzle video game",
+          "science fiction video game"
+        ],
+        "game.developers": [
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1694779200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 48789,
+        "game.storage": "external",
+        "game.playtime": 5760,
+        "game.lastPlayed": 1773316800000,
+        "game.achievementPercent": 93,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 28,
+        "game.discount": 20,
+        "game.price": 22
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 440,
+      "values": {
+        "game.appId": 440,
+        "game.name": "Team Fortress 2",
+        "game.sortName": "Team Fortress 2",
+        "game.kind": "game",
+        "game.releaseDate": 1191974400000,
+        "game.genres": [
+          "first-person shooter"
+        ],
+        "game.developers": [
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "multi"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1647691200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 8047,
+        "game.storage": "internal",
+        "game.playtime": 5205,
+        "game.lastPlayed": 1791288000000,
+        "game.achievementPercent": 0,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 10,
+        "game.discount": 0,
+        "game.price": 10
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 570,
+      "values": {
+        "game.appId": 570,
+        "game.name": "Dota 2",
+        "game.sortName": "Dota 2",
+        "game.kind": "game",
+        "game.releaseDate": 1373328000000,
+        "game.genres": [
+          "action game",
+          "multiplayer online battle arena",
+          "real-time strategy"
+        ],
+        "game.developers": [
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Perfect World",
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "multi"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1756468800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 22020,
+        "game.storage": "external",
+        "game.playtime": 2036,
+        "game.lastPlayed": 1781697600000,
+        "game.achievementPercent": 34,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 16,
+        "game.discount": 40,
+        "game.price": 10
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 620,
+      "values": {
+        "game.appId": 620,
+        "game.name": "Portal 2",
+        "game.sortName": "Portal 2",
+        "game.kind": "game",
+        "game.releaseDate": 1303084800000,
+        "game.genres": [
+          "first-person shooter",
+          "post-apocalyptic video game",
+          "puzzle video game",
+          "science fiction video game"
+        ],
+        "game.developers": [
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1623758400000,
+        "game.installed": true,
+        "game.sizeOnDisk": 33593,
+        "game.storage": "internal",
+        "game.playtime": 0,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 48,
+        "game.discount": 40,
+        "game.price": 29
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 8930,
+      "values": {
+        "game.appId": 8930,
+        "game.name": "Civilization V",
+        "game.sortName": "Civilization V",
+        "game.kind": "game",
+        "game.releaseDate": 1285027200000,
+        "game.genres": [
+          "4X",
+          "turn-based strategy video game"
+        ],
+        "game.developers": [
+          "Firaxis Games"
+        ],
+        "game.publishers": [
+          "2K",
+          "Aspyr"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1770120000000,
+        "game.installed": false,
+        "game.playtime": 1929,
+        "game.lastPlayed": 1795348800000,
+        "game.achievementPercent": 50,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 23,
+        "game.discount": 20,
+        "game.price": 18
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 105600,
+      "values": {
+        "game.appId": 105600,
+        "game.name": "Terraria",
+        "game.sortName": "Terraria",
+        "game.kind": "game",
+        "game.releaseDate": 1305590400000,
+        "game.genres": [
+          "action-adventure game",
+          "role-playing video game",
+          "sandbox game"
+        ],
+        "game.developers": [
+          "505 Games",
+          "Engine Software",
+          "Re-Logic"
+        ],
+        "game.publishers": [
+          "505 Games",
+          "Pipeworks Software",
+          "Re-Logic",
+          "Spike Chunsoft"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1748692800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 41967,
+        "game.storage": "internal",
+        "game.playtime": 1403,
+        "game.lastPlayed": 1771243200000,
+        "game.achievementPercent": 2,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 49,
+        "game.discount": 0,
+        "game.price": 49
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 239140,
+      "values": {
+        "game.appId": 239140,
+        "game.name": "Dying Light",
+        "game.sortName": "Dying Light",
+        "game.kind": "game",
+        "game.releaseDate": 1422316800000,
+        "game.genres": [
+          "action game",
+          "action-adventure game",
+          "role-playing video game",
+          "survival horror"
+        ],
+        "game.developers": [
+          "Techland"
+        ],
+        "game.publishers": [
+          "Warner Bros. Games"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1646654400000,
+        "game.installed": false,
+        "game.playtime": 5269,
+        "game.lastPlayed": 1787572800000,
+        "game.achievementPercent": 95,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 37,
+        "game.discount": 0,
+        "game.price": 37
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 250900,
+      "values": {
+        "game.appId": 250900,
+        "game.name": "The Binding of Isaac: Rebirth",
+        "game.sortName": "The Binding of Isaac: Rebirth",
+        "game.kind": "game",
+        "game.releaseDate": 1388534400000,
+        "game.genres": [
+          "action-adventure game",
+          "roguelite"
+        ],
+        "game.developers": [
+          "Nicalis"
+        ],
+        "game.publishers": [
+          "Crayon"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1772539200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 5926,
+        "game.storage": "internal",
+        "game.playtime": 3034,
+        "game.lastPlayed": 1793880000000,
+        "game.achievementPercent": 72,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 23,
+        "game.discount": 0,
+        "game.price": 23
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 252950,
+      "values": {
+        "game.appId": 252950,
+        "game.name": "Rocket League",
+        "game.sortName": "Rocket League",
+        "game.kind": "game",
+        "game.releaseDate": 1436227200000,
+        "game.genres": [
+          "association football video game"
+        ],
+        "game.developers": [
+          "Psyonix"
+        ],
+        "game.publishers": [
+          "505 Games",
+          "Psyonix"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1741435200000,
+        "game.installed": false,
+        "game.playtime": 4561,
+        "game.lastPlayed": 1771243200000,
+        "game.achievementPercent": 42,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 25,
+        "game.discount": 0,
+        "game.price": 25
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 257850,
+      "values": {
+        "game.appId": 257850,
+        "game.name": "Hyper Light Drifter",
+        "game.sortName": "Hyper Light Drifter",
+        "game.kind": "game",
+        "game.releaseDate": 1459382400000,
+        "game.genres": [
+          "action role-playing game",
+          "post-apocalyptic video game"
+        ],
+        "game.developers": [
+          "Heart Machine"
+        ],
+        "game.publishers": [
+          "Heart Machine"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1766491200000,
+        "game.installed": false,
+        "game.playtime": 2748,
+        "game.lastPlayed": 1783252800000,
+        "game.achievementPercent": 22,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 44,
+        "game.discount": 0,
+        "game.price": 44
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 268910,
+      "values": {
+        "game.appId": 268910,
+        "game.name": "Cuphead",
+        "game.sortName": "Cuphead",
+        "game.kind": "game",
+        "game.releaseDate": 1506643200000,
+        "game.genres": [
+          "platform game",
+          "run and gun"
+        ],
+        "game.developers": [
+          "Studio MDHR"
+        ],
+        "game.publishers": [
+          "Studio MDHR"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1700481600000,
+        "game.installed": true,
+        "game.sizeOnDisk": 68990,
+        "game.storage": "external",
+        "game.playtime": 0,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 58,
+        "game.discount": 70,
+        "game.price": 17
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 271590,
+      "values": {
+        "game.appId": 271590,
+        "game.name": "Grand Theft Auto V",
+        "game.sortName": "Grand Theft Auto V",
+        "game.kind": "game",
+        "game.releaseDate": 1379376000000,
+        "game.genres": [
+          "action-adventure game",
+          "first-person shooter",
+          "simulation video game",
+          "third-person shooter"
+        ],
+        "game.developers": [
+          "Rockstar Leeds",
+          "Rockstar London",
+          "Rockstar New England",
+          "Rockstar North",
+          "Rockstar San Diego",
+          "Rockstar Toronto"
+        ],
+        "game.publishers": [
+          "Rockstar Games",
+          "Softclub",
+          "Take-Two Interactive"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1671796800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 41688,
+        "game.storage": "internal",
+        "game.playtime": 2989,
+        "game.lastPlayed": 1765972800000,
+        "game.achievementPercent": 85,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 12,
+        "game.discount": 60,
+        "game.price": 5
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 281990,
+      "values": {
+        "game.appId": 281990,
+        "game.name": "Stellaris",
+        "game.sortName": "Stellaris",
+        "game.kind": "game",
+        "game.releaseDate": 1462752000000,
+        "game.genres": [
+          "4X",
+          "grand strategy wargame",
+          "real-time strategy",
+          "science fiction video game",
+          "space opera video game"
+        ],
+        "game.developers": [
+          "Paradox Development Studio"
+        ],
+        "game.publishers": [
+          "Paradox Interactive"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1712836800000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 58,
+        "game.discount": 0,
+        "game.price": 58
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 289070,
+      "values": {
+        "game.appId": 289070,
+        "game.name": "Civilization VI",
+        "game.sortName": "Civilization VI",
+        "game.kind": "game",
+        "game.releaseDate": 1477008000000,
+        "game.genres": [
+          "4X",
+          "turn-based strategy video game"
+        ],
+        "game.developers": [
+          "Firaxis Games"
+        ],
+        "game.publishers": [
+          "2K",
+          "Aspyr"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1722600000000,
+        "game.installed": false,
+        "game.playtime": 1252,
+        "game.lastPlayed": 1783944000000,
+        "game.achievementPercent": 9,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 33,
+        "game.discount": 0,
+        "game.price": 33
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 292030,
+      "values": {
+        "game.appId": 292030,
+        "game.name": "The Witcher 3: Wild Hunt",
+        "game.sortName": "The Witcher 3: Wild Hunt",
+        "game.kind": "game",
+        "game.releaseDate": 1431993600000,
+        "game.genres": [
+          "action role-playing game",
+          "fantasy video game"
+        ],
+        "game.developers": [
+          "CD Projekt RED"
+        ],
+        "game.publishers": [
+          "CD Projekt RED",
+          "Namco",
+          "Warner Bros. Games",
+          "cdp.pl"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.franchise": "The Witcher",
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1728388800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 60435,
+        "game.storage": "internal",
+        "game.playtime": 3091,
+        "game.lastPlayed": 1777291200000,
+        "game.achievementPercent": 86,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 45,
+        "game.discount": 0,
+        "game.price": 45
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.franchise": "real",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 322330,
+      "values": {
+        "game.appId": 322330,
+        "game.name": "Don't Starve Together",
+        "game.sortName": "Don't Starve Together",
+        "game.kind": "game",
+        "game.releaseDate": 1418601600000,
+        "game.genres": [
+          "survival game"
+        ],
+        "game.developers": [
+          "Klei Entertainment"
+        ],
+        "game.publishers": [
+          "Klei Entertainment"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1686916800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 19520,
+        "game.storage": "internal",
+        "game.playtime": 0,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 9,
+        "game.discount": 40,
+        "game.price": 5
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 367520,
+      "values": {
+        "game.appId": 367520,
+        "game.name": "Hollow Knight",
+        "game.sortName": "Hollow Knight",
+        "game.kind": "game",
+        "game.releaseDate": 1487894400000,
+        "game.genres": [
+          "2D platform game",
+          "Metroidvania",
+          "soulsvania",
+          "video game with LGBT character"
+        ],
+        "game.developers": [
+          "Team Cherry"
+        ],
+        "game.publishers": [
+          "Team Cherry"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.franchise": "Hollow Knight",
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1713182400000,
+        "game.installed": true,
+        "game.sizeOnDisk": 71849,
+        "game.storage": "internal",
+        "game.playtime": 4706,
+        "game.lastPlayed": 1763640000000,
+        "game.achievementPercent": 85,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 21,
+        "game.discount": 0,
+        "game.price": 21
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.franchise": "real",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 374320,
+      "values": {
+        "game.appId": 374320,
+        "game.name": "Dark Souls III",
+        "game.sortName": "Dark Souls III",
+        "game.kind": "game",
+        "game.releaseDate": 1458777600000,
+        "game.genres": [
+          "action role-playing game",
+          "dark fantasy video game",
+          "soulslike"
+        ],
+        "game.developers": [
+          "FromSoftware"
+        ],
+        "game.publishers": [
+          "Bandai Namco Entertainment",
+          "FromSoftware",
+          "Noviy Disk"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1763812800000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 6,
+        "game.discount": 0,
+        "game.price": 6
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 377160,
+      "values": {
+        "game.appId": 377160,
+        "game.name": "Fallout 4",
+        "game.sortName": "Fallout 4",
+        "game.kind": "game",
+        "game.releaseDate": 1447113600000,
+        "game.genres": [
+          "action role-playing game",
+          "post-apocalyptic video game",
+          "science fiction video game",
+          "survival game"
+        ],
+        "game.developers": [
+          "Bethesda Game Studios"
+        ],
+        "game.publishers": [
+          "Bethesda Softworks"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1750161600000,
+        "game.installed": true,
+        "game.sizeOnDisk": 76700,
+        "game.storage": "internal",
+        "game.playtime": 2129,
+        "game.lastPlayed": 1768651200000,
+        "game.achievementPercent": 24,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 56,
+        "game.discount": 10,
+        "game.price": 50
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 387290,
+      "values": {
+        "game.appId": 387290,
+        "game.name": "Ori and the Blind Forest: Definitive Edition",
+        "game.sortName": "Ori and the Blind Forest: Definitive Edition",
+        "game.kind": "game",
+        "game.releaseDate": 1461715200000,
+        "game.genres": [
+          "Metroidvania",
+          "platform game"
+        ],
+        "game.developers": [
+          "Moon Studios"
+        ],
+        "game.publishers": [
+          "Xbox Game Studios"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1614340800000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 7,
+        "game.discount": 50,
+        "game.price": 4
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 391540,
+      "values": {
+        "game.appId": 391540,
+        "game.name": "Undertale",
+        "game.sortName": "Undertale",
+        "game.kind": "game",
+        "game.releaseDate": 1442275200000,
+        "game.genres": [
+          "bullet hell",
+          "comedy video game",
+          "puzzle video game",
+          "role-playing video game",
+          "video game with LGBT character"
+        ],
+        "game.developers": [
+          "8-4",
+          "Toby Fox"
+        ],
+        "game.publishers": [
+          "8-4",
+          "Fangamer"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1705060800000,
+        "game.installed": false,
+        "game.playtime": 3143,
+        "game.lastPlayed": 1777550400000,
+        "game.achievementPercent": 13,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 19,
+        "game.discount": 0,
+        "game.price": 19
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 412020,
+      "values": {
+        "game.appId": 412020,
+        "game.name": "Metro Exodus",
+        "game.sortName": "Metro Exodus",
+        "game.kind": "game",
+        "game.releaseDate": 1550188800000,
+        "game.genres": [
+          "first-person shooter",
+          "post-apocalyptic video game",
+          "stealth game",
+          "survival horror"
+        ],
+        "game.developers": [
+          "4A Games"
+        ],
+        "game.publishers": [
+          "Deep Silver"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1628856000000,
+        "game.installed": true,
+        "game.sizeOnDisk": 2664,
+        "game.storage": "internal",
+        "game.playtime": 165,
+        "game.lastPlayed": 1776859200000,
+        "game.achievementPercent": 99,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 14,
+        "game.discount": 30,
+        "game.price": 10
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 413150,
+      "values": {
+        "game.appId": 413150,
+        "game.name": "Stardew Valley",
+        "game.sortName": "Stardew Valley",
+        "game.kind": "game",
+        "game.releaseDate": 1456444800000,
+        "game.genres": [
+          "farm life sim"
+        ],
+        "game.developers": [
+          "ConcernedApe LLC",
+          "Eric Barone"
+        ],
+        "game.publishers": [
+          "ConcernedApe LLC"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1710590400000,
+        "game.installed": false,
+        "game.playtime": 4179,
+        "game.lastPlayed": 1771329600000,
+        "game.achievementPercent": 69,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 47,
+        "game.discount": 0,
+        "game.price": 47
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 427520,
+      "values": {
+        "game.appId": 427520,
+        "game.name": "Factorio",
+        "game.sortName": "Factorio",
+        "game.kind": "game",
+        "game.releaseDate": 1456358400000,
+        "game.genres": [
+          "action game",
+          "construction and management simulation",
+          "factory simulation game",
+          "real-time strategy",
+          "sandbox game",
+          "science fiction video game",
+          "survival game"
+        ],
+        "game.developers": [
+          "Wube software"
+        ],
+        "game.publishers": [
+          "Wube software"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1629460800000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 13,
+        "game.discount": 0,
+        "game.price": 13
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 435150,
+      "values": {
+        "game.appId": 435150,
+        "game.name": "Divinity: Original Sin 2",
+        "game.sortName": "Divinity: Original Sin 2",
+        "game.kind": "game",
+        "game.releaseDate": 1505347200000,
+        "game.genres": [
+          "role-playing video game",
+          "video game with LGBT character"
+        ],
+        "game.developers": [
+          "Larian Studios"
+        ],
+        "game.publishers": [
+          "Bandai Namco Entertainment",
+          "Larian Studios"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1689768000000,
+        "game.installed": true,
+        "game.sizeOnDisk": 89057,
+        "game.storage": "internal",
+        "game.playtime": 1880,
+        "game.lastPlayed": 1782993600000,
+        "game.achievementPercent": 26,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 30,
+        "game.discount": 0,
+        "game.price": 30
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 489830,
+      "values": {
+        "game.appId": 489830,
+        "game.name": "The Elder Scrolls V: Skyrim Special Edition",
+        "game.sortName": "The Elder Scrolls V: Skyrim Special Edition",
+        "game.kind": "game",
+        "game.releaseDate": 1477526400000,
+        "game.genres": [
+          "role-playing video game"
+        ],
+        "game.developers": [
+          "Bethesda Game Studios"
+        ],
+        "game.publishers": [
+          "Bethesda Softworks"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.franchise": "The Elder Scrolls",
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1704715200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 18918,
+        "game.storage": "external",
+        "game.playtime": 0,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 18,
+        "game.discount": 0,
+        "game.price": 18
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.franchise": "real",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 504230,
+      "values": {
+        "game.appId": 504230,
+        "game.name": "Celeste",
+        "game.sortName": "Celeste",
+        "game.kind": "game",
+        "game.releaseDate": 1516838400000,
+        "game.genres": [
+          "platform game"
+        ],
+        "game.developers": [
+          "Maddy Makes Games"
+        ],
+        "game.publishers": [
+          "Maddy Makes Games"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1717588800000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 15,
+        "game.discount": 0,
+        "game.price": 15
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 526870,
+      "values": {
+        "game.appId": 526870,
+        "game.name": "Satisfactory",
+        "game.sortName": "Satisfactory",
+        "game.kind": "game",
+        "game.releaseDate": 1725926400000,
+        "game.genres": [
+          "factory simulation game"
+        ],
+        "game.developers": [
+          "Coffee Stain Studios"
+        ],
+        "game.publishers": [
+          "Coffee Stain Studios"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1671969600000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 40,
+        "game.discount": 0,
+        "game.price": 40
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 546560,
+      "values": {
+        "game.appId": 546560,
+        "game.name": "Half-Life: Alyx",
+        "game.sortName": "Half-Life: Alyx",
+        "game.kind": "game",
+        "game.releaseDate": 1584921600000,
+        "game.genres": [
+          "first-person shooter",
+          "post-apocalyptic video game"
+        ],
+        "game.developers": [
+          "Campo Santo",
+          "Valve Corporation"
+        ],
+        "game.publishers": [
+          "Valve Corporation"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1719144000000,
+        "game.installed": true,
+        "game.sizeOnDisk": 30551,
+        "game.storage": "internal",
+        "game.playtime": 1581,
+        "game.lastPlayed": 1775822400000,
+        "game.achievementPercent": 49,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 59,
+        "game.discount": 0,
+        "game.price": 59
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 548430,
+      "values": {
+        "game.appId": 548430,
+        "game.name": "Deep Rock Galactic",
+        "game.sortName": "Deep Rock Galactic",
+        "game.kind": "game",
+        "game.releaseDate": 1589328000000,
+        "game.genres": [
+          "first-person shooter",
+          "horde shooter"
+        ],
+        "game.developers": [
+          "Ghost Ship Games"
+        ],
+        "game.publishers": [
+          "Coffee Stain Studios"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1660824000000,
+        "game.installed": false,
+        "game.playtime": 1875,
+        "game.lastPlayed": 1774958400000,
+        "game.achievementPercent": 49,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 25,
+        "game.discount": 0,
+        "game.price": 25
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 588650,
+      "values": {
+        "game.appId": 588650,
+        "game.name": "Dead Cells",
+        "game.sortName": "Dead Cells",
+        "game.kind": "game",
+        "game.releaseDate": 1494374400000,
+        "game.genres": [
+          "Metroidvania",
+          "platform game",
+          "roguelike",
+          "roguelite",
+          "roguevania"
+        ],
+        "game.developers": [
+          "Evil Empire",
+          "Motion Twin"
+        ],
+        "game.publishers": [
+          "Motion Twin"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1677326400000,
+        "game.installed": true,
+        "game.sizeOnDisk": 82308,
+        "game.storage": "internal",
+        "game.playtime": 4241,
+        "game.lastPlayed": 1795694400000,
+        "game.achievementPercent": 57,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 26,
+        "game.discount": 10,
+        "game.price": 23
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 632360,
+      "values": {
+        "game.appId": 632360,
+        "game.name": "Risk of Rain 2",
+        "game.sortName": "Risk of Rain 2",
+        "game.kind": "game",
+        "game.releaseDate": 1553644800000,
+        "game.genres": [
+          "roguelite",
+          "science fiction video game",
+          "third-person shooter"
+        ],
+        "game.developers": [
+          "Hopoo Games, LLC"
+        ],
+        "game.publishers": [
+          "Gearbox Software"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1627732800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 81622,
+        "game.storage": "external",
+        "game.playtime": 3822,
+        "game.lastPlayed": 1766059200000,
+        "game.achievementPercent": 77,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 60,
+        "game.discount": 0,
+        "game.price": 60
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 646570,
+      "values": {
+        "game.appId": 646570,
+        "game.name": "Slay the Spire",
+        "game.sortName": "Slay the Spire",
+        "game.kind": "game",
+        "game.releaseDate": 1546300800000,
+        "game.genres": [
+          "roguelike deck-building game",
+          "roguelite"
+        ],
+        "game.developers": [
+          "Mega Crit"
+        ],
+        "game.publishers": [
+          "Humble Bundle, Inc."
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1641729600000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 60,
+        "game.discount": 0,
+        "game.price": 60
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 753640,
+      "values": {
+        "game.appId": 753640,
+        "game.name": "Outer Wilds",
+        "game.sortName": "Outer Wilds",
+        "game.kind": "game",
+        "game.genres": [
+          "Metroidbrainia",
+          "action-adventure game",
+          "science fiction video game"
+        ],
+        "game.developers": [
+          "Mobius Digital"
+        ],
+        "game.publishers": [
+          "Annapurna Interactive"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1640520000000,
+        "game.installed": true,
+        "game.sizeOnDisk": 7504,
+        "game.storage": "external",
+        "game.playtime": 878,
+        "game.lastPlayed": 1773316800000,
+        "game.achievementPercent": 90,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 23,
+        "game.discount": 0,
+        "game.price": 23
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 814380,
+      "values": {
+        "game.appId": 814380,
+        "game.name": "Sekiro: Shadows Die Twice",
+        "game.sortName": "Sekiro: Shadows Die Twice",
+        "game.kind": "game",
+        "game.releaseDate": 1553212800000,
+        "game.genres": [
+          "action-adventure game",
+          "dark fantasy video game",
+          "soulslike"
+        ],
+        "game.developers": [
+          "FromSoftware",
+          "Yoshitaka Suzuki"
+        ],
+        "game.publishers": [
+          "Activision",
+          "Cubejoy",
+          "FromSoftware"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1654689600000,
+        "game.installed": false,
+        "game.playtime": 394,
+        "game.lastPlayed": 1765800000000,
+        "game.achievementPercent": 96,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 46,
+        "game.discount": 80,
+        "game.price": 9
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 892970,
+      "values": {
+        "game.appId": 892970,
+        "game.name": "Valheim",
+        "game.sortName": "Valheim",
+        "game.kind": "game",
+        "game.releaseDate": 1612224000000,
+        "game.genres": [
+          "survival game"
+        ],
+        "game.developers": [
+          "Iron Gate Studio"
+        ],
+        "game.publishers": [
+          "Coffee Stain Studios"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": true,
+        "game.hidden": false,
+        "game.added": 1673179200000,
+        "game.installed": false,
+        "game.playtime": 3521,
+        "game.lastPlayed": 1779710400000,
+        "game.achievementPercent": 80,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 55,
+        "game.discount": 0,
+        "game.price": 55
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 945360,
+      "values": {
+        "game.appId": 945360,
+        "game.name": "Among Us",
+        "game.sortName": "Among Us",
+        "game.kind": "game",
+        "game.releaseDate": 1529020800000,
+        "game.genres": [
+          "casual game",
+          "party video game",
+          "science fiction video game",
+          "social deduction video game"
+        ],
+        "game.developers": [
+          "InnerSloth"
+        ],
+        "game.publishers": [
+          "InnerSloth"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1733400000000,
+        "game.installed": false,
+        "game.playtime": 0,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 18,
+        "game.discount": 0,
+        "game.price": 18
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1057090,
+      "values": {
+        "game.appId": 1057090,
+        "game.name": "Ori and the Will of the Wisps",
+        "game.sortName": "Ori and the Will of the Wisps",
+        "game.kind": "game",
+        "game.releaseDate": 1583884800000,
+        "game.genres": [
+          "Metroidvania",
+          "action-adventure game",
+          "platform game"
+        ],
+        "game.developers": [
+          "Moon Studios"
+        ],
+        "game.publishers": [
+          "Xbox Game Studios"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1691496000000,
+        "game.installed": true,
+        "game.sizeOnDisk": 78431,
+        "game.storage": "external",
+        "game.playtime": 368,
+        "game.lastPlayed": 1770552000000,
+        "game.achievementPercent": 39,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 14,
+        "game.discount": 10,
+        "game.price": 13
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1086940,
+      "values": {
+        "game.appId": 1086940,
+        "game.name": "Baldur's Gate 3",
+        "game.sortName": "Baldur's Gate 3",
+        "game.kind": "game",
+        "game.releaseDate": 1691020800000,
+        "game.genres": [
+          "role-playing video game"
+        ],
+        "game.developers": [
+          "Larian Studios"
+        ],
+        "game.publishers": [
+          "Larian Studios"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1682942400000,
+        "game.installed": true,
+        "game.sizeOnDisk": 41316,
+        "game.storage": "internal",
+        "game.playtime": 2625,
+        "game.lastPlayed": 1764590400000,
+        "game.achievementPercent": 45,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 59,
+        "game.discount": 0,
+        "game.price": 59
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1091500,
+      "values": {
+        "game.appId": 1091500,
+        "game.name": "Cyberpunk 2077",
+        "game.sortName": "Cyberpunk 2077",
+        "game.kind": "game",
+        "game.releaseDate": 1607558400000,
+        "game.genres": [
+          "action role-playing game",
+          "cyberpunk video game",
+          "science fiction video game"
+        ],
+        "game.developers": [
+          "CD Projekt RED"
+        ],
+        "game.publishers": [
+          "Bandai Namco Entertainment",
+          "CD Projekt",
+          "CD Projekt RED",
+          "Softclub",
+          "Spike Chunsoft",
+          "Warner Bros. Games"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.franchise": "Cyberpunk",
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1738065600000,
+        "game.installed": false,
+        "game.playtime": 4576,
+        "game.lastPlayed": 1780574400000,
+        "game.achievementPercent": 5,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 47,
+        "game.discount": 0,
+        "game.price": 47
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.franchise": "real",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1145360,
+      "values": {
+        "game.appId": 1145360,
+        "game.name": "Hades",
+        "game.sortName": "Hades",
+        "game.kind": "game",
+        "game.releaseDate": 1600300800000,
+        "game.genres": [
+          "action role-playing game",
+          "roguelike",
+          "roguelite"
+        ],
+        "game.developers": [
+          "Supergiant Games"
+        ],
+        "game.publishers": [
+          "Supergiant Games"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1652961600000,
+        "game.installed": true,
+        "game.sizeOnDisk": 61006,
+        "game.storage": "internal",
+        "game.playtime": 5412,
+        "game.lastPlayed": 1797681600000,
+        "game.achievementPercent": 23,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "none",
+        "game.originalPrice": 27,
+        "game.discount": 0,
+        "game.price": 27
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1174180,
+      "values": {
+        "game.appId": 1174180,
+        "game.name": "Red Dead Redemption 2",
+        "game.sortName": "Red Dead Redemption 2",
+        "game.kind": "game",
+        "game.releaseDate": 1540512000000,
+        "game.genres": [
+          "action-adventure game"
+        ],
+        "game.developers": [
+          "Rockstar San Diego"
+        ],
+        "game.publishers": [
+          "Rockstar Games"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1767182400000,
+        "game.installed": false,
+        "game.playtime": 3332,
+        "game.lastPlayed": 1783512000000,
+        "game.achievementPercent": 79,
+        "game.deckCompatibility": "unknown",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 54,
+        "game.discount": 0,
+        "game.price": 54
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1245620,
+      "values": {
+        "game.appId": 1245620,
+        "game.name": "Elden Ring",
+        "game.sortName": "Elden Ring",
+        "game.kind": "game",
+        "game.releaseDate": 1645747200000,
+        "game.genres": [
+          "action role-playing game",
+          "dark fantasy video game",
+          "soulslike"
+        ],
+        "game.developers": [
+          "FromSoftware"
+        ],
+        "game.publishers": [
+          "Bandai Namco Entertainment",
+          "FromSoftware"
+        ],
+        "game.playModes": [
+          "multi",
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1617278400000,
+        "game.installed": true,
+        "game.sizeOnDisk": 82963,
+        "game.storage": "internal",
+        "game.playtime": 3655,
+        "game.lastPlayed": 1785672000000,
+        "game.achievementPercent": 77,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 32,
+        "game.discount": 0,
+        "game.price": 32
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1593500,
+      "values": {
+        "game.appId": 1593500,
+        "game.name": "God of War",
+        "game.sortName": "God of War",
+        "game.kind": "game",
+        "game.releaseDate": 1524182400000,
+        "game.genres": [
+          "action-adventure game"
+        ],
+        "game.developers": [
+          "Jetpack Interactive",
+          "Santa Monica Studio"
+        ],
+        "game.publishers": [
+          "PlayStation PC LLC",
+          "Sony Interactive Entertainment"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1636286400000,
+        "game.installed": false,
+        "game.playtime": 5950,
+        "game.lastPlayed": 1772280000000,
+        "game.achievementPercent": 82,
+        "game.deckCompatibility": "unsupported",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 23,
+        "game.discount": 0,
+        "game.price": 23
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1794680,
+      "values": {
+        "game.appId": 1794680,
+        "game.name": "Vampire Survivors",
+        "game.sortName": "Vampire Survivors",
+        "game.kind": "game",
+        "game.releaseDate": 1639699200000,
+        "game.genres": [
+          "bullet heaven",
+          "casual game",
+          "roguelite",
+          "role-playing video game"
+        ],
+        "game.developers": [
+          "poncle"
+        ],
+        "game.publishers": [
+          "poncle"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1636027200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 54567,
+        "game.storage": "internal",
+        "game.playtime": 5801,
+        "game.lastPlayed": 1773662400000,
+        "game.achievementPercent": 85,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 12,
+        "game.discount": 0,
+        "game.price": 12
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1868140,
+      "values": {
+        "game.appId": 1868140,
+        "game.name": "Dave the Diver",
+        "game.sortName": "Dave the Diver",
+        "game.kind": "game",
+        "game.releaseDate": 1666828800000,
+        "game.genres": [
+          "adventure video game"
+        ],
+        "game.developers": [
+          "Mintrocket"
+        ],
+        "game.publishers": [
+          "Mintrocket"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1622203200000,
+        "game.installed": true,
+        "game.sizeOnDisk": 90221,
+        "game.storage": "external",
+        "game.playtime": 2498,
+        "game.lastPlayed": 1764244800000,
+        "game.achievementPercent": 48,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 41,
+        "game.discount": 0,
+        "game.price": 41
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 1966720,
+      "values": {
+        "game.appId": 1966720,
+        "game.name": "Lethal Company",
+        "game.sortName": "Lethal Company",
+        "game.kind": "game",
+        "game.releaseDate": 1698019200000,
+        "game.genres": [
+          "action-adventure game",
+          "horror video game"
+        ],
+        "game.developers": [
+          "Zeekerss"
+        ],
+        "game.publishers": [
+          "Zeekerss"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1644148800000,
+        "game.installed": true,
+        "game.sizeOnDisk": 76602,
+        "game.storage": "external",
+        "game.playtime": 0,
+        "game.deckCompatibility": "playable",
+        "game.controllerSupport": "partial",
+        "game.originalPrice": 51,
+        "game.discount": 0,
+        "game.price": 51
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    },
+    {
+      "id": 2379780,
+      "values": {
+        "game.appId": 2379780,
+        "game.name": "Balatro",
+        "game.sortName": "Balatro",
+        "game.kind": "game",
+        "game.releaseDate": 1708387200000,
+        "game.genres": [
+          "roguelike deck-building game"
+        ],
+        "game.developers": [
+          "LocalThunk"
+        ],
+        "game.publishers": [
+          "Playstack"
+        ],
+        "game.playModes": [
+          "single"
+        ],
+        "game.inLibrary": true,
+        "game.favorite": false,
+        "game.hidden": false,
+        "game.added": 1630497600000,
+        "game.installed": true,
+        "game.sizeOnDisk": 58719,
+        "game.storage": "internal",
+        "game.playtime": 3659,
+        "game.lastPlayed": 1794830400000,
+        "game.achievementPercent": 16,
+        "game.deckCompatibility": "verified",
+        "game.controllerSupport": "full",
+        "game.originalPrice": 12,
+        "game.discount": 0,
+        "game.price": 12
+      },
+      "origins": {
+        "game.appId": "real",
+        "game.name": "real",
+        "game.sortName": "derived",
+        "game.kind": "derived",
+        "game.releaseDate": "real",
+        "game.genres": "real",
+        "game.developers": "real",
+        "game.publishers": "real",
+        "game.playModes": "derived",
+        "game.inLibrary": "simulated",
+        "game.favorite": "simulated",
+        "game.hidden": "simulated",
+        "game.added": "simulated",
+        "game.installed": "simulated",
+        "game.sizeOnDisk": "simulated",
+        "game.storage": "simulated",
+        "game.playtime": "simulated",
+        "game.lastPlayed": "simulated",
+        "game.achievementPercent": "simulated",
+        "game.deckCompatibility": "simulated",
+        "game.controllerSupport": "simulated",
+        "game.originalPrice": "simulated",
+        "game.discount": "simulated",
+        "game.price": "simulated"
+      }
+    }
+  ]
+}

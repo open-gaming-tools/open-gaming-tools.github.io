@@ -1,5 +1,14 @@
 ---
-import { isActive, NAV, REPOSITORY, SECTIONS, SITE_NAME, sectionOf, titleOf } from "../site";
+import {
+  isActive,
+  NAV,
+  REPOSITORY,
+  SECTIONS,
+  SITE_NAME,
+  SITE_URL,
+  sectionOf,
+  titleOf,
+} from "../site";
 
 interface Props {
   title: string;
@@ -11,6 +20,8 @@ const path = Astro.url.pathname;
 const section = sectionOf(path);
 const side = SECTIONS[section];
 const here = (current: boolean) => (current ? "page" : undefined);
+const canonical = new URL(path, SITE_URL).href;
+const fullTitle = titleOf(title, path);
 ---
 
 <!doctype html>
@@ -18,8 +29,14 @@ const here = (current: boolean) => (current ? "page" : undefined);
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{titleOf(title, path)}</title>
+    <title>{fullTitle}</title>
     {description && <meta name="description" content={description}>}
+    <link rel="canonical" href={canonical}>
+    <meta property="og:title" content={fullTitle}>
+    {description && <meta property="og:description" content={description}>}
+    <meta property="og:url" content={canonical}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content={SITE_NAME}>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/style.css">
   </head>

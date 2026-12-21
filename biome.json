@@ -13,6 +13,7 @@
       "!**/*.md",
       "!src/examples",
       "!src/reference/fixtures",
+      "!src/criteria-playground/data",
       "!public"
     ]
   },
