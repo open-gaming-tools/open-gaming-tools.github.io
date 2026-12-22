@@ -1,0 +1,81 @@
+---
+import { FIELDS, FILTERS, SORTS } from "@open-gaming-tools/game-criteria";
+import { familyTables, sortRows, typeText } from "../../criteria-tables";
+import Page from "../../layouts/Page.astro";
+import { versionOf } from "../../reference/package";
+
+const families = familyTables();
+const count = (catalog: object) => Object.keys(catalog).length;
+---
+
+<Page
+  title="Catalog"
+  description="Every field, filter type, option and sort key of @open-gaming-tools/game-criteria, by family, read from the published package."
+>
+<h1>Catalog</h1>
+<p class="lead">
+  The {count(FIELDS)} fields, {count(FILTERS)} filter types and {count(SORTS)} sort keys of
+  <code>@open-gaming-tools/game-criteria</code> {versionOf("@open-gaming-tools/game-criteria")}, read
+  from the package as published.
+</p>
+<p>
+  A filter type is listed in the family of the first field it reads. Times are in milliseconds since
+  1970. What a value that is not known counts as is in each definition: see
+  <code>FILTERS</code> and <code>SORTS</code> in the <a href="/game-criteria/api/">API reference</a>,
+  or try one in the <a href="/game-criteria/playground/">playground</a>.
+</p>
+<ul>
+  {families.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+  <li><a href="#sorts">Sort keys</a></li>
+</ul>
+
+{families.map(({ id, title, fields, filters }) => (
+  <>
+    <h2 id={id}>{title}</h2>
+    <h3 id={`${id}-fields`}>{title} fields</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Value</th><th>Used to</th><th>Differs by account</th></tr></thead>
+      <tbody>
+        {fields.map((field) => (
+          <tr>
+            <td><code>{field.id}</code></td>
+            <td>{typeText(field)}</td>
+            <td>{field.uses.join(", ")}</td>
+            <td>{field.dependsOnAccount ? "yes" : "no"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h3 id={`${id}-filters`}>{title} filter types</h3>
+    <table>
+      <thead><tr><th>Filter type</th><th>Reads</th><th>Options</th></tr></thead>
+      <tbody>
+        {filters.map(({ type, fields: read, options }) => (
+          <tr>
+            <td><code>{type}</code></td>
+            <td>{read.map((field) => <div><code>{field}</code></div>)}</td>
+            <td>
+              {options.length === 0 && "none"}
+              {options.map(({ name, text }) => <div><code>{name}</code>: {text}</div>)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </>
+))}
+
+<h2 id="sorts">Sort keys</h2>
+<p>Each part breaks the ties of the one before it.</p>
+<table>
+  <thead><tr><th>Sort key</th><th>Orders by</th></tr></thead>
+  <tbody>
+    {sortRows().map(({ key, parts }) => (
+      <tr>
+        <td><code>{key}</code></td>
+        <td>{parts.map((part) => <div>{part}</div>)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</Page>

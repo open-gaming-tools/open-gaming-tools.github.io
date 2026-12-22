@@ -51,3 +51,5 @@ for (const filter of CONTRACT.filters) {
   // Resolve filter.condition over CONTRACT.games and CONTRACT.clock; expect filter.ids.
 }
 // #endregion
+
+export { result };
