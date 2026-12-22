@@ -1,0 +1,54 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/steam/look.tsx?raw";
+---
+
+<Page
+  title="The client's look"
+  description="Dress your own pieces with the client's colors, font and focus, find its class names by key and draw its compatibility mark, with @open-gaming-tools/steam."
+>
+<h1>The client's look</h1>
+<p>
+  Use the client's own rows where <a href="/steam/getting-started/#draw-a-row">the map</a> has them.
+  For a piece the client has no row for, read its look and dress yours the same way.
+</p>
+
+<h2 id="look">Colors, font and focus</h2>
+<p>
+  <a href="/steam/api/#createclientlook"><code>createClientLook</code></a> gives CSS values, such as
+  the highlight, the text colors, the font, the corner radius and the background of a focused row.
+  They follow any stylesheet the page holds over the client's, so your pieces do too.
+</p>
+<Example code={examples} region="look" />
+<p>
+  A value the client does not show is left out, so keep a default of your own in the stylesheet.
+  Read once and subscribe: the listener is told the new look only when it differs from the last.
+  Pass the document of the window you draw in, since each has its own stylesheets.
+</p>
+
+<h2 id="classes">Class names by key</h2>
+<p>
+  The client's class names change with its builds while its keys for them stay.
+  <a href="/steam/api/#createclientclasses"><code>createClientClasses</code></a> gives a name by
+  group and key: <code>libraryItem</code>, <code>gameRow</code>, <code>settingRow</code>,
+  <code>toggle</code> and <code>dialogButton</code>.
+</p>
+<Example code={examples} region="classes" />
+<p>
+  Never keep a class name from one start to the next. <code>report()</code> says why a group is
+  missing: <code>not-found</code>, <code>ambiguous</code> or <code>not-in-page</code>.
+</p>
+
+<h2 id="mark">The compatibility mark</h2>
+<p>
+  <a href="/steam/api/#createcompatibilitymark"><code>createCompatibilityMark</code></a> finds the
+  mark the client draws on game art for how well a game runs on the device. <code>category</code> is
+  1 for unsupported, 2 for playable and 3 for verified.
+</p>
+<Example code={examples} region="mark" />
+<p>
+  The client draws the mark only where it shows game art, so read while such a page is on screen
+  and draw your own until <code>component</code> is there. <code>subscribe</code> tells when it is.
+</p>
+</Page>

@@ -16,8 +16,8 @@ import { versionOf } from "../../reference/package";
 </p>
 <p>The root entry: <code>{`import { createClientUi, createClientPlaces } from "@open-gaming-tools/steam"`}</code>.</p>
 <p>
-  Nothing is read until you call <code>read</code> on the first two readers, and nothing registers
-  with the client until the lifecycle gets its first listener.
+  Making a reader reads nothing. Each reads the client when you first ask it something, and one with
+  a <code>subscribe</code> registers with the client when it gets its first listener.
 </p>
 <Reference of="@open-gaming-tools/steam" />
 

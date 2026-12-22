@@ -68,7 +68,8 @@ import examples from "../../examples/steam/getting-started.tsx?raw";
   <code>end</code>, after its last; <code>before-overlay-level</code> and
   <code>after-overlay-level</code>, around the level control's row in the performance tab.
   <a href="/steam/api/#createquickaccesssections"><code>createQuickAccessSections</code></a> draws
-  a node of yours at one of them while the panel shows that tab, inside the tab's gamepad navigation.
+  a node of yours at one of them while the panel shows that tab, inside the tab's gamepad navigation;
+  <a href="/steam/pages/#section">Pages and tabs of your own</a> shows how.
 </p>
 
 <h2 id="open-a-column">Open a column beside the panel</h2>
@@ -97,7 +98,8 @@ import examples from "../../examples/steam/getting-started.tsx?raw";
 <p>
   A reader with a <code>subscribe</code> registers with the client for its first listener and takes
   the registration off with its last. <code>report()</code> says what the client offers now, apart
-  from what it answers. Details and the other stores are in the
+  from what it answers. <a href="/steam/apps/">Apps, art and players</a>
+  goes further with the apps, and the other stores are in the
   <a href="/steam/api/">API reference</a>.
 </p>
 <p>
@@ -115,7 +117,9 @@ import examples from "../../examples/steam/getting-started.tsx?raw";
 <p>
   An <code>unknown</code> outcome is not a failure: the client may show the toast later or never.
   The toast leaves an entry in the client's notification list that stays until the list is opened
-  or the client restarts. See <a href="/steam/concepts/#toasts">Concepts</a>.
+  or the client restarts. See <a href="/steam/concepts/#toasts">Concepts</a>. For a toast with a
+  title, a body and a logo drawn for you, use the
+  <a href="/steam/toasts/">toaster</a>.
 </p>
 
 <h2 id="open-the-keyboard">Open the keyboard</h2>
