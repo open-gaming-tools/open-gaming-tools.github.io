@@ -1,4 +1,5 @@
 ---
+import SearchDialog from "../components/SearchDialog.astro";
 import {
   isActive,
   NAV,
@@ -49,6 +50,7 @@ const fullTitle = titleOf(title, path);
         ))}
         <a href={REPOSITORY}>GitHub</a>
       </nav>
+      <button type="button" id="search-open" aria-keyshortcuts="/ Control+K Meta+K" hidden>Search</button>
     </header>
     <div class:list={["page", { "with-side": side }]}>
       {side && (
@@ -71,5 +73,6 @@ const fullTitle = titleOf(title, path);
         Valve Corporation in the U.S. and/or other countries.
       </p>
     </footer>
+    <SearchDialog />
   </body>
 </html>

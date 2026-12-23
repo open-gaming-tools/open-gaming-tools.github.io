@@ -83,8 +83,10 @@ export function familyTables(): FamilyTables[] {
 
 function partText(part: SortPart): string {
   const [what] = fieldsRead(part);
-  const order = part.descending ? "highest first" : "lowest first";
-  return "condition" in part ? `the games a test of ${what} passes, first` : `${what}, ${order}`;
+  if ("condition" in part) {
+    return `the games a test of ${what} passes, ${part.descending ? "first" : "last"}`;
+  }
+  return `${what}, ${part.descending ? "highest first" : "lowest first"}`;
 }
 
 export interface SortRow {

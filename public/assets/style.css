@@ -79,6 +79,7 @@ pre code {
 }
 
 .top nav {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -92,6 +93,98 @@ pre code {
 .top nav a[aria-current="page"] {
   color: var(--text);
   font-weight: 600;
+}
+
+.top button,
+.search button {
+  font: inherit;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: min(36rem, calc(100dvh - 2rem));
+  margin-top: 10vh;
+  padding: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.search[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.search::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.search form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.search-status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.search-status:not(:empty) {
+  margin: 0.75rem 0.25rem 0;
+}
+
+.search ul {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.search ul:empty {
+  display: none;
+}
+
+.search li a {
+  display: block;
+  margin: 2px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.search li a:hover,
+.search li a:focus {
+  background: var(--code-bg);
+}
+
+.search li strong,
+.search li span {
+  display: block;
+}
+
+.search li span {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .page {
