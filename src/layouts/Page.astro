@@ -1,5 +1,6 @@
 ---
 import SearchDialog from "../components/SearchDialog.astro";
+import ThemeScript from "../components/ThemeScript.astro";
 import {
   isActive,
   NAV,
@@ -40,8 +41,10 @@ const fullTitle = titleOf(title, path);
     <meta property="og:site_name" content={SITE_NAME}>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/style.css">
+    <ThemeScript />
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
     <header class="top">
       <a class="brand" href="/">{SITE_NAME}</a>
       <nav aria-label="Main">
@@ -50,7 +53,10 @@ const fullTitle = titleOf(title, path);
         ))}
         <a href={REPOSITORY}>GitHub</a>
       </nav>
-      <button type="button" id="search-open" aria-keyshortcuts="/ Control+K Meta+K" hidden>Search</button>
+      <div class="tools">
+        <button type="button" id="search-open" aria-keyshortcuts="/ Control+K Meta+K" hidden>Search</button>
+        <button type="button" id="theme" hidden></button>
+      </div>
     </header>
     <div class:list={["page", { "with-side": side }]}>
       {side && (
@@ -62,7 +68,7 @@ const fullTitle = titleOf(title, path);
           </ul>
         </nav>
       )}
-      <main>
+      <main id="content">
         <slot />
       </main>
     </div>
@@ -74,5 +80,8 @@ const fullTitle = titleOf(title, path);
       </p>
     </footer>
     <SearchDialog />
+    <script>
+      import "../page";
+    </script>
   </body>
 </html>

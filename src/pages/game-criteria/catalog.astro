@@ -29,6 +29,7 @@ const count = (catalog: object) => Object.keys(catalog).length;
   <li><a href="#sorts">Sort keys</a></li>
 </ul>
 
+<div class="catalog">
 {families.map(({ id, title, fields, filters }) => (
   <>
     <h2 id={id}>{title}</h2>
@@ -78,4 +79,5 @@ const count = (catalog: object) => Object.keys(catalog).length;
     ))}
   </tbody>
 </table>
+</div>
 </Page>
