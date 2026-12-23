@@ -34,7 +34,7 @@
     "@astrojs/check": "0.9.12",
     "@biomejs/biome": "2.6.10",
     "@open-gaming-tools/game-criteria": "0.3.0",
-    "@open-gaming-tools/steam": "0.5.0",
+    "@open-gaming-tools/steam": "0.6.0",
     "@santojon/resolver": "0.2.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
