@@ -5,7 +5,7 @@ import { versionOf } from "../../reference/package";
 
 <Page
   title="steam"
-  description="Use the Steam client's own UI components, find where it draws its Quick Access panel and game menu, open a column beside the panel, show a native toast, and read its stores and presence, from a plugin."
+  description="Use the Steam client's own UI components, find where it draws its Quick Access panel and game menu, add pages, tabs and toasts of your own, and read its stores and presence, from a plugin."
 >
 <h1>@open-gaming-tools/steam</h1>
 <p class="lead">
@@ -15,8 +15,9 @@ import { versionOf } from "../../reference/package";
   and stop, when the system sleeps and wakes and when the user goes idle, and reads what the
   client's stores and state hold: its apps, the user's collections, the account, friends and their
   presence, downloads, screenshots, the battery and more. It can also ask the client for a room
-  beside the Quick Access panel for a column of yours, show a toast in the client's own toast
-  window and open the client's on-screen keyboard for a field of yours.
+  beside the Quick Access panel for a column of yours, put pages and tabs of yours in the client,
+  show a toast in the client's own toast window, move the controller's focus and open the client's
+  on-screen keyboard for a field of yours.
 </p>
 
 <p>
@@ -24,8 +25,11 @@ import { versionOf } from "../../reference/package";
   out and registering with the client for its notices while you listen, it acts on the client only
   when you ask: it writes the idle timeouts when you send them, asks the client to draw the Quick
   Access panel wide when you open the space beside it, hands the client a notification when you show
-  a toast, shows the on-screen keyboard when you open it for a field and asks the client to load an
-  app's details when you ask. Apart from that it only reads. A component it cannot tie to the client
+  a toast, shows the on-screen keyboard when you open it for a field, moves the focus, the main
+  window's page or a side menu when you say so, starts an app when you launch it and asks the client
+  to load an app's details when you ask. Pages, tabs and components of yours stay in the client only
+  while you keep them, and a player count is asked of Steam's public Web API only when you read it.
+  Apart from that it only reads. A component it cannot tie to the client
   is left out, with the reason, and you draw your own piece in its place.
 </p>
 <p>
@@ -54,7 +58,9 @@ import { versionOf } from "../../reference/package";
     <code>createAppStore</code> and <code>createAppDetailsStore</code> for the apps,
     <code>createCollectionStore</code> for the collections, <code>createAccountStore</code>,
     <code>createFriendStore</code> and <code>createDownloadQueue</code> for the account, friends and
-    downloads, and others for screenshots, the battery, the system and the controllers.
+    downloads, <code>createAppArt</code> for an app's art, and others for screenshots, the battery,
+    the system and the controllers. <code>createCurrentPlayers</code> asks Steam how many people
+    play an app now.
     <code>createFriendStore</code> gives each friend's presence, and <code>createSideMenus</code>
     tells whether the main menu or the Quick Access shows. None of them writes.
   </li>
@@ -64,9 +70,17 @@ import { versionOf } from "../../reference/package";
     draw a column of its own there.
   </li>
   <li>
+    <code>createClientPages</code> puts a page of yours on a path of the client and frames the pages
+    the client draws. <code>createQuickAccessTab</code> adds a tab of yours to the Quick Access
+    strip, <code>createQuickAccessSections</code> a section to one of the client's own tabs, and
+    <code>createClientMounts</code> keeps a component of yours mounted while your plugin runs.
+  </li>
+  <li>
     <code>createNativeToasts</code> shows a toast of yours in the client's own toast window, in its
-    queue, and says what came of it. <code>createOnScreenKeyboard</code> opens the client's keyboard
-    for a field of yours and hands you its keys.
+    queue, and says what came of it; <code>createNativeToaster</code> draws one for you, with a
+    title, a body and a logo. <code>createOnScreenKeyboard</code> opens the client's keyboard for a
+    field of yours and hands you its keys, and <code>createNativeFocus</code> moves the controller's
+    focus to an element in any of the client's documents.
   </li>
   <li>
     <code>createClientSettings</code> reads and writes how long the client waits before its
@@ -84,6 +98,11 @@ import { versionOf } from "../../reference/package";
 <ul>
   <li><a href="/steam/getting-started/">Getting started</a>: install, the first read, reading a place, a column beside the panel, the stores, a toast, the keyboard, hearing the apps.</li>
   <li><a href="/steam/concepts/">Concepts</a>: the map, the reports, what stays on the map, when to read, the store readers, the space beside the panel, toasts, the keyboard and the lifecycle.</li>
+  <li><a href="/steam/pages/">Pages and tabs of your own</a>: a page, a frame, a Quick Access tab, a section and a component kept mounted.</li>
+  <li><a href="/steam/apps/">Apps, art and players</a>: the apps, their details, achievements and art, the player count and starting one.</li>
+  <li><a href="/steam/look/">The client's look</a>: its colors, font and focus, its class names and its compatibility mark.</li>
+  <li><a href="/steam/toasts/">Toasts and the focus</a>: a toast drawn for you or by you, and the controller's focus.</li>
+  <li><a href="/steam/troubleshooting/">Troubleshooting</a>: what each answer means and what to do.</li>
   <li><a href="/steam/capabilities/">Capabilities</a>: every reader the package publishes, by domain, since which release.</li>
   <li><a href="/steam/api/">API reference</a>: the package's root and its <code>/engine</code> entry.</li>
   <li><a href="/steam/changes/">Changes</a>: what each release brings.</li>

@@ -1,0 +1,21 @@
+<dialog id="search" class="search" aria-label="Search the site">
+  <search>
+    <form>
+      <input
+        type="text"
+        enterkeyhint="search"
+        aria-label="Search the site"
+        placeholder="Search guides and the reference"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" data-close>Close</button>
+    </form>
+  </search>
+  <p class="search-status" role="status" data-none="Nothing found." data-failed="The search could not load."></p>
+  <ul></ul>
+</dialog>
+
+<script>
+  import "../search/dialog";
+</script>

@@ -1,0 +1,79 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/steam/apps.tsx?raw";
+---
+
+<Page
+  title="Apps, art and players"
+  description="List the apps the client knows, load their details, read achievements, find their art, ask how many people play and start one, with @open-gaming-tools/steam."
+>
+<h1>Apps, art and players</h1>
+<p>
+  These readers need no React. Each takes the client's own objects from the global one, reads them
+  anew at every ask and leaves out what the client does not hold.
+</p>
+
+<h2 id="overview">List the apps</h2>
+<p>
+  <a href="/steam/api/#createappstore"><code>createAppStore</code></a> gives an overview of each app
+  the client knows: its name, whether it is installed, the minutes played, the dates and the
+  compatibility categories. This lists the five installed apps played last.
+</p>
+<Example code={examples} region="overview" />
+<p>
+  Times are in seconds since 1970. <code>visible</code> is false for an app the user hid. To filter
+  and sort a library by stored rules, hand these values to
+  <a href="/game-criteria/">game-criteria</a>.
+</p>
+
+<h2 id="details">Load an app's details</h2>
+<p>
+  The client loads details and descriptions when something asks for them. Ask first, then read: the
+  promise settles once the client answers and never rejects.
+</p>
+<Example code={examples} region="details" />
+<p>The full description may hold the store's markup, so clean it before you draw it.</p>
+
+<h2 id="achievements">Read the achievements</h2>
+<p>
+  <code>achievements</code> answers every achievement of an app for the signed-in user, or
+  <code>undefined</code> when the client gives none. What to show of them is yours to choose.
+</p>
+<Example code={examples} region="achievements" />
+
+<h2 id="art">Find an app's art</h2>
+<p>
+  <a href="/steam/api/#createappart"><code>createAppArt</code></a> gives the addresses of each kind
+  of art in the order to try them: the user's own image, the client's copy, then the store's. In
+  <code>header2x</code>, the wide art at twice the size, the store's comes first. An address may not
+  load, so go on to the next one.
+</p>
+<Example code={examples} region="art" />
+<p>
+  The kinds are <code>portrait</code>, <code>header</code>, <code>header2x</code>,
+  <code>hero</code>, <code>logo</code> and <code>icon</code>. Some addresses come from the app's
+  details, so load those first where the art matters. An app the user added has no store address.
+</p>
+
+<h2 id="players">Ask how many people play</h2>
+<p>
+  <a href="/steam/api/#createcurrentplayers"><code>createCurrentPlayers</code></a> asks Steam's
+  public Web API once per read and keeps nothing. Steam updates the number every few minutes, so
+  keep an answer at least that long.
+</p>
+<Example code={examples} region="players" />
+<p>
+  A client page may not be allowed to ask Steam across origins and then answers
+  <code>unreachable</code>. If your plugin's host can ask from outside the page, pass its function
+  as <code>fetch</code>.
+</p>
+
+<h2 id="launch">Open or start an app</h2>
+<p>
+  Both hand the client one call, the one its own buttons make. After a launch the client starts the
+  app, or tells the user why not, and the start comes as an <code>app.start</code> event of the
+  <a href="/steam/concepts/#lifecycle">lifecycle</a>.
+</p>
+<Example code={examples} region="launch" />
+</Page>

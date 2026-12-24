@@ -6,7 +6,7 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 
 <Page
   title="Concepts"
-  description="The component map, the availability reports, members that stay on the map, when to read, the store readers, the space beside the panel, native toasts, the on-screen keyboard and the app lifecycle."
+  description="The component map, the availability reports, members that stay on the map, when to read, the store readers, the space beside the panel, pages and components of your own, native toasts, the on-screen keyboard, the controller's focus and the app lifecycle."
 >
 <h1>Concepts</h1>
 
@@ -48,7 +48,9 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 <p>
   <code>read()</code> and <code>report()</code> answer a <code>ClientUiReport</code>: the client
   build, whether the React you gave is the client's, and a line per member saying whether it was
-  found and, if not, why. A detail carries counts and kinds only.
+  found and, if not, why. A detail carries counts and kinds only. Where the user agent does not name
+  the client build, the package asks the client for it once, and until the client answers the
+  report goes by an unnamed build.
 </p>
 <table>
   <thead><tr><th>Reason</th><th>Meaning</th><th>Later reads</th></tr></thead>
@@ -82,8 +84,8 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   <code>no-level-control</code> or <code>gone</code>.
 </p>
 <p>
-  <code>quickAccessTabs</code> is not handed out on any build yet: until its reading is confirmed on
-  one, the report reads it <code>unverified</code>.
+  <code>quickAccessTabs</code> is handed out only on the client builds its report line names; on any
+  other the report reads it <code>unverified</code>.
 </p>
 
 <h2 id="retained">Members that stay</h2>
@@ -174,13 +176,15 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   and never throws. It refuses, and leaves the panel narrow, with one of these reasons:
 </p>
 <table>
-  <tr><th>Reason</th><th>Meaning</th></tr>
-  <tr><td><code>not-found</code></td><td>The places reader has not found the panel's box.</td></tr>
-  <tr><td><code>closed</code></td><td>The panel is not open.</td></tr>
-  <tr><td><code>taken</code></td><td>The panel is wide already, and the room shows the client's own content.</td></tr>
-  <tr><td><code>too-narrow</code></td><td>The room is under the <code>minWidth</code> you gave, or there is none.</td></tr>
-  <tr><td><code>no-writer</code></td><td>The container that keeps the wide state is not where the package reads it.</td></tr>
-  <tr><td><code>refused</code></td><td>The client threw as it was asked, or as the space began to follow it.</td></tr>
+  <thead><tr><th>Reason</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>not-found</code></td><td>The places reader has not found the panel's box.</td></tr>
+    <tr><td><code>closed</code></td><td>The panel is not open.</td></tr>
+    <tr><td><code>taken</code></td><td>The panel is wide already, and the room shows the client's own content.</td></tr>
+    <tr><td><code>too-narrow</code></td><td>The room is under the <code>minWidth</code> you gave, or there is none.</td></tr>
+    <tr><td><code>no-writer</code></td><td>The container that keeps the wide state is not where the package reads it.</td></tr>
+    <tr><td><code>refused</code></td><td>The client threw as it was asked, or as the space began to follow it.</td></tr>
+  </tbody>
 </table>
 <p>
   <code>state()</code> is <code>opening</code> until the client has drawn the panel wide, then
@@ -192,6 +196,37 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   is selected; <code>subscribe</code> tells each of those. At its end the space turns the panel
   narrow again if it is still wide, and a second <code>undo()</code>, or one after the client ended
   the space, does nothing, so a panel the client turned wide later stays wide.
+</p>
+
+<h2 id="yours-in-the-client">What you put in the client</h2>
+<p>
+  Pages and frames (<code>createClientPages</code>), components kept mounted
+  (<code>createClientMounts</code>), tabs (<code>createQuickAccessTab</code>) and sections
+  (<code>createQuickAccessSections</code>) share the same rules. You draw them with the client's own
+  React. Each has a state you can read and subscribe to; one whose place is not there yet waits and
+  enters by itself, and comes back when the client makes that place anew. A page, frame or component
+  that throws keeps its error inside its own boundary, and the client draws on. Taking one off, or
+  stopping its reader, leaves the client as it was, so do it when your plugin stops.
+</p>
+<p>
+  Two plugins may each carry their own copy of the package. The copies keep one order for tabs and
+  sections, a lower <code>order</code> first and then the one made earlier, and share a page's path
+  or a component's name: the one added later shows, and the other answers <code>taken</code> until
+  it is taken off.
+</p>
+<table>
+  <thead><tr><th>State</th><th>Meaning, for a page or a frame</th></tr></thead>
+  <tbody>
+    <tr><td><code>waiting</code></td><td>The client's router, or the route a frame goes around, is not found yet.</td></tr>
+    <tr><td><code>added</code></td><td>It is in the client, at its path.</td></tr>
+    <tr><td><code>taken</code></td><td>The client has a page there or below it, or another page at that path was added later.</td></tr>
+    <tr><td><code>bad-path</code></td><td>The path does not start with a single <code>/</code>, or holds a space, <code>?</code> or <code>#</code>.</td></tr>
+    <tr><td><code>failed</code></td><td>The page or the frame threw, or the React given cannot draw.</td></tr>
+  </tbody>
+</table>
+<p>
+  A component answers <code>mounted</code>, <code>waiting</code>, <code>taken</code> or
+  <code>failed</code>. How to use each is in <a href="/steam/pages/">Pages and tabs of your own</a>.
 </p>
 
 <h2 id="toasts">Native toasts</h2>
@@ -207,12 +242,14 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   notification, or <code>{`{ ok: false, reason }`}</code>:
 </p>
 <table>
-  <tr><th>Reason</th><th>Meaning</th></tr>
-  <tr><td><code>unsupported</code></td><td>No toast window that opens this way on this client. Only the Deck shows it, on the builds the package knows.</td></tr>
-  <tr><td><code>busy</code></td><td>A toast of yours is pending or shows, or the client's toast window shows a notification or another party's element.</td></tr>
-  <tr><td><code>duplicate</code></td><td>The <code>key</code> was taken.</td></tr>
-  <tr><td><code>empty</code></td><td>The toast has no title.</td></tr>
-  <tr><td><code>failed</code></td><td>The client threw as the notification was handed over, or the reader turned off after toasts failed.</td></tr>
+  <thead><tr><th>Reason</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>unsupported</code></td><td>No toast window that opens this way on this client. Only the Deck shows it, on the builds the package knows.</td></tr>
+    <tr><td><code>busy</code></td><td>A toast of yours is pending or shows, or the client's toast window shows a notification or another party's element.</td></tr>
+    <tr><td><code>duplicate</code></td><td>The <code>key</code> was taken.</td></tr>
+    <tr><td><code>empty</code></td><td>The toast has no title.</td></tr>
+    <tr><td><code>failed</code></td><td>The client threw as the notification was handed over, or the reader turned off after toasts failed.</td></tr>
+  </tbody>
 </table>
 <p>
   The <code>outcome</code> promise says what became of an accepted toast, and never claims more than
@@ -228,6 +265,11 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   notification has no sound of its own. The client files it in its notification list, where it draws
   no row and counts as unseen, and it stays there until the list is opened or the client restarts.
   At rest the reader holds nothing in the client.
+</p>
+<p>
+  <code>createNativeToaster</code> sits over these toasts, draws the title, body and logo for you and
+  keeps a short queue, so its <code>outcome</code> can also be <code>dropped</code>: the toast left
+  the queue before its turn. <a href="/steam/toasts/">Toasts and the focus</a> shows both.
 </p>
 
 <h2 id="keyboard">The on-screen keyboard</h2>
@@ -247,6 +289,27 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   <code>onClose</code> tells each, once. Opening it for another field of yours closes the first.
   <code>shown()</code> says whether the client's keyboard shows for any field. While it is closed
   the package listens to nothing.
+</p>
+
+<h2 id="focus">The controller's focus</h2>
+<p>
+  <code>createNativeFocus</code> moves the controller's focus to an element in any of the client's
+  documents. <code>focus</code> answers <code>{`{ ok: true }`}</code> only when the focus is on the
+  element after the move, or why not:
+</p>
+<table>
+  <thead><tr><th>Reason</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>detached</code></td><td>The element is not in its document.</td></tr>
+    <tr><td><code>not-focusable</code></td><td>Neither the element nor anything around it takes the controller's focus.</td></tr>
+    <tr><td><code>refused</code></td><td>The client turned the focus down, or threw.</td></tr>
+    <tr><td><code>not-held</code></td><td>The client took the request, but the focus is elsewhere after it.</td></tr>
+  </tbody>
+</table>
+<p>
+  <code>holds(element)</code> makes the same check and moves nothing. While a side menu is open, no
+  element of the window behind it holds the focus. When to move it, and where it goes back to, are
+  yours to decide.
 </p>
 
 <h2 id="lifecycle">The app lifecycle</h2>

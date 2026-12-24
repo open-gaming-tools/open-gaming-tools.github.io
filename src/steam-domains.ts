@@ -20,6 +20,7 @@ export const STEAM_DOMAINS: Readonly<Record<string, readonly string[]>> = {
     "createQuickAccessTab",
     "createQuickAccessSpace",
   ],
+  "Pages and components of your own": ["createClientPages", "createClientMounts"],
   "Apps and library": [
     "createAppStore",
     "createAppDetailsStore",
@@ -27,10 +28,16 @@ export const STEAM_DOMAINS: Readonly<Record<string, readonly string[]>> = {
     "createCollectionStore",
     "createDownloadQueue",
     "createScreenshots",
+    "createCurrentPlayers",
   ],
   "Account and friends": ["createAccountStore", "createFriendStore", "createRoamingStorage"],
   "Sessions and events": ["createAppLifecycle"],
-  "Notices and input": ["createNativeToasts", "createOnScreenKeyboard"],
+  "Notices and input": [
+    "createNativeToasts",
+    "createNativeToaster",
+    "createOnScreenKeyboard",
+    "createNativeFocus",
+  ],
   "Settings, system and texts": [
     "createClientSettings",
     "createBattery",

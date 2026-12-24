@@ -1,0 +1,86 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/steam/pages.tsx?raw";
+---
+
+<Page
+  title="Pages and tabs of your own"
+  description="Put a page on the client's router, frame a page the client draws, add a Quick Access tab, draw a section in a tab of the client's and keep a component mounted, with @open-gaming-tools/steam."
+>
+<h1>Pages and tabs of your own</h1>
+<p>
+  What you put in the client is drawn with the client's own React and stays only while you keep it.
+  Each piece says where it stands, waits for its place when the client has not made it yet, and
+  leaves nothing once you take it off. <a href="/steam/concepts/#yours-in-the-client">Concepts</a>
+  lists the states.
+</p>
+
+<h2 id="page">A page</h2>
+<p>
+  <a href="/steam/api/#createclientpages"><code>createClientPages</code></a> puts a page on a path
+  the client does not have. The main window opens it as it opens the client's own pages, and back
+  leaves it.
+</p>
+<Example code={examples} region="page" />
+<p>
+  Choose a path of your own, such as your plugin's name. One the client has, or the start of one,
+  answers <code>taken</code>.
+</p>
+
+<h2 id="frame">A frame around a client page</h2>
+<p>
+  <code>frame</code> gets the page the client draws at a path and answers what to draw in its place.
+  Draw the page you were given somewhere in it, or the user loses it.
+</p>
+<Example code={examples} region="frame" />
+<p>
+  Frames at one path go one inside the other, in the order they were made. A frame that throws is
+  taken off, and the client's page is drawn as the frames before it left it.
+</p>
+
+<h2 id="tab">A Quick Access tab</h2>
+<p>
+  <a href="/steam/api/#createquickaccesstab"><code>createQuickAccessTab</code></a> puts your tab in
+  the strip after the performance tab. The client draws its button and its focus, and your panel
+  while the tab is selected. Call <code>show</code> again to change what it holds.
+</p>
+<Example code={examples} region="tab" />
+<p>
+  The <code>id</code> gives the tab a key that stays the same in every start, so the client
+  remembers it as it remembers its own tabs. Give an <code>order</code> to place several tabs of
+  yours: a lower one goes first.
+</p>
+
+<h2 id="component">A component kept mounted</h2>
+<p>
+  The client's React DOM makes no roots of its own, so what you draw in an element of the client's
+  is a portal, and a portal needs a component that is mounted.
+  <a href="/steam/api/#createclientmounts"><code>createClientMounts</code></a> keeps one mounted
+  while your plugin runs. This one carries as many portals as you give it:
+</p>
+<Example code={examples} region="portals" />
+<p>
+  Keep in the component only what it can draw again: the client may make its place anew, and the
+  component is then mounted from the start. State that has to last goes outside it, as
+  <code>drawn</code> does here.
+</p>
+
+<h2 id="section">A section in one of the client's tabs</h2>
+<p>
+  <a href="/steam/api/#createquickaccesssections"><code>createQuickAccessSections</code></a> draws
+  your rows at the top or the end of a client tab, or beside the performance tab's level control,
+  inside the tab's gamepad navigation. It takes the places reader and a way to make a root, which
+  the component above gives.
+</p>
+<Example code={examples} region="section" />
+<p>
+  A section shows only while the open panel shows its tab, and is mounted anew each time.
+  <code>subscribe</code> tells when an offer may have changed, so a place that answered
+  <code>not-read</code> can be asked again.
+</p>
+
+<h2 id="stop">When your plugin stops</h2>
+<p>Take everything off. The client's own elements go back as they were.</p>
+<Example code={examples} region="stop" />
+</Page>

@@ -25,6 +25,12 @@ test("the home page has no side navigation and the bare site name as its title",
   expect(html).toMatch(/<title>Open Gaming Tools<\/title>/);
 });
 
+test("the keyboard reaches the content first", async () => {
+  const html = await render("/steam/", { title: "steam" });
+  expect(html).toMatch(/<body>\s*<a class="skip" href="#content">/);
+  expect(html).toMatch(/<main id="content">/);
+});
+
 test("every page carries the trademark notice", async () => {
   const html = await render("/404.html", { title: "Page not found" });
   expect(html).toMatch(/Not affiliated with or endorsed by Valve Corporation\./);

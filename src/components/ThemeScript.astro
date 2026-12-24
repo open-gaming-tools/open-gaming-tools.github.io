@@ -1,0 +1,10 @@
+---
+// Inline, so the theme the reader picked is set before the page is drawn; without one, the system's.
+---
+
+<script is:inline>
+  try {
+    const theme = localStorage.getItem("theme");
+    if (theme) document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>

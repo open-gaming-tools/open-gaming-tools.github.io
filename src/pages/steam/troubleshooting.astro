@@ -1,0 +1,123 @@
+---
+import Page from "../../layouts/Page.astro";
+---
+
+<Page
+  title="Troubleshooting"
+  description="An empty map, a member that never joins, a place that reads null, a toast that does not show: what each answer of @open-gaming-tools/steam means and what to do."
+>
+<h1>Troubleshooting</h1>
+<p>
+  Nothing in the package throws at you: every reader has a <code>report()</code>, and every call
+  that can be turned down answers a reason. Start from those.
+</p>
+
+<h2 id="empty-map">The map stays empty</h2>
+<ul>
+  <li>
+    <code>report().clientsReact</code> is false, and the members read <code>not-clients-react</code>:
+    the React you gave is a copy. Take the client's from your plugin's host, or from
+    <a href="/steam/api/#createclientreact"><code>createClientReact</code></a> where the page holds it.
+    Keep React out of your bundle.
+  </li>
+  <li>
+    The members read <code>not-read</code>: nothing called <code>read()</code>. Call it when your
+    content mounts.
+  </li>
+  <li>
+    The members read <code>no-tree</code>: the client had not drawn its interface yet. Read again
+    once your panel shows.
+  </li>
+</ul>
+
+<h2 id="missing-member">A member never joins the map</h2>
+<ul>
+  <li>
+    <code>not-found</code>: the client has not drawn one yet. The rows join once a tab of the Quick
+    Access panel that has them was open, so read when your panel shows, not once at the start.
+  </li>
+  <li>
+    <code>several-candidates</code>: rows of yours look like the client's. Mark an element around
+    what you draw and tell it with <code>pluginRoot</code>.
+  </li>
+  <li>
+    <code>unconfirmed-build</code>, or <code>unnamedBuild</code> true in the report: the client is
+    newer than the package. Draw your own piece and look for a newer release of the package.
+  </li>
+  <li>
+    <code>withheld</code> and <code>unverified</code>: the package does not hand this member out.
+    No read changes that.
+  </li>
+</ul>
+<p>All the reasons are in <a href="/steam/concepts/#reports">Concepts</a>.</p>
+
+<h2 id="place-null">A place reads null</h2>
+<ul>
+  <li>
+    <code>gameMenu</code> is found only by a read made while a game menu shows. Once found, it stays.
+  </li>
+  <li>
+    <code>quickAccess</code> and <code>quickAccessTabs</code> read null again after the client makes
+    the panel anew. Call <code>read()</code> each time your content shows.
+  </li>
+  <li>
+    A tab that answers <code>not-mounted</code> has not been shown since the client started.
+  </li>
+</ul>
+
+<h2 id="page-waiting">A page or a component keeps waiting</h2>
+<ul>
+  <li>
+    <code>waiting</code>: the client's main window is not ready. It enters by itself; do not add it
+    again.
+  </li>
+  <li>
+    <code>taken</code>: the client has that path, or another copy of your plugin added it later.
+    Choose a path of your own, and take pages off when your plugin stops.
+  </li>
+  <li>
+    <code>failed</code>: what you draw threw, or your React is not the client's. The client draws
+    on.
+  </li>
+</ul>
+
+<h2 id="toast">A toast does not show</h2>
+<ul>
+  <li><code>unsupported</code>: not a Steam Deck, or a client build the package does not know.</li>
+  <li><code>duplicate</code>: the <code>key</code> was used before. Give each message its own.</li>
+  <li>
+    <code>unknown</code>: the client took the toast and did not show it within a second. It may show
+    it later.
+  </li>
+  <li>
+    Every toast is refused after a few that did not show: the reader turned off, and
+    <code>report()</code> says so.
+  </li>
+</ul>
+
+<h2 id="no-events">Events stop coming</h2>
+<ul>
+  <li>
+    <code>active</code> and <code>idle</code> reach only whoever registered for them last. Leave
+    <code>activity</code> out of <code>notices</code> when you have no use for it.
+  </li>
+  <li>
+    A store's <code>report()</code> says whether the client tells of changes at all. The collections
+    do not on current builds, so read them again when you need them.
+  </li>
+</ul>
+
+<h2 id="empty-details">An app's details are undefined</h2>
+<p>
+  The client gives only what it has loaded. Await <code>requestDetails</code> or
+  <code>requestDescriptions</code> first, as in
+  <a href="/steam/apps/#details">Apps, art and players</a>.
+</p>
+
+<h2 id="report-it">Still stuck?</h2>
+<p>
+  Open an <a href="https://github.com/open-gaming-tools/steam/issues">issue</a> with the package's
+  version and what <code>report()</code> gives. Details in a report carry counts and kinds only,
+  nothing of the user's.
+</p>
+</Page>

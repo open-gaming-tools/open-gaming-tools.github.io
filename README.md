@@ -26,6 +26,7 @@ published, installed as a dev dependency.
 | `src/examples/` | The code examples of each guide, one file per page, shown by region. |
 | `src/components/` | The API reference, the changes and an example as the pages show them. |
 | `src/reference/` | Reads an installed package: its version, its declarations and its `CHANGELOG.md`. |
+| `src/search/` | The search: the index, written from the pages as built, and its dialog. |
 | `src/site.ts` | The site name, the top navigation and each section's side navigation. |
 | `public/assets/` | The stylesheet, the icon and the logo, served as they are. |
 

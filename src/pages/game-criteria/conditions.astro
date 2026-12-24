@@ -1,0 +1,65 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/game-criteria/conditions.tsx?raw";
+---
+
+<Page
+  title="Conditions and raw values"
+  description="Store a condition, build an editor from the catalog's options, check what was stored, turn a platform's raw values into fields and say why a game is out."
+>
+<h1>Conditions and raw values</h1>
+
+<h2 id="stored">Store a condition</h2>
+<p>
+  A condition names a filter type and its options, and is plain JSON. Join several with
+  <code>all</code> or <code>any</code>, and swap one with <code>negate</code>.
+</p>
+<Example code={examples} region="stored" />
+<p>
+  The <a href="/game-criteria/catalog/">catalog</a> lists the types and their options. Most
+  definitions say what a value that is not known counts as: a game with no known genre does not have
+  the genre <code>Puzzle</code>, so it passes the negated condition above.
+</p>
+
+<h2 id="editor">Build an editor</h2>
+<p>
+  <code>OPTIONS</code> has what a form needs: each option's kind, values, unit, bounds and default.
+  Your product adds the texts and the controls.
+</p>
+<Example code={examples} region="editor" />
+
+<h2 id="validate">Check what was stored</h2>
+<p>
+  Conditions come from users, files and older versions of your product, so check a request before
+  you resolve it. Each finding has a code, a severity and the path to the part at fault.
+</p>
+<Example code={examples} region="validate" />
+<p>
+  A request with no error resolves without throwing. A filter type or sort key the catalog does not
+  define gives no game and the state <code>absent</code>, never a wider list, so an id from a newer
+  catalog cannot show games it should leave out.
+</p>
+
+<h2 id="raw">Turn raw values into fields</h2>
+<p>
+  Platforms say "none" in many ways: a last-played time of 0, a size of 0, a missing price. The
+  normalizations read them as a value or as not known, so no game counts as played in 1970.
+</p>
+<Example code={examples} region="raw" />
+<p>
+  Leave out a field you have no value for. The <a href="/game-criteria/api/#functions">API
+  reference</a> has the rest: display statuses, play modes, device ratings and friends' activity.
+</p>
+
+<h2 id="explain">Say why a game is out</h2>
+<p>
+  <code>explain</code>, from the engine, tells what each step did with one game. The last step is
+  where it left, with the condition's answer for each part.
+</p>
+<Example code={examples} region="explain" />
+<p>
+  See the engine's <a href="https://santojon.github.io/resolver/explain/">Explain</a> page for the
+  steps and the answers.
+</p>
+</Page>

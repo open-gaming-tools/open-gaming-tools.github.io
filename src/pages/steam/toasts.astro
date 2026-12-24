@@ -1,0 +1,63 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/steam/toasts.tsx?raw";
+---
+
+<Page
+  title="Toasts and the focus"
+  description="Show a toast with a title, a body and a logo in the client's own toast window, and move the controller's focus to an element of yours, with @open-gaming-tools/steam."
+>
+<h1>Toasts and the focus</h1>
+
+<h2 id="toaster">Show a toast drawn for you</h2>
+<p>
+  <a href="/steam/api/#createnativetoaster"><code>createNativeToaster</code></a> takes a title and,
+  if you want them, a body, a logo, a duration and a press, and draws the toast in the client's own
+  toast window.
+</p>
+<Example code={examples} region="toaster" />
+<p>
+  Toasts go one at a time, in order. While one shows, up to five wait their turn; another one drops
+  the oldest, whose <code>outcome</code> is then <code>dropped</code>. <code>waitingMax</code>
+  changes how many wait. <code>end()</code>, on what <code>toast</code> answered, takes one away.
+</p>
+<p>
+  Treat <code>onClick</code> as a shortcut: the client's toast window may not let a press through.
+  <code>report().clicks</code> stays <code>unconfirmed</code> until one does, so keep the action
+  reachable in a page of yours too.
+</p>
+
+<h2 id="own-drawing">Draw the toast yourself</h2>
+<p>
+  Pass <code>draw</code> to draw in the toast's frame. If you also show toasts with
+  <a href="/steam/getting-started/#show-a-toast"><code>createNativeToasts</code></a>, give that
+  reader to the toaster, so both share one place in the client's window.
+</p>
+<Example code={examples} region="own-drawing" />
+
+<h2 id="unsupported">Where a toast does not show</h2>
+<p>
+  Only the Steam Deck shows these toasts, on the client builds the package knows. Anywhere else the
+  answer is <code>unsupported</code>: show the message in your panel instead. An
+  <code>unknown</code> outcome is no failure, since the client may show the toast later, so do not
+  send it again.
+</p>
+
+<h2 id="focus">Move the controller's focus</h2>
+<p>
+  <a href="/steam/api/#createnativefocus"><code>createNativeFocus</code></a> moves the focus to an
+  element in any of the client's documents, the Quick Access panel's included, and says whether it
+  is there after the move.
+</p>
+<Example code={examples} region="focus" />
+<p>
+  The element has to be inside the client's gamepad navigation, as a
+  <code>focus.FocusTarget</code> of <a href="/steam/concepts/#map">the map</a> or a section in a
+  client tab is. The reasons are in <a href="/steam/concepts/#focus">Concepts</a>.
+</p>
+
+<h2 id="unload">When your plugin stops</h2>
+<Example code={examples} region="unload" />
+<p>Stopping drops the toasts that wait and takes away the one that shows.</p>
+</Page>
