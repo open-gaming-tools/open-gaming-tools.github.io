@@ -45,8 +45,9 @@ import examples from "../../examples/steam/apps.tsx?raw";
 <h2 id="art">Find an app's art</h2>
 <p>
   <a href="/steam/api/#createappart"><code>createAppArt</code></a> gives the addresses of each kind
-  of art in the order to try them: the user's own image, the client's copy, then the store's. An
-  address may not load, so go on to the next one.
+  of art in the order to try them: the user's own image, the client's copy, then the store's. In
+  <code>header2x</code>, the wide art at twice the size, the store's comes first. An address may not
+  load, so go on to the next one.
 </p>
 <Example code={examples} region="art" />
 <p>
