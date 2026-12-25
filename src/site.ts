@@ -11,6 +11,7 @@ export const NAV: Link[] = [
   { title: "Home", path: "/" },
   { title: "steam", path: "/steam/" },
   { title: "game-criteria", path: "/game-criteria/" },
+  { title: "DeckProbe", path: "/deckprobe/" },
 ];
 
 /** The side navigation of each section, by the first segment of its pages' paths. */
