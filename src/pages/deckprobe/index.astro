@@ -50,10 +50,7 @@ const repo = "https://github.com/open-gaming-tools/DeckProbe";
 </p>
 
 <h2 id="start">Start</h2>
-<p>
-  Clone it inside your plugin's project, from the project's root, and keep the clone out of your
-  git history:
-</p>
+<p>Clone DeckProbe anywhere and put its <code>deckprobe</code> command on your <code>PATH</code>:</p>
 <pre><code class="language-sh">{`git clone ${repo} deckprobe
 ln -s "$PWD/deckprobe/deckprobe" ~/.local/bin/deckprobe   # any folder on PATH`}</code></pre>
 <p>Against a device, say where it is and open the tunnel:</p>
@@ -76,8 +73,13 @@ deckprobe device restore     # removes what it left, closes the tunnel`}</code><
   the folders of your scenarios and suites. An environment variable wins over the file.
 </p>
 <p>
-  DeckProbe looks for the file from its own clone's folder upwards, whatever folder you call it
-  from. With the clone anywhere else, it ignores your selectors and folders and says nothing.
+  Run DeckProbe from anywhere inside the project: it looks for the file from the current folder
+  up, and then from its own clone up. Only the first one found is read, and
+  <code>deckprobe config</code> shows which.
+</p>
+<p>
+  The plugin folder and service that <code>device plugin</code> changes on the device are read from
+  the file only when the clone is inside the project. Otherwise pass them as options.
 </p>
 <pre><code class="language-json">{`{
   "selectors": {
