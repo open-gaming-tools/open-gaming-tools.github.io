@@ -1,0 +1,109 @@
+---
+import Page from "../../layouts/Page.astro";
+
+const repo = "https://github.com/open-gaming-tools/DeckProbe";
+---
+
+<Page
+  title="DeckProbe"
+  description="Develop a Steam plugin against a live client: screenshots, recordings, interface tests, timings and small scripts in your plugin's page, from your computer."
+>
+<h1>DeckProbe</h1>
+<p class="lead">
+  A toolkit for developing Steam plugins against a live client, on a Steam Deck or on your computer.
+  You capture, test and measure your plugin where it runs.
+</p>
+<p><a href={repo}>GitHub</a> · MIT licensed</p>
+
+<h2 id="what-it-does">What it does</h2>
+<ul>
+  <li><strong>Captures:</strong> scenarios of yours put the plugin in a state and take the screenshot or the recording, the same way each time.</li>
+  <li><strong>Interface tests:</strong> suites that click through your plugin and check what it shows.</li>
+  <li><strong>Timings:</strong> how long your page takes to mount, its longest frame and its memory.</li>
+  <li><strong>Scripts:</strong> a small file with one expression, run in the client and answered as JSON.</li>
+  <li><strong>The device:</strong> its state, a plugin installed from a ZIP and put back as it was, and the client restarted.</li>
+</ul>
+<p>
+  It works with any plugin: the elements it looks for are settings you point at yours, and your
+  scenarios and suites stay in your own repository.
+</p>
+
+<h2 id="needs">What you need</h2>
+<ul>
+  <li>Python 3.10 or newer. There is nothing else to install.</li>
+  <li>The Steam client started with its debugger port on. On the Deck and on Linux, create the file below and restart Steam.</li>
+  <li>For a device, SSH access to it.</li>
+  <li><code>ffmpeg</code> on your computer, only to record.</li>
+</ul>
+<pre><code class="language-sh">touch ~/.steam/steam/.cef-enable-remote-debugging</code></pre>
+
+<h2 id="security">Keep the port closed to others</h2>
+<p>
+  Whoever reaches the debugger port controls the client, with the account, friends and library it
+  holds. DeckProbe reaches a device through an SSH tunnel and refuses a debugger on the network
+  unless you ask for it. Close the tunnel when you are done, and remove the file above when you no
+  longer need the port.
+</p>
+<p>
+  Captures may show account data. <code>--mask @account</code> blacks out avatars and names; keep the
+  rest out of your repository.
+</p>
+
+<h2 id="start">Start</h2>
+<p>Clone DeckProbe anywhere and put its <code>deckprobe</code> command on your <code>PATH</code>:</p>
+<pre><code class="language-sh">{`git clone ${repo} deckprobe
+ln -s "$PWD/deckprobe/deckprobe" ~/.local/bin/deckprobe   # any folder on PATH`}</code></pre>
+<p>Against a device, say where it is and open the tunnel:</p>
+<pre><code class="language-sh">{`export DECK_USER=deck DECK_HOST=192.168.1.42
+deckprobe device tunnel open
+export DECK_CDP_PORT=18080
+
+deckprobe device targets     # the client's pages
+deckprobe run probe/smoke    # is the plugin on the page?
+deckprobe device restore     # removes what it left, closes the tunnel`}</code></pre>
+<p>
+  For the client on the same computer, skip the tunnel. <code>deckprobe --help</code> lists the
+  commands by use: <code>device</code>, <code>capture</code>, <code>measure</code>,
+  <code>test</code>, <code>explore</code> and <code>run</code>.
+</p>
+
+<h2 id="your-plugin">Point it at your plugin</h2>
+<p>
+  A <code>deckprobe.config.json</code> at the root of your project names your plugin's elements and
+  the folders of your scenarios and suites. An environment variable wins over the file.
+</p>
+<p>
+  Run DeckProbe from anywhere inside the project: it looks for the file from the current folder
+  up, and then from its own clone up. Only the first one found is read, and
+  <code>deckprobe config</code> shows which.
+</p>
+<p>
+  The plugin folder and service that <code>device plugin</code> changes on the device are read from
+  the file only when the clone is inside the project. Otherwise pass them as options.
+</p>
+<pre><code class="language-json">{`{
+  "selectors": {
+    "HOME_MOUNT_ID": "my-plugin-root",
+    "QAM_SCOPE_SEL": ".my-plugin-qam",
+    "CARD_SEL": ".tile"
+  },
+  "screenshots_scenarios_dir": "tools/deckprobe/screenshots",
+  "uitests_suites_dir": "tools/deckprobe/suites"
+}`}</code></pre>
+<p>A suite is a Python file in that folder:</p>
+<pre><code class="language-python">{`from deckprobe.uitests.lib.runner import suite
+
+home = suite("home")
+
+@home.test("shows the mount")
+def shows_the_mount(ctx):
+    assert ctx.query("#my-plugin-root")`}</code></pre>
+<pre><code class="language-sh">{`deckprobe test ui               # your suites
+deckprobe capture screenshot    # your screenshot scenarios`}</code></pre>
+
+<h2 id="where-next">Where next</h2>
+<ul>
+  <li><a href={`${repo}#readme`}>README</a>: every command and setting.</li>
+  <li><a href={`${repo}/issues`}>Issues</a>, for bugs and ideas.</li>
+</ul>
+</Page>
