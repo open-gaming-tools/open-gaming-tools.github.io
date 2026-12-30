@@ -186,8 +186,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@open-gaming-tools/game-criteria':
-        specifier: 0.3.0
-        version: 0.3.0(@santojon/resolver@0.2.0)
+        specifier: 0.4.0
+        version: 0.4.0(@santojon/resolver@0.2.0)
       '@open-gaming-tools/steam':
         specifier: 0.6.0
         version: 0.6.0
@@ -712,10 +712,10 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
 
-  '@open-gaming-tools/game-criteria@0.3.0':
-    resolution: {integrity: sha512-RpXlME0TYD769npHb/qoS8Tgld7WpYiNkyFSZitkSF8dFOGvJGwnPuW7GH3WR5JI3MwGqUGvEqG9UaGiVNkzFA==}
+  '@open-gaming-tools/game-criteria@0.4.0':
+    resolution: {integrity: sha512-5pMuI7+Dop+S2LBKdEbsjIb4GOVgQ9ryaImoULAtcJylWU44q7l6P7CScJ+awRiWXToLPhvZhrm9Nojc9ym2EA==}
     peerDependencies:
-      '@santojon/resolver': ^0.2.0
+      '@santojon/resolver': '>=0.2.0 <0.4.0'
 
   '@open-gaming-tools/steam@0.6.0':
     resolution: {integrity: sha512-vAl6QPMbxHqpbpjw6cNp+BHtNEF1fqCkA6Gh5bFuiG7cszqUyUYqFjMpGGlmyxuixwnXSljqzNz0TkTmG0nVKg==}
@@ -2545,7 +2545,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@open-gaming-tools/game-criteria@0.3.0(@santojon/resolver@0.2.0)':
+  '@open-gaming-tools/game-criteria@0.4.0(@santojon/resolver@0.2.0)':
     dependencies:
       '@santojon/resolver': 0.2.0
 
