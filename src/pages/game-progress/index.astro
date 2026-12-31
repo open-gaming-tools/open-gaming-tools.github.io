@@ -1,0 +1,64 @@
+---
+import Page from "../../layouts/Page.astro";
+import { versionOf } from "../../reference/package";
+---
+
+<Page
+  title="game-progress"
+  description="Where an installed Steam game keeps its saves, what each play session changed in them and which achievements to show, for a plugin with a backend of its own."
+>
+<h1>@open-gaming-tools/game-progress</h1>
+<p class="lead">
+  Tells where an installed Steam game keeps its saves, what each play session changed in them and
+  which achievements to show. It is data only: the screens and the settings are yours. Saves are
+  never opened, copied or changed.
+</p>
+
+<p>
+  <a href="https://www.npmjs.com/package/@open-gaming-tools/game-progress">npm</a> ·
+  <a href="https://github.com/open-gaming-tools/game-progress">GitHub</a> · MIT licensed ·
+  version {versionOf("@open-gaming-tools/game-progress")}
+</p>
+
+<h2 id="parts">Its parts</h2>
+<table>
+  <thead><tr><th>Part</th><th>What it gives</th><th>Where it runs</th></tr></thead>
+  <tbody>
+    <tr><td>Save places</td><td>The save files of each installed game, those in its Proton prefix included.</td><td>The engine, in your backend</td></tr>
+    <tr><td>Sessions</td><td>The newest save, whether a session saved and at least how many times, and how many files changed, came or went.</td><td>The engine, in your backend</td></tr>
+    <tr><td>Achievements</td><td>The last unlocked, the closest locked, with the hidden ones last, and the rarest.</td><td>TypeScript, in your frontend</td></tr>
+  </tbody>
+</table>
+<p>
+  The TypeScript side is ESM only and has no runtime dependency. The engine is a Rust crate the
+  package ships as source, which you build with your plugin. You can use the achievements without it.
+</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>The engine works where Steam keeps its libraries in the home folder: Linux, the Steam Deck included.</li>
+  <li>It says when a game saved, never what is in the save, such as a chapter.</li>
+  <li>Saves kept in the Windows registry of a game's prefix and games added outside the store are not read.</li>
+  <li>Two saves between two checks of a session count as one, so a count is always "at least".</li>
+</ul>
+
+<h2 id="data">Where the save places come from</h2>
+<p>
+  The list of save places is the
+  <a href="https://github.com/mtkennerly/ludusavi-manifest">Ludusavi Manifest</a>, compiled from
+  <a href="https://www.pcgamingwiki.com/">PCGamingWiki</a>. The package does not include it: the
+  engine downloads it on the user's device. Its data is under CC BY-NC-SA 3.0, so a product that shows
+  what comes from it credits both and makes no commercial use of it.
+</p>
+
+<h2 id="versions">Versions</h2>
+<p>The package is in <code>0.x</code>: a minor version may change the API, and its changes say how.</p>
+
+<h2 id="where-next">Where next</h2>
+<ul>
+  <li><a href="/game-progress/getting-started/">Getting started</a>: read a game's saves, follow a session and choose the achievements to show.</li>
+  <li><a href="/game-progress/engine/">The engine</a>: build it, call it and what it keeps on the device.</li>
+  <li><a href="/game-progress/api/">API reference</a>: every function and type of the TypeScript side.</li>
+  <li><a href="/game-progress/changes/">Changes</a>: what each release brings.</li>
+</ul>
+</Page>

@@ -23,9 +23,9 @@ import examples from "../../examples/steam/toasts.tsx?raw";
   changes how many wait. <code>end()</code>, on what <code>toast</code> answered, takes one away.
 </p>
 <p>
-  Treat <code>onClick</code> as a shortcut: the client's toast window may not let a press through.
-  <code>report().clicks</code> stays <code>unconfirmed</code> until one does, so keep the action
-  reachable in a page of yours too.
+  Treat <code>onClick</code> as a shortcut. A touch on a Steam Deck reaches the toast; the gamepad's
+  buttons do not, since the toast does not take the focus. Keep the action reachable in a page of
+  yours too.
 </p>
 
 <h2 id="own-drawing">Draw the toast yourself</h2>
@@ -38,10 +38,12 @@ import examples from "../../examples/steam/toasts.tsx?raw";
 
 <h2 id="unsupported">Where a toast does not show</h2>
 <p>
-  Only the Steam Deck shows these toasts, on the client builds the package knows. Anywhere else the
+  Only the Steam Deck shows these toasts, while the client's own toast window has the form the
+  package knows. Anywhere else the
   answer is <code>unsupported</code>: show the message in your panel instead. An
   <code>unknown</code> outcome is no failure, since the client may show the toast later, so do not
-  send it again.
+  send it again. Once <code>report().toasts.off</code> is true, no more toasts will show: use your
+  own notice from then on.
 </p>
 
 <h2 id="focus">Move the controller's focus</h2>

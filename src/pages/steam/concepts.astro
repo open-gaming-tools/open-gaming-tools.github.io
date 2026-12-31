@@ -21,10 +21,13 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   <thead><tr><th>Member</th><th>What you get</th></tr></thead>
   <tbody>
     <tr><td><code>focus.FocusTarget</code></td><td>The component that makes an element a stop for the gamepad's focus.</td></tr>
-    <tr><td><code>focus.buttonCodes</code></td><td>The gamepad's button codes, under the client's names (<code>OK</code>, <code>CANCEL</code>, <code>DIR_UP</code> and so on).</td></tr>
+    <tr><td><code>focus.buttonCodes</code></td><td>The gamepad's button codes confirmed on this client build, under the client's names (<code>OK</code>, <code>CANCEL</code>, <code>DIR_UP</code> and so on).</td></tr>
+    <tr><td><code>focus.unconfirmedCodes</code></td><td>The codes the package knows and this build has not confirmed. A newer client may have given one to another control.</td></tr>
     <tr><td><code>controls.ToggleRow</code>, <code>controls.SliderRow</code>, <code>controls.ActionButton</code>, <code>controls.TextInput</code></td><td>The client's own rows and controls, once the client has drawn one, as in the Quick Access panel's tabs.</td></tr>
-    <tr><td><code>choice.PickerRow</code>, <code>text.RichText</code></td><td>Searched once a page that draws one has shown; not handed out yet.</td></tr>
-    <tr><td><code>page.ControlGroup</code></td><td>Not available on the builds supported so far.</td></tr>
+    <tr><td><code>controls.LabeledRow</code></td><td>The client's row with a label, once the Home has shown.</td></tr>
+    <tr><td><code>choice.PickerRow</code></td><td>The client's drop-down list, once a page of the client's with one has shown, as the settings' System page.</td></tr>
+    <tr><td><code>text.RichText</code></td><td>Searched once a page that draws one has shown; not handed out yet.</td></tr>
+    <tr><td><code>page.ControlGroup</code></td><td>Not available on the builds supported so far: draw your own title over a group of rows.</td></tr>
   </tbody>
 </table>
 <p>
@@ -34,6 +37,14 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 </p>
 <p>
   The client mounts a component's place only once it shows it, so members join the map over time.
+  After the client starts, its toggle row is there only once the user has opened the quick settings
+  tab, and its action button once the performance tab was.
+</p>
+<p>
+  Without a code there is no way to know the button, so for something the user cannot do without,
+  such as going back from a page of yours, fall back to the unconfirmed one:
+  <code>buttonCodes?.CANCEL ?? unconfirmedCodes?.CANCEL</code>. A code may move to
+  <code>buttonCodes</code> later, so read it when you need it.
 </p>
 
 <h2 id="only-the-clients-own">Only the client's own</h2>
@@ -50,7 +61,7 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   build, whether the React you gave is the client's, and a line per member saying whether it was
   found and, if not, why. A detail carries counts and kinds only. Where the user agent does not name
   the client build, the package asks the client for it once, and until the client answers the
-  report goes by an unnamed build.
+  report goes by an unnamed build. <code>buildFrom</code> says which of the two named it.
 </p>
 <table>
   <thead><tr><th>Reason</th><th>Meaning</th><th>Later reads</th></tr></thead>
@@ -70,9 +81,10 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 </table>
 <p>
   Each member's line also gives <code>verifiedBuilds</code>, the client builds the member is
-  supported on, and <code>readsLeft</code>, how many more reads will look for it. The report's
-  <code>unnamedBuild</code> is true when no member's record names the client build the user agent
-  gives, a sign that the client moved on and members may be absent for that reason.
+  supported on, and <code>canJoin</code>, whether a later read may still bring it. The report's
+  <code>unnamedBuild</code> is true when no member's record names the client build. That closes
+  nothing by itself: a member is still handed out when it has the form the package knows, and the
+  others are left out.
 </p>
 <p>
   The places reader has the same shape: <code>ClientPlaces.report()</code> answers a line per place
@@ -82,10 +94,6 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   <code>not-reached</code>. A tab read that answers nothing says why with
   <code>not-in-strip</code>, <code>not-mounted</code>, <code>no-rows</code>,
   <code>no-level-control</code> or <code>gone</code>.
-</p>
-<p>
-  <code>quickAccessTabs</code> is handed out only on the client builds its report line names; on any
-  other the report reads it <code>unverified</code>.
 </p>
 
 <h2 id="retained">Members that stay</h2>
@@ -122,7 +130,7 @@ import examples from "../../examples/steam/concepts.tsx?raw";
     where it stands.
   </li>
   <li>
-    <code>readsLeft</code>, in a member's line, says how many more reads will look for it. Once no
+    <code>canJoin</code>, in a member's line, says whether a later read may still bring it. Once no
     member is left to find, <code>read()</code> answers the current report at once.
   </li>
   <li>
@@ -134,6 +142,8 @@ import examples from "../../examples/steam/concepts.tsx?raw";
   Because the client mounts a place only once it shows it, a good rhythm is to read when your panel
   opens, and again when a page that draws a member you still miss has shown. The places reader works
   the same way: read when your content shows, and while a game menu shows if you want its parts.
+  <a href="/steam/api/#creategamemenu"><code>createGameMenu</code></a> tells when a menu may have
+  shown, so you ask for that read then and at no other time.
 </p>
 
 <h2 id="stores">The store readers</h2>
@@ -201,8 +211,9 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 <h2 id="yours-in-the-client">What you put in the client</h2>
 <p>
   Pages and frames (<code>createClientPages</code>), components kept mounted
-  (<code>createClientMounts</code>), tabs (<code>createQuickAccessTab</code>) and sections
-  (<code>createQuickAccessSections</code>) share the same rules. You draw them with the client's own
+  (<code>createClientMounts</code>), tabs (<code>createQuickAccessTab</code>) and sections in a tab
+  (<code>createQuickAccessSections</code>) or on the Home (<code>createHomeSections</code>) share the
+  same rules. You draw them with the client's own
   React. Each has a state you can read and subscribe to; one whose place is not there yet waits and
   enters by itself, and comes back when the client makes that place anew. A page, frame or component
   that throws keeps its error inside its own boundary, and the client draws on. Taking one off, or
@@ -244,7 +255,7 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 <table>
   <thead><tr><th>Reason</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td><code>unsupported</code></td><td>No toast window that opens this way on this client. Only the Deck shows it, on the builds the package knows.</td></tr>
+    <tr><td><code>unsupported</code></td><td>No toast window that opens this way on this client. Only the Deck shows it, while the client's pieces have the form the package knows.</td></tr>
     <tr><td><code>busy</code></td><td>A toast of yours is pending or shows, or the client's toast window shows a notification or another party's element.</td></tr>
     <tr><td><code>duplicate</code></td><td>The <code>key</code> was taken.</td></tr>
     <tr><td><code>empty</code></td><td>The toast has no title.</td></tr>
@@ -261,7 +272,8 @@ import examples from "../../examples/steam/concepts.tsx?raw";
 <p>
   Nothing is sent again by itself, and there is one toast at a time: <code>ready()</code> and
   <code>subscribe</code> tell when the client's window is idle. After a failure, or three toasts in a
-  row the client did not name, the reader turns off, and <code>report()</code> says so. The
+  row the client did not name, the reader turns off for good, and <code>report().off</code> says so:
+  show a notice of your own from then on. The
   notification has no sound of its own. The client files it in its notification list, where it draws
   no row and counts as unseen, and it stays there until the list is opened or the client restarts.
   At rest the reader holds nothing in the client.

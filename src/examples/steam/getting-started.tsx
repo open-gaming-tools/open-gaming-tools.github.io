@@ -17,11 +17,9 @@ function useClientMap() {
 // #region draw-a-row
 function VolumeRow({ value, onChange }: { value: number; onChange: (value: number) => void }) {
   const Slider = useClientMap().controls?.SliderRow;
-  // What the client calls back with is not confirmed, so the number is checked.
-  const changed = (next: unknown) => typeof next === "number" && onChange(next);
   return (
     <div data-my-plugin="">
-      {Slider && <Slider label="Volume" value={value} min={0} max={100} step={5} onChange={changed} />}
+      {Slider && <Slider label="Volume" value={value} min={0} max={100} step={5} onChange={onChange} />}
     </div>
   );
 }
@@ -31,7 +29,7 @@ function VolumeRow({ value, onChange }: { value: number; onChange: (value: numbe
 const report = await client.read();
 report.build;         // the client build the user agent names
 report.clientsReact;  // false when the React you gave is not the client's
-report.members;       // per member: found, or the reason, a detail, the reads left
+report.members;       // per member: found, or the reason, a detail, whether it may still join
 // #endregion
 
 // #region read-a-place
@@ -51,7 +49,7 @@ tabs?.overlayLevel();                      // the level control's row in the per
 tabs?.anchor("performance", "top");        // where a section of yours goes, or why not
 const menu = places.gameMenu;              // the menu's component, its entry and submenu components
 
-// The top-level list in what the menu drew, and its app.
+// The top-level list in what the menu drew, its app and how many of its entries are yours.
 const listOf = (output: unknown) => menu?.topLevelOf(output);
 // #endregion
 

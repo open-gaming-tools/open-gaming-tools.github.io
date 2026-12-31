@@ -5,6 +5,8 @@ declare function MyPanel(): React.ReactNode;
 declare function MyIcon(): React.ReactNode;
 declare function MyRows(): React.ReactNode;
 declare function MyOverlay(): React.ReactNode;
+declare function MyRow(): React.ReactNode;
+declare const row: Element;
 
 // #region page
 import { createClientPages, createMainWindow } from "@open-gaming-tools/steam";
@@ -85,12 +87,41 @@ if (offered === true) sections.draw("quick-settings", "top", <MyRows />, { order
 else console.log(offered); // "not-read", "not-in-strip", "unverified" ...
 // #endregion
 
+// #region home
+import { createHomeSections, createNativeFocus } from "@open-gaming-tools/steam";
+
+const onHome = createHomeSections({ react: React, root: portals.root });
+
+const offer = onHome.offer("after-recents"); // true, "pending", "unsupported" or "not-found"
+onHome.draw("after-recents", <MyRow />);     // drawn now, or once the Home has the place
+
+function removeRow() {
+  const above = onHome.stopNear(row, "above");
+  if (above) createNativeFocus().focus(above); // so the focus is not lost with the row
+  onHome.draw("after-recents", null);
+}
+// #endregion
+
+// #region screens
+import { createClientScreens } from "@open-gaming-tools/steam";
+
+const screens = createClientScreens();
+screens.screens(); // ["downloads", "friends", "screenshots", "storage", "power", ...]
+
+screens.open({ screen: "downloads" }); // { ok: true }, or why nothing opened
+screens.open({ screen: "achievements", appId: 620 });
+screens.open({ screen: "store", list: "wishlist" });
+// #endregion
+
 // #region stop
 export function stopMyPlugin() {
   stop();
   pages.stop();
   tab.remove();
   sections.stop();
+  onHome.stop();
   mounts.stop();
 }
 // #endregion
+
+export { offer, removeRow };

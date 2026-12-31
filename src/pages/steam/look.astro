@@ -6,7 +6,7 @@ import examples from "../../examples/steam/look.tsx?raw";
 
 <Page
   title="The client's look"
-  description="Dress your own pieces with the client's colors, font and focus, find its class names by key and draw its compatibility mark, with @open-gaming-tools/steam."
+  description="Dress your own pieces with the client's colors, font and focus, find its class names by key, tell a theme and follow the user's language and motion settings, with @open-gaming-tools/steam."
 >
 <h1>The client's look</h1>
 <p>
@@ -32,12 +32,15 @@ import examples from "../../examples/steam/look.tsx?raw";
   The client's class names change with its builds while its keys for them stay.
   <a href="/steam/api/#createclientclasses"><code>createClientClasses</code></a> gives a name by
   group and key: <code>libraryItem</code>, <code>gameRow</code>, <code>settingRow</code>,
-  <code>toggle</code> and <code>dialogButton</code>.
+  <code>toggle</code> and <code>dialogButton</code>. The <code>focus</code> group has the names the
+  client puts on the element with the controller's focus (<code>focused</code>) and on the ones
+  around it (<code>within</code>), your own included: style by them and never add them yourself.
 </p>
 <Example code={examples} region="classes" />
 <p>
   Never keep a class name from one start to the next. <code>report()</code> says why a group is
   missing: <code>not-found</code>, <code>ambiguous</code> or <code>not-in-page</code>.
+  <code>subscribe</code> tells when one is found later.
 </p>
 
 <h2 id="mark">The compatibility mark</h2>
@@ -50,5 +53,31 @@ import examples from "../../examples/steam/look.tsx?raw";
 <p>
   The client draws the mark only where it shows game art, so read while such a page is on screen
   and draw your own until <code>component</code> is there. <code>subscribe</code> tells when it is.
+</p>
+
+<h2 id="theme">Tell whether a theme is on</h2>
+<p>
+  <a href="/steam/api/#createthemepresence"><code>createThemePresence</code></a> says whether another
+  party's visual theme dresses the client in a document, so your pieces can leave colors of their own
+  aside and take the client's.
+</p>
+<Example code={examples} region="theme" />
+<p>
+  A stylesheet counts as a theme when it changes the client's own look; one that dresses only its
+  own pieces does not. A theme that touches only a small part of the client may go unseen. The answer
+  is <code>undefined</code> until the client's stylesheets are in the document. A theme may dress one
+  window and not another, so make a reader for each document you draw in.
+</p>
+
+<h2 id="user">Language, time and motion</h2>
+<p>
+  <a href="/steam/api/#createclientlocale"><code>createClientLocale</code></a> gives the language of
+  the client's texts, the system's time zone and whether the client shows 12 or 24 hours.
+  <a href="/steam/api/#createreducedmotion"><code>createReducedMotion</code></a> says whether the
+  client's setting or the system asks for less motion.
+</p>
+<Example code={examples} region="user" />
+<p>
+  Each value is <code>undefined</code> when the client does not say, so keep a default of your own.
 </p>
 </Page>

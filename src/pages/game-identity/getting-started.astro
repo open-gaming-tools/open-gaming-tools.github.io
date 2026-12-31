@@ -1,0 +1,51 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/game-identity/getting-started.ts?raw";
+---
+
+<Page
+  title="Getting started"
+  description="Install @open-gaming-tools/game-identity, join two lists of ids, look an id up and add up what belongs to one game."
+>
+<h1>Getting started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code class="language-sh">npm install @open-gaming-tools/game-identity</code></pre>
+
+<h2 id="join">Join the lists</h2>
+<p>
+  Give <code>identitiesFrom</code> the groups of ids you know are one game. A group that shares an id
+  with another joins it.
+</p>
+<Example code={examples} region="join" />
+<p>
+  <code>steamRef</code> makes a ref from a Steam app id. A game added outside the store is a
+  <code>shortcut</code>, and any other store goes by its own name. The key comes from the refs, so a
+  new one in a group may change it: store the refs, not the key.
+</p>
+
+<h2 id="index">Look an id up</h2>
+<p>
+  <code>identityIndex</code> answers which game an id belongs to and whether two ids are the same
+  one.
+</p>
+<Example code={examples} region="index" />
+
+<h2 id="source">Read through the port</h2>
+<p>
+  When a product should not know where the lists come from, have it read an
+  <code>IdentitySource</code>. <code>sourceFromGroups</code> makes one from the lists you hold, each
+  with its origin; anything else with an <code>identities</code> method will do too.
+</p>
+<Example code={examples} region="source" />
+<p>
+  <code>origins</code> names the lists behind an identity, for a line that tells the user where it
+  came from. Give an origin the <code>license</code> of its data when it has one. An id no list names
+  comes back alone, with no origin.
+</p>
+
+<h2 id="total">Add up a game</h2>
+<p><code>steamIdsOf</code> gives the app ids of an identity, to join what you keep per app.</p>
+<Example code={examples} region="total" />
+</Page>

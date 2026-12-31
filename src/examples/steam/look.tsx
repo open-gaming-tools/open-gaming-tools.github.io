@@ -32,6 +32,8 @@ const classes = createClientClasses({ document: createMainWindow().view()?.docum
 
 const card = classes.className("libraryItem", "LibraryItemBox"); // this build's name, or undefined
 const cards = card ? panel.ownerDocument.getElementsByClassName(card) : [];
+
+const focused = classes.className("focus", "focused"); // for a selector such as `.my-card.${focused}`
 // #endregion
 
 // #region mark
@@ -48,4 +50,31 @@ function Verified() {
 }
 // #endregion
 
-export { cards, stop, Verified };
+// #region theme
+import { createThemePresence } from "@open-gaming-tools/steam";
+
+const theme = createThemePresence({ document: panel.ownerDocument });
+const plain = (on: boolean | undefined) => panel.toggleAttribute("data-plain", on === true);
+
+plain(theme.present());
+const stopTheme = theme.subscribe(plain);
+// #endregion
+
+// #region user
+import { createClientLocale, createReducedMotion } from "@open-gaming-tools/steam";
+
+const locale = createClientLocale();
+const clock = locale.timeFormat(); // "12h", "24h" or undefined
+const time = new Intl.DateTimeFormat(locale.language() ?? "en", {
+  timeStyle: "short",
+  timeZone: locale.timeZone(),
+  hour12: clock ? clock === "12h" : undefined,
+});
+time.format(new Date()); // the hour as the client shows it
+
+const motion = createReducedMotion();
+const still = motion.reduced() === true;
+const stopMotion = motion.subscribe((reduced) => console.log(reduced));
+// #endregion
+
+export { cards, focused, still, stop, stopMotion, stopTheme, Verified };
