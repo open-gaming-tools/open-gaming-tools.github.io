@@ -33,7 +33,8 @@ import examples from "../../examples/steam/getting-started.tsx?raw";
 <p>
   Every member of the map is optional. Check it before drawing, and draw a row of your own where
   the client has none. Each component is typed by the props the reader confirms it takes, so you
-  draw it with no cast; it takes the client's other props too, as <code>unknown</code>.
+  draw it with no cast; it takes the client's other props too, as <code>unknown</code>. What a
+  slider or a toggle row calls back with is typed as well.
 </p>
 <Example code={examples} region="draw-a-row" />
 <p>
@@ -55,7 +56,7 @@ import examples from "../../examples/steam/getting-started.tsx?raw";
 <p>
   <a href="/steam/api/#createclientplaces"><code>createClientPlaces</code></a> makes the second
   reader. It renders nothing and needs no React. <code>ownElement</code> tells the entries you put
-  in a game menu's list yourself, so they are not counted.
+  in a game menu's list yourself, so <code>topLevelOf</code> can say how many are yours.
 </p>
 <Example code={examples} region="read-a-place" />
 <p>

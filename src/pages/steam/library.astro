@@ -1,0 +1,101 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/steam/library.tsx?raw";
+---
+
+<Page
+  title="Library and collections"
+  description="Read and change the user's collections, tell the languages a game comes in, read a wishlist and follow the downloads and the install folders, with @open-gaming-tools/steam."
+>
+<h1>Library and collections</h1>
+
+<h2 id="collections">Read the collections</h2>
+<p>
+  <a href="/steam/api/#createcollectionstore"><code>createCollectionStore</code></a> gives the
+  user's collections, each with its id, its name and its apps. The list is empty until
+  <code>ready()</code>.
+</p>
+<Example code={examples} region="collections" />
+<p>
+  <code>subscribe</code> tells a change made here or on another device. One change may tell more than
+  once. The collection of what is installed here changes with no notice of this one: the
+  <a href="/steam/apps/#overview">app store</a>'s <code>subscribe</code> tells that.
+</p>
+
+<h2 id="edit">Change a collection</h2>
+<p>
+  <a href="/steam/api/#createcollectioneditor"><code>createCollectionEditor</code></a> makes, renames,
+  fills and deletes the collections the user made. It asks for no confirmation and undoes nothing, so
+  both are yours.
+</p>
+<Example code={examples} region="edit" />
+<p>
+  <code>rename</code>, <code>add</code>, <code>remove</code> and <code>delete</code> take the id the
+  store gives, and answer the same way:
+</p>
+<table>
+  <thead><tr><th>Answer</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>done</code></td><td>The client holds what you asked.</td></tr>
+    <tr><td><code>no-effect</code></td><td>It held it already.</td></tr>
+    <tr><td><code>partial</code></td><td>Some apps were <code>left</code> out, such as ones the client does not know.</td></tr>
+    <tr><td><code>ok: false</code></td><td>Nothing was confirmed, with the <code>reason</code>. After <code>failed</code>, read the collection before you ask again: the change may have gone through.</td></tr>
+  </tbody>
+</table>
+<p>
+  Favorites, hidden games and the client's other collections are refused, and so is a name another
+  collection has. The editor works on the client builds the package has a record of, which
+  <code>report()</code> tells.
+</p>
+<p>
+  The client keeps a non-Steam game's place in a collection on this device alone, so it does not
+  follow the account.
+</p>
+
+<h2 id="dynamic">Make a collection that fills itself</h2>
+<p>
+  <code>createDynamic</code> makes a collection the client keeps filled by a filter, on every device.
+  An app must pass every part you give: <code>states</code>, <code>features</code>,
+  <code>tags</code>, <code>languages</code> and <code>categories</code>, each with <code>all</code>
+  or <code>any</code> of its options.
+</p>
+<Example code={examples} region="dynamic" />
+<p>
+  A filter the client cannot choose exactly answers <code>not-exact</code> and makes nothing. The
+  other changes refuse a dynamic collection.
+</p>
+
+<h2 id="languages">Tell a game's languages</h2>
+<p>
+  <a href="/steam/api/#createapplanguages"><code>createAppLanguages</code></a> answers for the
+  library's games from what the client has loaded, without telling the interface, the audio and the
+  subtitles apart. <a href="/steam/api/#createstorelanguages"><code>createStoreLanguages</code></a>
+  tells the three apart, for any game, once you let it ask Steam's store.
+</p>
+<Example code={examples} region="languages" />
+<p>
+  <code>unknown</code> is never a no. <code>requestOverNetwork</code> is the only call here that goes
+  to the network, so check first that the user lets you go online. The tables stay in memory: keep
+  what <code>known()</code> gives and pass it to the next reader.
+</p>
+
+<h2 id="wishlist">Read a wishlist</h2>
+<p>
+  <a href="/steam/api/#createwishlist"><code>createWishlist</code></a> asks Steam once per read and
+  keeps nothing. <code>session</code> reads the signed-in user's, as app ids alone;
+  <code>account</code> reads an account's, with when each app was added.
+</p>
+<Example code={examples} region="wishlist" />
+<p>Prices are not here. A read that got no list says why in <code>reason</code>.</p>
+
+<h2 id="downloads">Follow the downloads and the folders</h2>
+<p>
+  <a href="/steam/api/#createdownloadqueue"><code>createDownloadQueue</code></a> gives this device's
+  queue and the current download.
+  <a href="/steam/api/#createinstallfolders"><code>createInstallFolders</code></a> gives the folders
+  the client installs apps in, with the space on each drive.
+</p>
+<Example code={examples} region="downloads" />
+<p>A field the client gives no value for, such as the time left, is left out.</p>
+</Page>

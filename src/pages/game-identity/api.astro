@@ -1,0 +1,15 @@
+---
+import Page from "../../layouts/Page.astro";
+import Reference from "../../components/Reference.astro";
+import { versionOf } from "../../reference/package";
+---
+
+<Page title="API reference" description="The public API of @open-gaming-tools/game-identity.">
+<h1>API reference</h1>
+<p>
+  The reference of <code>@open-gaming-tools/game-identity</code>
+  {versionOf("@open-gaming-tools/game-identity")}, read from the types it publishes. It has one entry
+  point: <code>{`import { identitiesFrom } from "@open-gaming-tools/game-identity"`}</code>.
+</p>
+<Reference of="@open-gaming-tools/game-identity" />
+</Page>

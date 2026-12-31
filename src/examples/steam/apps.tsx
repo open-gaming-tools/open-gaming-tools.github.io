@@ -4,8 +4,8 @@ import { createAppStore } from "@open-gaming-tools/steam";
 const apps = createAppStore();
 
 const recent = apps
-  .overviews()
-  .filter((app) => app.installed && app.visible !== false)
+  .overviews(["name", "installedHere", "visible", "lastPlayed"])
+  .filter((app) => app.installedHere && app.visible !== false)
   .sort((a, b) => (b.lastPlayed ?? 0) - (a.lastPlayed ?? 0))
   .slice(0, 5);
 
@@ -37,6 +37,8 @@ async function nextAchievement(appId: number) {
   locked.sort((a, b) => (b.globalPercent ?? 0) - (a.globalPercent ?? 0));
   return { unlocked: all.filter((achievement) => achievement.achieved).length, next: locked[0] };
 }
+
+const stopUnlocks = apps.subscribeUnlocks(() => console.log("an achievement was unlocked"));
 // #endregion
 
 // #region art
@@ -78,4 +80,4 @@ const launched = createAppLifecycle().launch(620);
 if (!launched.ok) console.log(launched.reason); // "unknown-app", "not-offered" or "refused"
 // #endregion
 
-export { aboutApp, nextAchievement, origins, showPortrait, stop };
+export { aboutApp, nextAchievement, origins, showPortrait, stop, stopUnlocks };

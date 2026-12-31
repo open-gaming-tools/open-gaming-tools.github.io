@@ -1,0 +1,70 @@
+---
+import Page from "../../layouts/Page.astro";
+import { versionOf } from "../../reference/package";
+---
+
+<Page
+  title="game-identity"
+  description="Tell which ids, in which stores, are the same game, so products that join play, saves or achievements by game agree on it."
+>
+<h1>@open-gaming-tools/game-identity</h1>
+<p class="lead">
+  One game often has several ids: a demo, an edition, a soundtrack bundle the store lists apart, a
+  shortcut the user added by hand. This package joins the lists that say so into one identity per
+  game, so every product that adds up play, saves, achievements or metadata counts the same ids as
+  the same game.
+</p>
+
+<p>
+  It is data and functions only. It reads no storage, network or clock, keeps no state and registers
+  nothing: the groups of ids come from you.
+</p>
+<p>
+  <a href="https://www.npmjs.com/package/@open-gaming-tools/game-identity">npm</a> ·
+  <a href="https://github.com/open-gaming-tools/game-identity">GitHub</a> · MIT licensed ·
+  version {versionOf("@open-gaming-tools/game-identity")}
+</p>
+<p>
+  The package has no runtime dependency and ships ESM and CJS builds, each with its type
+  declarations. It uses no platform API, so it works the same in Node and in a browser.
+</p>
+
+<h2 id="what-it-holds">What it holds</h2>
+<ul>
+  <li>
+    <strong>The model:</strong> a <code>GameRef</code> is a store and an id, and a
+    <code>GameIdentity</code> the refs that are one game. <code>identitiesFrom</code> joins the groups
+    that share a ref, and <code>identityIndex</code> looks a ref up.
+  </li>
+  <li>
+    <strong>The port:</strong> <code>IdentitySource</code>, which a product reads identities through.
+    Each identity says which lists named it, with the license of a list's data when it has one.
+  </li>
+  <li>
+    <strong>A source over groups in hand:</strong> <code>sourceFromGroups</code>, for a product that
+    already holds its lists, a test or a simulator.
+  </li>
+</ul>
+
+<h2 id="rules">How ids are joined</h2>
+<ul>
+  <li>Two groups that share one ref become one identity, with every ref of both.</li>
+  <li>
+    The key is the first ref in the order of <code>refKey</code>, so the same groups give the same
+    keys wherever they are joined.
+  </li>
+  <li>An identity keeps the first title given. Titles are never compared or merged.</li>
+  <li>The package never decides by itself that two ids are the same game.</li>
+</ul>
+
+<h2 id="versions">Versions</h2>
+<p>The package is in <code>0.x</code>: a minor version may change the API, and its changes say how.</p>
+
+<h2 id="where-next">Where next</h2>
+<ul>
+  <li><a href="/game-identity/getting-started/">Getting started</a>: install, join two lists, look an id up and add up a game's play.</li>
+  <li><a href="/game-identity/api/">API reference</a>: every function and type.</li>
+  <li><a href="/game-identity/changes/">Changes</a>: what each release brings.</li>
+  <li><a href="/game-progress/">game-progress</a>: its saves reader gives the Steam ids of one game, ready to join.</li>
+</ul>
+</Page>

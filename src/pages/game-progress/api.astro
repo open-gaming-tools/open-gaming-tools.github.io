@@ -1,0 +1,19 @@
+---
+import Page from "../../layouts/Page.astro";
+import Reference from "../../components/Reference.astro";
+import { versionOf } from "../../reference/package";
+---
+
+<Page title="API reference" description="The TypeScript API of @open-gaming-tools/game-progress.">
+<h1>API reference</h1>
+<p>
+  The reference of <code>@open-gaming-tools/game-progress</code>
+  {versionOf("@open-gaming-tools/game-progress")}, read from the types it publishes. It has one entry
+  point: <code>{`import { createSavesClient } from "@open-gaming-tools/game-progress"`}</code>.
+</p>
+<p>
+  This is the TypeScript side. The methods the backend answers are in
+  <a href="/game-progress/engine/">The engine</a>. Times are in milliseconds since 1970.
+</p>
+<Reference of="@open-gaming-tools/game-progress" />
+</Page>

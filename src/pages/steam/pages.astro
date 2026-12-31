@@ -6,7 +6,7 @@ import examples from "../../examples/steam/pages.tsx?raw";
 
 <Page
   title="Pages and tabs of your own"
-  description="Put a page on the client's router, frame a page the client draws, add a Quick Access tab, draw a section in a tab of the client's and keep a component mounted, with @open-gaming-tools/steam."
+  description="Put a page on the client's router, frame a page the client draws, add a Quick Access tab, draw a section in a tab of the client's or on its Home and keep a component mounted, with @open-gaming-tools/steam."
 >
 <h1>Pages and tabs of your own</h1>
 <p>
@@ -78,6 +78,35 @@ import examples from "../../examples/steam/pages.tsx?raw";
   A section shows only while the open panel shows its tab, and is mounted anew each time.
   <code>subscribe</code> tells when an offer may have changed, so a place that answered
   <code>not-read</code> can be asked again.
+</p>
+
+<h2 id="home">A section on the Home</h2>
+<p>
+  <a href="/steam/api/#createhomesections"><code>createHomeSections</code></a> puts nodes of yours
+  between the blocks of the client's gamepad Home, inside its navigation. It takes the same root
+  maker as the sections above.
+</p>
+<Example code={examples} region="home" />
+<p>
+  The places are <code>top</code>, before everything; <code>before-recents</code> and
+  <code>after-recents</code>, beside the recent games; and <code>end</code>, below the client's tabs.
+  A node is kept at its place when the client draws its blocks again and mounted anew each time the
+  Home is. While another page shows, <code>offer</code> gives the Home's last answer.
+</p>
+<p>
+  The client's header lies over the first pixels of a node at <code>top</code>. Before you take away
+  a node that holds the controller's focus, move the focus to the stop <code>stopNear</code> gives.
+</p>
+
+<h2 id="screens">Open a screen of the client's</h2>
+<p>
+  <a href="/steam/api/#createclientscreens"><code>createClientScreens</code></a> opens the client's
+  own screens as its menus do, so back returns the user to where they were.
+</p>
+<Example code={examples} region="screens" />
+<p>
+  <code>screens()</code> lists only what the client offers now. Open one after the user's press,
+  never on your own.
 </p>
 
 <h2 id="stop">When your plugin stops</h2>

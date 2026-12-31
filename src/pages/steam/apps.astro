@@ -18,11 +18,18 @@ import examples from "../../examples/steam/apps.tsx?raw";
 <p>
   <a href="/steam/api/#createappstore"><code>createAppStore</code></a> gives an overview of each app
   the client knows: its name, whether it is installed, the minutes played, the dates and the
-  compatibility categories. This lists the five installed apps played last.
+  compatibility categories. This lists the five apps installed on this device played last.
 </p>
 <Example code={examples} region="overview" />
 <p>
-  Times are in seconds since 1970. <code>visible</code> is false for an app the user hid. To filter
+  Name the fields you use, as above, and the client is asked for no other; with none named an
+  overview has them all. <code>installed</code> is also true for an app installed on another of the
+  account's devices, so read <code>installedHere</code> to show or start what is here.
+</p>
+<p>
+  Times are in seconds since 1970. <code>visible</code> is false for an app the user hid, and
+  <code>isPrivate(appId)</code> tells the ones marked as private: leave those out wherever someone
+  else could see them, and the ones it answers <code>undefined</code> for too. To filter
   and sort a library by stored rules, hand these values to
   <a href="/game-criteria/">game-criteria</a>.
 </p>
@@ -39,6 +46,8 @@ import examples from "../../examples/steam/apps.tsx?raw";
 <p>
   <code>achievements</code> answers every achievement of an app for the signed-in user, or
   <code>undefined</code> when the client gives none. What to show of them is yours to choose.
+  <code>subscribeUnlocks</code> tells each unlock the client announces; read the list again to see
+  which one it was.
 </p>
 <Example code={examples} region="achievements" />
 

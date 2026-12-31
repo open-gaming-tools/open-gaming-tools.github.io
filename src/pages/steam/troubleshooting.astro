@@ -35,14 +35,16 @@ import Page from "../../layouts/Page.astro";
   <li>
     <code>not-found</code>: the client has not drawn one yet. The rows join once a tab of the Quick
     Access panel that has them was open, so read when your panel shows, not once at the start.
+    While <code>canJoin</code> is true a later read may still bring it.
   </li>
   <li>
     <code>several-candidates</code>: rows of yours look like the client's. Mark an element around
     what you draw and tell it with <code>pluginRoot</code>.
   </li>
   <li>
-    <code>unconfirmed-build</code>, or <code>unnamedBuild</code> true in the report: the client is
-    newer than the package. Draw your own piece and look for a newer release of the package.
+    <code>unconfirmed-build</code>, or <code>unnamedBuild</code> true in the report: the package has
+    no record of this client build. What still has the known form is handed out; draw your own piece
+    for the rest and look for a newer release of the package.
   </li>
   <li>
     <code>withheld</code> and <code>unverified</code>: the package does not hand this member out.
@@ -55,6 +57,7 @@ import Page from "../../layouts/Page.astro";
 <ul>
   <li>
     <code>gameMenu</code> is found only by a read made while a game menu shows. Once found, it stays.
+    <a href="/steam/api/#creategamemenu"><code>createGameMenu</code></a> tells when to read.
   </li>
   <li>
     <code>quickAccess</code> and <code>quickAccessTabs</code> read null again after the client makes
@@ -81,9 +84,16 @@ import Page from "../../layouts/Page.astro";
   </li>
 </ul>
 
+<h2 id="home-section">A section does not show on the Home</h2>
+<ul>
+  <li><code>pending</code>: the Home has not been on screen yet. What you drew shows once it is.</li>
+  <li><code>not-found</code>: the Home has no recent games to go beside. Use <code>top</code> or <code>end</code>.</li>
+  <li><code>unsupported</code>: the Home's column was not found, or the React you gave makes no elements.</li>
+</ul>
+
 <h2 id="toast">A toast does not show</h2>
 <ul>
-  <li><code>unsupported</code>: not a Steam Deck, or a client build the package does not know.</li>
+  <li><code>unsupported</code>: not a Steam Deck, or a client whose toast window changed form.</li>
   <li><code>duplicate</code>: the <code>key</code> was used before. Give each message its own.</li>
   <li>
     <code>unknown</code>: the client took the toast and did not show it within a second. It may show
@@ -91,7 +101,7 @@ import Page from "../../layouts/Page.astro";
   </li>
   <li>
     Every toast is refused after a few that did not show: the reader turned off, and
-    <code>report()</code> says so.
+    <code>report().off</code> is true, <code>report().toasts.off</code> on the toaster. Show a notice of your own instead.
   </li>
 </ul>
 
@@ -102,8 +112,8 @@ import Page from "../../layouts/Page.astro";
     <code>activity</code> out of <code>notices</code> when you have no use for it.
   </li>
   <li>
-    A store's <code>report()</code> says whether the client tells of changes at all. The collections
-    do not on current builds, so read them again when you need them.
+    A store's <code>report()</code> says whether the client tells of changes at all. Where
+    <code>notices</code> is false, read again when you need the answer.
   </li>
 </ul>
 

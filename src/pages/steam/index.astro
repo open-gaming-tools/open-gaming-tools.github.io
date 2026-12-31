@@ -5,7 +5,7 @@ import { versionOf } from "../../reference/package";
 
 <Page
   title="steam"
-  description="Use the Steam client's own UI components, find where it draws its Quick Access panel and game menu, add pages, tabs and toasts of your own, and read its stores and presence, from a plugin."
+  description="Use the Steam client's own UI components, find where it draws its Quick Access panel and game menu, add pages, tabs, Home sections and toasts of your own, read its stores and presence and change the user's collections, from a plugin."
 >
 <h1>@open-gaming-tools/steam</h1>
 <p class="lead">
@@ -15,9 +15,9 @@ import { versionOf } from "../../reference/package";
   and stop, when the system sleeps and wakes and when the user goes idle, and reads what the
   client's stores and state hold: its apps, the user's collections, the account, friends and their
   presence, downloads, screenshots, the battery and more. It can also ask the client for a room
-  beside the Quick Access panel for a column of yours, put pages and tabs of yours in the client,
-  show a toast in the client's own toast window, move the controller's focus and open the client's
-  on-screen keyboard for a field of yours.
+  beside the Quick Access panel for a column of yours, put pages, tabs and Home sections of yours in
+  the client, change the user's own collections, show a toast in the client's own toast window, move
+  the controller's focus and open the client's on-screen keyboard for a field of yours.
 </p>
 
 <p>
@@ -27,8 +27,10 @@ import { versionOf } from "../../reference/package";
   Access panel wide when you open the space beside it, hands the client a notification when you show
   a toast, shows the on-screen keyboard when you open it for a field, moves the focus, the main
   window's page or a side menu when you say so, starts an app when you launch it and asks the client
-  to load an app's details when you ask. Pages, tabs and components of yours stay in the client only
-  while you keep them, and a player count is asked of Steam's public Web API only when you read it.
+  to load an app's details when you ask. It changes the user's collections, in the account and so on
+  every device of theirs, only when you ask for each change. Pages, tabs, sections and components of
+  yours stay in the client only while you keep them, and Steam is asked for a player count, a wishlist
+  or a game's languages only when you make that call.
   Apart from that it only reads. A component it cannot tie to the client
   is left out, with the reason, and you draw your own piece in its place.
 </p>
@@ -65,6 +67,12 @@ import { versionOf } from "../../reference/package";
     tells whether the main menu or the Quick Access shows. None of them writes.
   </li>
   <li>
+    <code>createCollectionEditor</code> makes, renames, fills and deletes the user's collections.
+    <code>createAppLanguages</code> and <code>createStoreLanguages</code> tell the languages a game
+    comes in, <code>createWishlist</code> reads a wishlist and <code>createInstallFolders</code> the
+    folders apps are installed in.
+  </li>
+  <li>
     <code>createQuickAccessSpace</code> asks the client for the room it keeps beside the narrow
     Quick Access panel, tells where it lies in the panel's window and gives it back, so a plugin can
     draw a column of its own there.
@@ -72,7 +80,8 @@ import { versionOf } from "../../reference/package";
   <li>
     <code>createClientPages</code> puts a page of yours on a path of the client and frames the pages
     the client draws. <code>createQuickAccessTab</code> adds a tab of yours to the Quick Access
-    strip, <code>createQuickAccessSections</code> a section to one of the client's own tabs, and
+    strip, <code>createQuickAccessSections</code> a section to one of the client's own tabs,
+    <code>createHomeSections</code> one to the Home, and
     <code>createClientMounts</code> keeps a component of yours mounted while your plugin runs.
   </li>
   <li>
@@ -90,7 +99,13 @@ import { versionOf } from "../../reference/package";
   <li>
     <code>createClientLook</code> reads the client's look, such as its highlight, text, font, row
     background and focus, as CSS values to dress your own pieces like the client's, and tells when
-    the client's stylesheets change.
+    the client's stylesheets change. <code>createThemePresence</code> tells whether a theme is over
+    it.
+  </li>
+  <li>
+    <code>createClientLocale</code> gives the client's language and the time zone,
+    <code>createReducedMotion</code> whether the user asked for less motion, and
+    <code>createClientScreens</code> opens the client's own screens.
   </li>
 </ul>
 
@@ -98,9 +113,10 @@ import { versionOf } from "../../reference/package";
 <ul>
   <li><a href="/steam/getting-started/">Getting started</a>: install, the first read, reading a place, a column beside the panel, the stores, a toast, the keyboard, hearing the apps.</li>
   <li><a href="/steam/concepts/">Concepts</a>: the map, the reports, what stays on the map, when to read, the store readers, the space beside the panel, toasts, the keyboard and the lifecycle.</li>
-  <li><a href="/steam/pages/">Pages and tabs of your own</a>: a page, a frame, a Quick Access tab, a section and a component kept mounted.</li>
+  <li><a href="/steam/pages/">Pages and tabs of your own</a>: a page, a frame, a Quick Access tab, a section in a tab or on the Home and a component kept mounted.</li>
   <li><a href="/steam/apps/">Apps, art and players</a>: the apps, their details, achievements and art, the player count and starting one.</li>
-  <li><a href="/steam/look/">The client's look</a>: its colors, font and focus, its class names and its compatibility mark.</li>
+  <li><a href="/steam/library/">Library and collections</a>: the user's collections and how to change them, languages, wishlists, downloads and install folders.</li>
+  <li><a href="/steam/look/">The client's look</a>: its colors, font and focus, its class names, its compatibility mark, themes, and the user's language and motion.</li>
   <li><a href="/steam/toasts/">Toasts and the focus</a>: a toast drawn for you or by you, and the controller's focus.</li>
   <li><a href="/steam/troubleshooting/">Troubleshooting</a>: what each answer means and what to do.</li>
   <li><a href="/steam/capabilities/">Capabilities</a>: every reader the package publishes, by domain, since which release.</li>

@@ -1,0 +1,90 @@
+---
+import Page from "../../layouts/Page.astro";
+
+const build = `RUSTFLAGS="--remap-path-prefix=$HOME=~" cargo build --release \\
+  --manifest-path node_modules/@open-gaming-tools/game-progress/native/Cargo.toml`;
+
+const exchange = `{"id": 1, "method": "game_progress_session_start", "args": {"app_id": 367520}}
+{"id": 1, "ok": true, "result": {"appId": 367520, "tracking": true, "files": 3, ...}}`;
+
+const dependency = `[dependencies]
+game-progress = { path = "node_modules/@open-gaming-tools/game-progress/native" }`;
+
+const library = `use game_progress::GameProgress;
+
+let engine = GameProgress::new(&home); // the user's home folder
+engine.refresh(7, false);              // asks for the list when seven days have passed
+engine.session_start(367520);          // the session's first look
+engine.session_check(367520);          // {"saved": true, "savesSeen": 1, ...}
+engine.session_end(367520);            // the session's changes`;
+---
+
+<Page
+  title="The engine"
+  description="Build the engine of @open-gaming-tools/game-progress, call it as a program or as a Rust library, and what it keeps on the device."
+>
+<h1>The engine</h1>
+<p>
+  The engine reads Steam's library files and the save places of the list, and answers plain JSON. It
+  ships as a Rust crate in the package's <code>native/</code> folder and needs Rust 1.89 or newer.
+</p>
+
+<h2 id="binary">As a program</h2>
+<p>
+  Build <code>game-progress</code> and start it from your backend, in any language. The path prefix
+  keeps the build machine's folders out of the binary.
+</p>
+<pre><code class="language-sh">{build}</code></pre>
+<p>
+  It takes one JSON request per line on standard input, gives one reply per line on standard output
+  and logs on standard error. It ends when its input does.
+</p>
+<pre><code class="language-json">{exchange}</code></pre>
+<p>
+  A request that cannot be answered gets <code>"ok": false</code> and an <code>error</code> text, and
+  the program goes on.
+</p>
+
+<h2 id="methods">Methods</h2>
+<table class="catalog">
+  <thead><tr><th>Method</th><th>Arguments</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>game_progress_status</code></td><td></td><td>Tells what is known of the list and what the folder takes on the disk.</td></tr>
+    <tr><td><code>game_progress_refresh</code></td><td><code>every_days</code>, <code>force</code></td><td>Downloads the list when it is due, or now.</td></tr>
+    <tr><td><code>game_progress_saves</code></td><td><code>app_id</code></td><td>Finds a game's save files.</td></tr>
+    <tr><td><code>game_progress_session_start</code></td><td><code>app_id</code></td><td>Keeps how the saves are as a session starts.</td></tr>
+    <tr><td><code>game_progress_session_check</code></td><td><code>app_id</code></td><td>Tells what the session changed so far.</td></tr>
+    <tr><td><code>game_progress_session_end</code></td><td><code>app_id</code></td><td>Tells what the session changed and lets go of its first look.</td></tr>
+    <tr><td><code>game_progress_clear</code></td><td></td><td>Removes what the engine keeps.</td></tr>
+  </tbody>
+</table>
+<p>
+  The answers have the fields of <a href="/game-progress/api/#savessource"><code>SavesSource</code></a>
+  in the API reference.
+</p>
+
+<h2 id="library">As a Rust library</h2>
+<p>A backend written in Rust takes the crate by its path and calls the same methods.</p>
+<pre><code class="language-toml">{dependency}</code></pre>
+<pre><code class="language-rust">{library}</code></pre>
+
+<h2 id="folder">What it keeps on the device</h2>
+<p>
+  One folder, <code>~/.local/share/open-gaming-tools/game-progress/</code>, or its place under
+  <code>$XDG_DATA_HOME</code>, shared by every product that uses the engine: the compressed list,
+  about 2.4 MB, the entries of the installed games and the first look of each open session. Its
+  ceiling is 32 MB, and <code>game_progress_status</code> reports the use. Clearing it clears it for
+  all of them.
+</p>
+<p>
+  The download of the list is the only time the engine goes to the network, and
+  <code>refresh</code> the only method that does it.
+</p>
+
+<h2 id="notices">When you ship the binary</h2>
+<p>
+  The binary links the crates listed in <code>native/Cargo.lock</code>, each under its own license, so
+  ship their notices with it. The package's <code>NOTICE.md</code> lists the licenses and the credit
+  the list asks for.
+</p>
+</Page>

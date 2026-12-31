@@ -1,0 +1,75 @@
+---
+import Page from "../../layouts/Page.astro";
+import Example from "../../components/Example.astro";
+import examples from "../../examples/game-progress/getting-started.ts?raw";
+---
+
+<Page
+  title="Getting started"
+  description="Install @open-gaming-tools/game-progress, read when a game last saved, follow a play session and choose the achievements to show."
+>
+<h1>Getting started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code class="language-sh">npm install @open-gaming-tools/game-progress</code></pre>
+<p>
+  For the saves, your plugin's backend runs <a href="/game-progress/engine/">the engine</a>. The
+  <a href="#achievements">achievements</a> need no backend.
+</p>
+
+<h2 id="client">Reach the engine</h2>
+<p>
+  <a href="/game-progress/api/#createsavesclient"><code>createSavesClient</code></a> takes one
+  function: how your frontend calls your backend, with a method's name and its named arguments.
+</p>
+<Example code={examples} region="client" />
+<p>
+  A field that does not read as expected takes its empty value, so an older engine does not break
+  your frontend.
+</p>
+
+<h2 id="saves">Read a game's saves</h2>
+<p>
+  <code>refresh</code> downloads the list of save places when it is due, and
+  <code>saves</code> looks for the game's files.
+</p>
+<Example code={examples} region="saves" />
+<p>
+  <code>places</code> gives the patterns that found files, and <code>complete</code> is false when the
+  search stopped at its limit of files. <code>status()</code> says whether the list is there and why
+  the last download failed, in <code>problem</code>.
+</p>
+
+<h2 id="session">Follow a session</h2>
+<p>
+  Call <code>sessionStart</code> as the game starts and <code>sessionEnd</code> as it stops.
+  <code>sessionCheck</code> in between says what changed so far and counts one more save when it finds
+  a newer one.
+</p>
+<Example code={examples} region="session" />
+<p>
+  The <a href="/steam/concepts/#lifecycle">app lifecycle</a> of
+  <code>@open-gaming-tools/steam</code> tells both moments.
+</p>
+
+<h2 id="achievements">Choose the achievements to show</h2>
+<p>
+  <a href="/game-progress/api/#createachievementsprovider"><code>createAchievementsProvider</code></a>
+  reads from anything with an <code>achievements(appId)</code> method, such as the app store of
+  <code>@open-gaming-tools/steam</code>.
+</p>
+<Example code={examples} region="achievements" />
+<p>
+  <code>marks</code> starts with the last unlocked and goes on with the closest locked. A hidden one is
+  only marked: whether to show its name is your setting. With the list already in hand, use
+  <code>chooseAchievements</code>:
+</p>
+<Example code={examples} region="choose" />
+
+<h2 id="identity">Join a demo or an edition</h2>
+<p>
+  <code>steamIds</code> has every Steam id the list names for the same game.
+  <a href="/game-identity/">game-identity</a> joins them with the lists of yours.
+</p>
+<Example code={examples} region="identity" />
+</Page>
